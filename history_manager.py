@@ -2,14 +2,12 @@ import os
 import json
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-import pandas as pd
-
 from zoneinfo import ZoneInfo
-
-PRAGUE_TZ = ZoneInfo("Europe/Prague")
+import pandas as pd
 
 HISTORY_FILE = "history.json"
 MAX_HISTORY_ITEMS = 200
+PRAGUE_TZ = ZoneInfo("Europe/Prague")
 
 
 def load_history() -> list[dict]:
@@ -45,6 +43,9 @@ def evaluate_history(history: list[dict], df_15m: pd.DataFrame) -> list[dict]:
             continue
 
         pred_time = datetime.fromisoformat(item["timestamp_utc"])
+        if pred_time.tzinfo is None:
+            pred_time = pred_time.replace(tzinfo=timezone.utc)
+
         future_candles = df_15m[df_15m.index > pred_time]
         if future_candles.empty:
             continue
@@ -57,7 +58,7 @@ def evaluate_history(history: list[dict], df_15m: pd.DataFrame) -> list[dict]:
 
         hit_status = None
         for ts, c in future_candles.iterrows():
-            ts_str = ts.strftime("%m-%d %H:%M")
+            ts_str = ts.astimezone(PRAGUE_TZ).strftime("%d.%m. %H:%M")
             if direction == "LONG":
                 if c["low"] <= sl:
                     hit_status = ("LOSS", f"Zasažen SL ({sl}) na svíčce {ts_str}")
@@ -159,7 +160,6 @@ def evaluate_forecast_accuracy(history: list[dict], df_1h: pd.DataFrame) -> list
                 "direction_hit": direction_hit,
             }
 
-        # Uzavřeme vyhodnocení, pokud máme všech 6 bodů nebo uplynulo > 72h (např. přes víkend)
         if all(a is not None for a in actual_path) or (now - pred_time).total_seconds() > 72 * 3600:
             item["forecast_complete"] = True
 
@@ -190,7 +190,6 @@ def compute_learning_stats(history: list[dict]) -> dict:
             }
         return out
 
-    # Statistika přesnosti 6h křivek (predikce vs. skutečnost)
     fc_items = [
         h["forecast_eval"]
         for h in history
