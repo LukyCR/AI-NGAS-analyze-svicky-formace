@@ -16,18 +16,30 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Nastavení Pythonu
+        id: setup-python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Instalace závislostí
-        run: pip install -r requirements.txt
+      - name: Cache Python prostředí (.venv)
+        id: cache-venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: ${{ runner.os }}-venv-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Instalace závislostí (jen pokud není v cache)
+        if: steps.cache-venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
 
       - name: Spuštění analýzy a generování HTML
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-        run: python build_page.py
+        run: .venv/bin/python build_page.py
 
       - name: Uložení historie a HTML na GitHub
         run: |
