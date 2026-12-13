@@ -9,6 +9,7 @@ from market_data import (
     calculate_volume_profile,
     find_support_resistance,
     format_candles_for_prompt,
+    detect_candlestick_patterns,
 )
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
@@ -29,13 +30,17 @@ Tvoje obchodní pravidla:
 
 
 def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> dict:
-    """Odešle multi-timeframe data + historii chyb do Gemini v roli obchodníka a vrátí JSON."""
+    """Odešle multi-timeframe data + detekované formace + historii chyb do Gemini."""
     current_price = round(float(data["15m"]["close"].iloc[-1]), 4)
 
     vp_1h = calculate_volume_profile(data["1h"])
     vp_15m = calculate_volume_profile(data["15m"])
     sr_1h = find_support_resistance(data["1h"])
     sr_15m = find_support_resistance(data["15m"])
+
+    pat_1h = detect_candlestick_patterns(data["1h"])[-5:]
+    pat_30m = detect_candlestick_patterns(data["30m"])[-5:]
+    pat_15m = detect_candlestick_patterns(data["15m"])[-5:]
 
     evaluated = [h for h in history if h.get("status") in ("WIN", "LOSS")][-10:]
     history_summary = [
@@ -61,6 +66,11 @@ Aktuální cena NGAS: {current_price}
 - 1H Volume Profile (POC a HVN): {json.dumps(vp_1h)}
 - 15m Volume Profile (POC a HVN): {json.dumps(vp_15m)}
 
+### DETEKOVANÉ SVÍČKOVÉ FORMACE (POSLEDNÍCH 5 NA KAŽDÉM TF)
+- 1H formace: {json.dumps(pat_1h, ensure_ascii=False)}
+- 30m formace: {json.dumps(pat_30m, ensure_ascii=False)}
+- 15m formace: {json.dumps(pat_15m, ensure_ascii=False)}
+
 ### SVÍČKOVÁ DATA (OHLCV)
 --- 1H TIMEFRAME (hlavní směr a klíčové zóny) ---
 {format_candles_for_prompt(data["1h"], 24)}
@@ -75,7 +85,7 @@ Aktuální cena NGAS: {current_price}
 {json.dumps(history_summary, ensure_ascii=False)}
 
 ### ÚKOL:
-Projeď graf jako před otevřením pozice na vlastní účet. Najdi svíčkové formace (Pin Bar, Engulfing, Inside Bar, Sweep), klíčové S/R, kde leží objem (POC/HVN), zhodnoť chyby z deníku a rozhodni: "LONG", "SHORT" nebo "WAIT".
+Projeď graf jako před otevřením pozice na vlastní účet. Zhodnoť detekované svíčkové formace (Pin Bar, Engulfing, Morning/Evening Star, Liquidity Sweep, Inside Bar, Doji), klíčové S/R, kde leží objem (POC/HVN), zhodnoť chyby z deníku a rozhodni: "LONG", "SHORT" nebo "WAIT".
 
 Vrať VÝHRADNĚ validní JSON v této struktuře:
 {{
