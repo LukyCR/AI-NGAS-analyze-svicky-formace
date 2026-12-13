@@ -1,4 +1,4 @@
 google-genai>=1.0.0
-yfinance>=0.2.50
+websocket-client>=1.8.0
 pandas>=2.2.0
 numpy>=1.26.0
