@@ -2,7 +2,12 @@ import html
 import json
 import pandas as pd
 
-from market_data import get_market_data
+from market_data import (
+    get_market_data,
+    calculate_volume_profile,
+    find_support_resistance,
+    detect_candlestick_patterns,
+)
 from history_manager import load_history, save_history, evaluate_history
 from ai_trader import run_gemini_analysis, GEMINI_MODEL
 
@@ -35,10 +40,24 @@ def safe_json_for_script(obj) -> str:
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
+def build_levels_payload(data: dict[str, pd.DataFrame]) -> dict:
+    """Připraví předpočítané S/R úrovně a Volume Profile POC pro 1h a 15m."""
+    levels = {}
+    for tf in ("1h", "15m"):
+        vp = calculate_volume_profile(data[tf])
+        sr = find_support_resistance(data[tf])
+        levels[tf] = {
+            "poc": vp.get("poc"),
+            "supports": sr.get("supports", []),
+            "resistances": sr.get("resistances", []),
+        }
+    return levels
+
+
 def generate_html(
     history: list[dict], data: dict[str, pd.DataFrame], source: str
 ) -> None:
-    """Vygeneruje statickou HTML stránku s interaktivním grafem predikcí."""
+    """Vygeneruje statickou HTML stránku s grafem predikcí, S/R + POC a svíčkových formací."""
     latest = history[-1]
     evaluated = [h for h in history if h.get("status") in ("WIN", "LOSS")]
     wins = sum(1 for h in evaluated if h["status"] == "WIN")
@@ -54,7 +73,6 @@ def generate_html(
         for p in latest.get("patterns_detected", [])
     )
 
-    # Řádky tabulky s odkazem na index v poli history (pro klikací výběr v grafu)
     recent_start = max(0, len(history) - 50)
     rows_html = ""
     for idx in range(len(history) - 1, recent_start - 1, -1):
@@ -81,6 +99,11 @@ def generate_html(
     candles_payload = {
         "1h": df_to_chart_candles(data["1h"]),
         "15m": df_to_chart_candles(data["15m"]),
+    }
+    levels_payload = build_levels_payload(data)
+    patterns_payload = {
+        "1h": detect_candlestick_patterns(data["1h"]),
+        "15m": detect_candlestick_patterns(data["15m"]),
     }
 
     template = """<!DOCTYPE html>
@@ -112,7 +135,7 @@ def generate_html(
         .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
         .btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-        #tv-chart { width: 100%; height: 460px; border-radius: 8px; overflow: hidden; }
+        #tv-chart { width: 100%; height: 480px; border-radius: 8px; overflow: hidden; }
         .selected-detail { margin-top: 12px; padding: 12px 14px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; font-size: 0.9rem; }
         .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; color: #94a3b8; }
         .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
@@ -141,17 +164,21 @@ def generate_html(
             <div>
                 <h2 style="margin-bottom:4px;">Graf NGAS &amp; Historie AI predikcí</h2>
                 <div class="legend">
-                    <span><span class="dot" style="background:#22c55e;"></span>LONG</span>
-                    <span><span class="dot" style="background:#ef4444;"></span>SHORT</span>
+                    <span><span class="dot" style="background:#22c55e;"></span>LONG / Bull formace</span>
+                    <span><span class="dot" style="background:#ef4444;"></span>SHORT / Bear formace</span>
                     <span><span class="dot" style="background:#eab308;"></span>WAIT</span>
-                    <span>Kliknutím na řádek v tabulce níže zobrazíš Entry/SL/TP vybrané analýzy.</span>
+                    <span><span class="dot" style="background:#14b8a6;"></span>Support</span>
+                    <span><span class="dot" style="background:#f97316;"></span>Rezistence</span>
+                    <span><span class="dot" style="background:#a855f7;"></span>POC</span>
                 </div>
             </div>
             <div class="btn-group">
                 <button class="btn active" id="btn-1h" onclick="setTimeframe('1h')">1H</button>
                 <button class="btn" id="btn-15m" onclick="setTimeframe('15m')">15m</button>
+                <button class="btn active" id="btn-levels" onclick="toggleLevels()">S/R + POC</button>
+                <button class="btn active" id="btn-patterns" onclick="togglePatterns()">Formace</button>
                 <label class="btn" style="display:flex; align-items:center; gap:6px;">
-                    <input type="checkbox" id="toggle-wait" checked onchange="renderMarkers()"> Zobrazit WAIT
+                    <input type="checkbox" id="toggle-wait" checked onchange="renderMarkers()"> WAIT
                 </label>
             </div>
         </div>
@@ -193,10 +220,15 @@ def generate_html(
 <script>
 const CANDLES = __CANDLES_JSON__;
 const HISTORY = __HISTORY_JSON__;
+const LEVELS = __LEVELS_JSON__;
+const PATTERNS = __PATTERNS_JSON__;
 
 let currentTf = "1h";
 let selectedIdx = HISTORY.length - 1;
-let priceLines = [];
+let showLevels = true;
+let showPatterns = true;
+let tradePriceLines = [];
+let levelPriceLines = [];
 
 const chartContainer = document.getElementById("tv-chart");
 const chart = LightweightCharts.createChart(chartContainer, {
@@ -241,6 +273,37 @@ function renderMarkers() {
     const showWait = document.getElementById("toggle-wait").checked;
     const markers = [];
 
+    if (showPatterns) {
+        const tfPatterns = PATTERNS[currentTf] || [];
+        tfPatterns.forEach(p => {
+            if (p.bias === "bullish") {
+                markers.push({
+                    time: p.time,
+                    position: "belowBar",
+                    color: "#4ade80",
+                    shape: "square",
+                    text: p.name,
+                });
+            } else if (p.bias === "bearish") {
+                markers.push({
+                    time: p.time,
+                    position: "aboveBar",
+                    color: "#fb7185",
+                    shape: "square",
+                    text: p.name,
+                });
+            } else {
+                markers.push({
+                    time: p.time,
+                    position: "aboveBar",
+                    color: "#94a3b8",
+                    shape: "circle",
+                    text: p.name,
+                });
+            }
+        });
+    }
+
     HISTORY.forEach((item, idx) => {
         const action = item.action || "WAIT";
         if (action === "WAIT" && !showWait) return;
@@ -275,18 +338,18 @@ function renderMarkers() {
     candleSeries.setMarkers(markers);
 }
 
-function clearPriceLines() {
-    priceLines.forEach(line => candleSeries.removePriceLine(line));
-    priceLines = [];
+function clearLines(arr) {
+    arr.forEach(line => candleSeries.removePriceLine(line));
+    arr.length = 0;
 }
 
 function drawPredictionLines(item) {
-    clearPriceLines();
+    clearLines(tradePriceLines);
     if (!item || (item.action !== "LONG" && item.action !== "SHORT")) return;
 
     const addLine = (price, title, color, style) => {
         if (typeof price === "number" && Number.isFinite(price) && price > 0) {
-            priceLines.push(candleSeries.createPriceLine({
+            tradePriceLines.push(candleSeries.createPriceLine({
                 price,
                 color,
                 lineWidth: 2,
@@ -300,6 +363,70 @@ function drawPredictionLines(item) {
     addLine(item.entry_price, `${item.action} Entry`, "#38bdf8", LightweightCharts.LineStyle.Solid);
     addLine(item.stop_loss, "SL", "#f87171", LightweightCharts.LineStyle.Dashed);
     addLine(item.take_profit, "TP", "#4ade80", LightweightCharts.LineStyle.Dashed);
+}
+
+function drawLevelLines() {
+    clearLines(levelPriceLines);
+    if (!showLevels) return;
+
+    const tfLevels = LEVELS[currentTf] || {};
+    const selected = HISTORY[selectedIdx] || {};
+
+    const validNums = arr =>
+        Array.isArray(arr)
+            ? arr.map(Number).filter(v => Number.isFinite(v) && v > 0)
+            : [];
+
+    const aiSupports = validNums(selected.key_supports);
+    const aiResistances = validNums(selected.key_resistances);
+    const supports = aiSupports.length ? aiSupports : validNums(tfLevels.supports);
+    const resistances = aiResistances.length ? aiResistances : validNums(tfLevels.resistances);
+
+    supports.forEach((price, i) => {
+        levelPriceLines.push(candleSeries.createPriceLine({
+            price,
+            color: "#14b8a6",
+            lineWidth: 1,
+            lineStyle: LightweightCharts.LineStyle.Dotted,
+            axisLabelVisible: true,
+            title: `S${i + 1}`,
+        }));
+    });
+
+    resistances.forEach((price, i) => {
+        levelPriceLines.push(candleSeries.createPriceLine({
+            price,
+            color: "#f97316",
+            lineWidth: 1,
+            lineStyle: LightweightCharts.LineStyle.Dotted,
+            axisLabelVisible: true,
+            title: `R${i + 1}`,
+        }));
+    });
+
+    const poc = Number(tfLevels.poc);
+    if (Number.isFinite(poc) && poc > 0) {
+        levelPriceLines.push(candleSeries.createPriceLine({
+            price: poc,
+            color: "#a855f7",
+            lineWidth: 2,
+            lineStyle: LightweightCharts.LineStyle.LargeDashed,
+            axisLabelVisible: true,
+            title: `POC (${currentTf.toUpperCase()})`,
+        }));
+    }
+}
+
+function toggleLevels() {
+    showLevels = !showLevels;
+    document.getElementById("btn-levels").classList.toggle("active", showLevels);
+    drawLevelLines();
+}
+
+function togglePatterns() {
+    showPatterns = !showPatterns;
+    document.getElementById("btn-patterns").classList.toggle("active", showPatterns);
+    renderMarkers();
 }
 
 function escapeHtml(str) {
@@ -319,6 +446,7 @@ function selectPrediction(idx) {
     });
 
     drawPredictionLines(item);
+    drawLevelLines();
     renderMarkers();
 
     const ts = (item.timestamp_utc || "").slice(0, 16).replace("T", " ");
@@ -339,6 +467,7 @@ function setTimeframe(tf) {
     candleSeries.setData(CANDLES[tf] || []);
     renderMarkers();
     drawPredictionLines(HISTORY[selectedIdx]);
+    drawLevelLines();
     chart.timeScale().fitContent();
 }
 
@@ -378,6 +507,8 @@ selectPrediction(selectedIdx);
         "__ROWS__": rows_html,
         "__CANDLES_JSON__": safe_json_for_script(candles_payload),
         "__HISTORY_JSON__": safe_json_for_script(history),
+        "__LEVELS_JSON__": safe_json_for_script(levels_payload),
+        "__PATTERNS_JSON__": safe_json_for_script(patterns_payload),
     }
 
     page = template
