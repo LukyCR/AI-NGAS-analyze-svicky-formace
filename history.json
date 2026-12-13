@@ -85,5 +85,47 @@
     "current_price": 3.9961,
     "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je v Premium zóně nad Equilibrium (3.81), po nedávném CHoCH dolů na 3.9696 se trh nachází v konsolidaci a postrádá čistý směrový impuls.",
+    "patterns_detected": [
+      "Pin Bar (Bear) 1H",
+      "Evening Star 30M",
+      "Inside Bar 15M",
+      "Bearish OB 4.06-4.08",
+      "EQH 4.058-4.059"
+    ],
+    "key_supports": [
+      3.9696,
+      3.8941,
+      3.5906
+    ],
+    "key_resistances": [
+      4.0326,
+      4.0596,
+      4.0936
+    ],
+    "volume_analysis": "Největší 15M POC sedí na 4.0225, 1H POC na 3.6053. Likvidita leží nahoře v podobě EQH kolem 4.059 a PDH na 4.0326, dole pak u EQL na 3.955.",
+    "learning_reflection": "Zatím žádná historie v deníku (total_evaluated: 0). S ohledem na pravidla ochrana kapitálu na prvním místě: v chopu uprostřed nikde sedím na rukou.",
+    "reasoning_short": "Cena se plácá kolem 3.99 uprostřed range bez jasného vybrání likvidity nebo retestu klíčového Order Blocku. V takovém chopu nedávám žádné ordery a dávám WAIT.",
+    "predicted_path_6h": [
+      3.995,
+      3.985,
+      4.015,
+      4.035,
+      4.02,
+      4.005
+    ],
+    "timestamp_utc": "2026-12-13T16:48:05.242235+00:00",
+    "current_price": 3.9961,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
