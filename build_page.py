@@ -339,7 +339,6 @@ function formatPragueIso(isoStr) {
 
 function formatPragueTick(unixSec, tickMarkType) {
     const d = new Date(unixSec * 1000);
-    // 0 = Year, 1 = Month, 2 = DayOfMonth, 3 = Time, 4 = TimeWithSeconds
     return tickMarkType <= 2 ? fmtDateOnly.format(d) : fmtTimeOnly.format(d);
 }
 
