@@ -54,5 +54,36 @@
     "current_price": 3.9961,
     "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
+  },
+  {
+    "action": "WAIT",
+    "confidence_pct": 0,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura v chopu po předchozích výplachodech, cena kmitá kolem 3.99 bez jasného směrového impulsu.",
+    "patterns_detected": [
+      "Pin Bar (Bear) - 15m",
+      "Evening Star - 30m",
+      "Pin Bar (Bull) - 1H"
+    ],
+    "key_supports": [
+      3.8941,
+      3.5906,
+      3.556
+    ],
+    "key_resistances": [
+      4.0326,
+      4.0596,
+      4.0936
+    ],
+    "volume_analysis": "POC na 15m sedí na 4.0225, 1H HVN na 4.0148 a 3.9833. Trh se nachází uvnitř objemové zóny bez jasného proražení POC.",
+    "learning_reflection": "Žádné předchozí obchody v deníku, ale pravidlo číslo 1 velí jasně: v úzkém chopu uprostřed ničeho se nesedí na lopatě, ale dává se WAIT.",
+    "reasoning_short": "Trh se plácá uprostřed ničeho bez jasného momentu a volume. Žádný test klíčového S/R ani čistý liquidity sweep nenastal. Sedím na rukou a chráním kapitál.",
+    "timestamp_utc": "2026-12-13T16:36:22.558393+00:00",
+    "current_price": 3.9961,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
