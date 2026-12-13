@@ -146,7 +146,7 @@ def get_market_data() -> tuple[dict[str, pd.DataFrame], str]:
 def calculate_volume_profile(df: pd.DataFrame, bins: int = 20) -> dict:
     """Spočítá Point of Control (POC) a 3 nejsilnější objemové zóny (HVN)."""
     low_min, high_max = df["low"].min(), df["high"].max()
-    if high_max <= low_min:
+    if high_max <= low_min or df["volume"].sum() <= 0:
         return {"poc": round(float(df["close"].iloc[-1]), 4), "top_volume_nodes": []}
 
     edges = np.linspace(low_min, high_max, bins + 1)
@@ -196,6 +196,8 @@ def format_candles_for_prompt(df: pd.DataFrame, n: int = 24) -> str:
             f"{row['close']:.4f},{int(row['volume'])}"
         )
     return "\n".join(lines)
+
+
 def detect_candlestick_patterns(df: pd.DataFrame) -> list[dict]:
     """Matematicky detekuje klíčové svíčkové formace na celém DataFrame."""
     df = df.sort_index()
