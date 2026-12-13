@@ -1,0 +1,30 @@
+[
+  {
+    "action": "WAIT",
+    "confidence_pct": 20,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "Neutralní chop v rozmezí 3.96 - 4.02 po předchozím fakeoutu k 4.10 a následném výplachu.",
+    "patterns_detected": [
+      "1H Pin Bar / Bearish rejection",
+      "15M Sweep lokálního minima 3.971"
+    ],
+    "key_supports": [
+      3.898,
+      3.961
+    ],
+    "key_resistances": [
+      4.039,
+      4.066
+    ],
+    "volume_analysis": "15m POC sedí na 3.9735, aktuální cena 3.971 testuje tuto objemovou zónu a spodní hranu value arei bez silného kupního objemu.",
+    "learning_reflection": "Zatím čistý štít v deníku. Nesmím skočit do prvního testu POC bez potvrzeného volume.",
+    "reasoning_short": "Trh visí na 15m POC a testuje 3.971 po slabém večerním výplachu, ale objemy na 15m jsou extrémně nízké (kolem 500-700 kontraktů). Chybí jasná likvidita a objemová akcelerace pro vstup. Sedím na rukou.",
+    "timestamp_utc": "2026-12-13T15:34:23.862434+00:00",
+    "current_price": 3.971,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
+  }
+]

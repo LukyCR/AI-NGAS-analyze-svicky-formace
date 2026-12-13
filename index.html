@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGAS AI Trader Dashboard</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 16px; }
+        .badge { background: #ca8a04; color: #fff; padding: 8px 18px; border-radius: 8px; font-size: 1.25rem; font-weight: 700; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 20px 0; }
+        .card { background: #1e293b; padding: 18px; border-radius: 12px; border: 1px solid #334155; }
+        .label { font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; }
+        .value { font-size: 1.4rem; font-weight: 700; }
+        .section { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 20px; }
+        h2 { margin-top: 0; font-size: 1.15rem; color: #38bdf8; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; }
+        th { color: #94a3b8; }
+        .meta { font-size: 0.85rem; color: #94a3b8; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1 style="margin:0;">NGAS Intraday AI Trader (1H / 30m / 15m)</h1>
+            <div class="meta">Aktualizováno: 2026-12-13 15:34:23 UTC | Zdroj: Yahoo Finance (NG=F - fallback) | Model: gemini-3.5-flash-lite</div>
+        </div>
+        <div class="badge">WAIT (20%)</div>
+    </div>
+
+    <div class="grid">
+        <div class="card"><div class="label">Aktuální cena</div><div class="value">3.971</div></div>
+        <div class="card"><div class="label">Vstup (Entry)</div><div class="value">0.0</div></div>
+        <div class="card"><div class="label">Stop Loss</div><div class="value" style="color:#f87171;">0.0</div></div>
+        <div class="card"><div class="label">Take Profit (RRR 0.0)</div><div class="value" style="color:#4ade80;">0.0</div></div>
+        <div class="card"><div class="label">Historický Win Rate</div><div class="value">0.0% (0/0)</div></div>
+    </div>
+
+    <div class="section">
+        <h2>Obchodní plán &amp; 1H Kontext</h2>
+        <p><strong>1H Bias:</strong> Neutralní chop v rozmezí 3.96 - 4.02 po předchozím fakeoutu k 4.10 a následném výplachu.</p>
+        <p><strong>Rozhodnutí tradera:</strong> Trh visí na 15m POC a testuje 3.971 po slabém večerním výplachu, ale objemy na 15m jsou extrémně nízké (kolem 500-700 kontraktů). Chybí jasná likvidita a objemová akcelerace pro vstup. Sedím na rukou.</p>
+    </div>
+
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        <div class="section" style="margin-bottom:0;">
+            <h2>Svíčkové formace &amp; S/R zóny</h2>
+            <ul><li>1H Pin Bar / Bearish rejection</li><li>15M Sweep lokálního minima 3.971</li></ul>
+            <p><strong>Supporty:</strong> [3.898, 3.961]</p>
+            <p><strong>Rezistence:</strong> [4.039, 4.066]</p>
+        </div>
+        <div class="section" style="margin-bottom:0;">
+            <h2>Objemy (Volume Profile) &amp; Sebereflexe AI</h2>
+            <p><strong>Objemy:</strong> 15m POC sedí na 3.9735, aktuální cena 3.971 testuje tuto objemovou zónu a spodní hranu value arei bez silného kupního objemu.</p>
+            <p><strong>Poučení z deníku:</strong> Zatím čistý štít v deníku. Nesmím skočit do prvního testu POC bez potvrzeného volume.</p>
+        </div>
+    </div>
+
+    <div class="section" style="margin-top:20px; overflow-x:auto;">
+        <h2>Historie predikcí (posledních 30)</h2>
+        <table>
+            <thead>
+                <tr><th>Čas</th><th>Akce</th><th>Entry</th><th>SL</th><th>TP</th><th>Výsledek</th><th>Poznámka</th></tr>
+            </thead>
+            <tbody>
+        <tr>
+            <td>2026-12-13 15:34 UTC</td>
+            <td><strong>WAIT</strong></td>
+            <td>0.0</td>
+            <td>0.0</td>
+            <td>0.0</td>
+            <td style="color:#94a3b8; font-weight:bold;">SKIPPED</td>
+            <td>Bez vstupu (sedím na rukou)</td>
+        </tr>
+        </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
