@@ -13,6 +13,7 @@ from history_manager import (
     load_history,
     save_history,
     evaluate_history,
+    evaluate_forecast_accuracy,
     compute_learning_stats,
 )
 from ai_trader import run_gemini_analysis, GEMINI_MODEL
@@ -63,12 +64,13 @@ def build_levels_payload(data: dict[str, pd.DataFrame]) -> dict:
 def generate_html(
     history: list[dict], data: dict[str, pd.DataFrame], source: str
 ) -> None:
-    """Vygeneruje HTML stránku s grafem predikce, institucionální PA, S/R+POC a formací."""
+    """Vygeneruje HTML stránku s hlavním grafem a druhým grafem Predikce AI vs. Skutečnost."""
     latest = history[-1]
     evaluated = [h for h in history if h.get("status") in ("WIN", "LOSS")]
     wins = sum(1 for h in evaluated if h["status"] == "WIN")
     win_rate = (wins / len(evaluated) * 100) if evaluated else 0.0
     learning_stats = compute_learning_stats(history)
+    fc_acc = learning_stats.get("forecast_accuracy", {})
 
     action = latest.get("action", "WAIT")
     badge_color = {"LONG": "#16a34a", "SHORT": "#dc2626", "WAIT": "#ca8a04"}.get(
@@ -101,6 +103,8 @@ def generate_html(
         }.get(st, "#94a3b8")
         ts_short = item.get("timestamp_utc", "")[:16].replace("T", " ")
         setup_label = item.get("setup_type", "-")
+        fe = item.get("forecast_eval") or {}
+        mae_str = f"{fe['mae']:.4f}" if isinstance(fe.get("mae"), (int, float)) else "-"
         rows_html += f"""
         <tr class="history-row" data-idx="{idx}" onclick="selectPrediction({idx})">
             <td>{html.escape(ts_short)} UTC</td>
@@ -109,6 +113,7 @@ def generate_html(
             <td>{item.get('entry_price', '-')}</td>
             <td>{item.get('stop_loss', '-')}</td>
             <td>{item.get('take_profit', '-')}</td>
+            <td>{mae_str}</td>
             <td style="color:{st_color}; font-weight:bold;">{html.escape(st)}</td>
             <td>{html.escape(str(item.get('outcome_note', '')))}</td>
         </tr>
@@ -127,6 +132,9 @@ def generate_html(
         "1h": detect_institutional_pa(data["1h"]),
         "15m": detect_institutional_pa(data["15m"]),
     }
+
+    bias_val = fc_acc.get("avg_bias", 0.0)
+    bias_label = f"{bias_val:+.4f}" if fc_acc.get("evaluated_forecasts", 0) > 0 else "-"
 
     template = """<!DOCTYPE html>
 <html lang="cs">
@@ -157,10 +165,13 @@ def generate_html(
         .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.84rem; }
         .btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-        #tv-chart { width: 100%; height: 500px; border-radius: 8px; overflow: hidden; }
+        #tv-chart { width: 100%; height: 480px; border-radius: 8px; overflow: hidden; }
+        #compare-chart { width: 100%; height: 340px; border-radius: 8px; overflow: hidden; }
         .selected-detail { margin-top: 12px; padding: 12px 14px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; font-size: 0.9rem; }
         .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: #94a3b8; }
         .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+        .pill-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.85rem; }
+        .pill { background: #0f172a; border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; }
     </style>
 </head>
 <body>
@@ -181,10 +192,11 @@ def generate_html(
         <div class="card"><div class="label">Historický Win Rate</div><div class="value">__WIN_RATE__% (__WINS__/__TOTAL_EVAL__)</div></div>
     </div>
 
+    <!-- GRAF 1: HLAVNÍ SVÍČKOVÝ GRAF -->
     <div class="section">
         <div class="chart-toolbar">
             <div>
-                <h2 style="margin-bottom:4px;">Graf NGAS: Institutional Price Action &amp; 6h AI Predikce</h2>
+                <h2 style="margin-bottom:4px;">1. Graf NGAS: Institutional Price Action &amp; Signály</h2>
                 <div class="legend">
                     <span><span class="dot" style="background:#38bdf8;"></span>Predikce AI (6h)</span>
                     <span><span class="dot" style="background:#22c55e;"></span>LONG / Bull OB</span>
@@ -210,6 +222,33 @@ def generate_html(
         <div id="selected-detail" class="selected-detail"></div>
     </div>
 
+    <!-- GRAF 2: ČISTÉ POROVNÁNÍ PREDIKCE AI VS. SKUTEČNÁ CENA -->
+    <div class="section">
+        <div class="chart-toolbar">
+            <div>
+                <h2 style="margin-bottom:4px;">2. Predikce AI vs. Skutečný vývoj (Sebereflexe &amp; Učení)</h2>
+                <div class="legend">
+                    <span><span class="dot" style="background:#22c55e;"></span>Skutečná cena (Realita)</span>
+                    <span><span class="dot" style="background:#38bdf8;"></span>Predikce AI (Přerušovaná)</span>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn active" id="cmp-history-1h" onclick="setCompareMode('history', 1)">Historie (+1h)</button>
+                <button class="btn" id="cmp-history-3h" onclick="setCompareMode('history', 3)">Historie (+3h)</button>
+                <button class="btn" id="cmp-history-6h" onclick="setCompareMode('history', 6)">Historie (+6h)</button>
+                <button class="btn" id="cmp-detail" onclick="setCompareMode('detail', 0)">Detail vybrané (6h)</button>
+            </div>
+        </div>
+        <div class="pill-row">
+            <div class="pill">Vyhodnocené křivky: <strong>__FC_COUNT__</strong></div>
+            <div class="pill">Přesnost směru: <strong>__FC_DIR_ACC__%</strong></div>
+            <div class="pill">Průměrná chyba (MAE): <strong>__FC_MAE__</strong></div>
+            <div class="pill">Systematický posun (Bias): <strong>__FC_BIAS__</strong></div>
+        </div>
+        <div id="compare-chart"></div>
+        <div id="compare-detail" class="selected-detail"></div>
+    </div>
+
     <div class="section">
         <h2>Aktuální obchodní plán &amp; 1H Struktura</h2>
         <p><strong>Setup:</strong> __SETUP_TYPE__ | <strong>1H Bias:</strong> __TREND_1H__</p>
@@ -233,10 +272,10 @@ def generate_html(
     </div>
 
     <div class="section" style="margin-top:20px; overflow-x:auto;">
-        <h2>Historie predikcí (klikni na řádek pro porovnání 6h predikce s realitou v grafu)</h2>
+        <h2>Historie predikcí (klikni na řádek pro porovnání 6h predikce s realitou v obou grafech)</h2>
         <table>
             <thead>
-                <tr><th>Čas</th><th>Akce</th><th>Setup</th><th>Entry</th><th>SL</th><th>TP</th><th>Výsledek</th><th>Poznámka</th></tr>
+                <tr><th>Čas</th><th>Akce</th><th>Setup</th><th>Entry</th><th>SL</th><th>TP</th><th>MAE</th><th>Výsledek</th><th>Poznámka</th></tr>
             </thead>
             <tbody>__ROWS__</tbody>
         </table>
@@ -257,10 +296,14 @@ let showSmc = true;
 let showLevels = true;
 let showPatterns = false;
 
+let compareMode = "history"; // "history" | "detail"
+let compareHorizon = 1;      // 1, 3, 6
+
 let tradePriceLines = [];
 let levelPriceLines = [];
 let smcPriceLines = [];
 
+// --- GRAF 1: HLAVNÍ SVÍČKOVÝ GRAF ---
 const chartContainer = document.getElementById("tv-chart");
 const chart = LightweightCharts.createChart(chartContainer, {
     layout: { background: { color: "#0f172a" }, textColor: "#cbd5e1" },
@@ -288,6 +331,39 @@ const forecastSeries = chart.addLineSeries({
     title: "AI 6h predikce",
 });
 
+// --- GRAF 2: POROVNÁNÍ PREDIKCE VS. REALITA ---
+const compareContainer = document.getElementById("compare-chart");
+const compareChart = LightweightCharts.createChart(compareContainer, {
+    layout: { background: { color: "#0f172a" }, textColor: "#cbd5e1" },
+    grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } },
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+    rightPriceScale: { borderColor: "#334155" },
+    timeScale: { borderColor: "#334155", timeVisible: true, secondsVisible: false },
+});
+
+const cmpActualSeries = compareChart.addLineSeries({
+    color: "#22c55e",
+    lineWidth: 2,
+    pointMarkersVisible: true,
+    pointMarkersRadius: 3,
+    title: "Skutečnost",
+});
+
+const cmpPredSeries = compareChart.addLineSeries({
+    color: "#38bdf8",
+    lineWidth: 2,
+    lineStyle: LightweightCharts.LineStyle.Dashed,
+    pointMarkersVisible: true,
+    pointMarkersRadius: 4,
+    title: "Predikce AI",
+});
+
+function floorToHourSec(isoTimestamp) {
+    const ms = new Date(isoTimestamp).getTime();
+    if (Number.isNaN(ms)) return null;
+    return Math.floor(ms / 3600000) * 3600;
+}
+
 function snapToCandleTime(isoTimestamp, candles) {
     if (!candles.length) return null;
     const target = Math.floor(new Date(isoTimestamp).getTime() / 1000);
@@ -309,12 +385,150 @@ function snapToCandleTime(isoTimestamp, candles) {
     return closest;
 }
 
+function findActualPriceNear(targetSec) {
+    const candles1h = CANDLES["1h"] || [];
+    let bestVal = null;
+    let bestDiff = 1801;
+    for (let i = 0; i < candles1h.length; i++) {
+        const diff = Math.abs(candles1h[i].time - targetSec);
+        if (diff < bestDiff) {
+            bestDiff = diff;
+            bestVal = candles1h[i].close;
+        }
+    }
+    return bestVal;
+}
+
+function renderCompareChart() {
+    const detailBox = document.getElementById("compare-detail");
+
+    if (compareMode === "detail") {
+        const item = HISTORY[selectedIdx];
+        if (!item || !Array.isArray(item.predicted_path_6h) || !item.predicted_path_6h.length) {
+            cmpActualSeries.setData([]);
+            cmpPredSeries.setData([]);
+            detailBox.innerHTML = "Vybraný záznam nemá uloženou 6h predikovanou křivku.";
+            return;
+        }
+
+        const baseSec = floorToHourSec(item.timestamp_utc);
+        const startPrice = Number(item.current_price);
+        const predPts = [];
+        const actPts = [];
+
+        if (baseSec !== null && Number.isFinite(startPrice) && startPrice > 0) {
+            predPts.push({ time: baseSec, value: startPrice });
+            actPts.push({ time: baseSec, value: startPrice });
+        }
+
+        const savedActual = Array.isArray(item.actual_path_6h) ? item.actual_path_6h : [];
+        item.predicted_path_6h.forEach((pVal, i) => {
+            const t = baseSec + (i + 1) * 3600;
+            const pNum = Number(pVal);
+            if (Number.isFinite(pNum) && pNum > 0) {
+                predPts.push({ time: t, value: pNum });
+            }
+            const aSaved = savedActual[i];
+            const aNum = typeof aSaved === "number" ? aSaved : findActualPriceNear(t);
+            if (typeof aNum === "number" && Number.isFinite(aNum) && aNum > 0) {
+                actPts.push({ time: t, value: aNum });
+            }
+        });
+
+        cmpActualSeries.setData(actPts);
+        cmpPredSeries.setData(predPts);
+        compareChart.timeScale().fitContent();
+
+        const fe = item.forecast_eval;
+        const ts = (item.timestamp_utc || "").slice(0, 16).replace("T", " ");
+        if (fe && fe.points_evaluated > 0) {
+            const dirText = fe.direction_hit === true ? "TREFEN" : (fe.direction_hit === false ? "MIMO" : "-");
+            const biasHint = fe.bias > 0 ? "(AI přestřelila nahoru)" : (fe.bias < 0 ? "(AI podstřelila dolů)" : "(přesně)");
+            detailBox.innerHTML = `
+                <strong>Detail predikce z ${escapeHtml(ts)} UTC:</strong>
+                Vyhodnoceno ${fe.points_evaluated}/${fe.total_points} h |
+                MAE: <strong>${fe.mae}</strong> |
+                Bias: <strong>${fe.bias > 0 ? "+" : ""}${fe.bias}</strong> ${biasHint} |
+                Směr: <strong>${dirText}</strong>
+            `;
+        } else {
+            detailBox.innerHTML = `<strong>Detail predikce z ${escapeHtml(ts)} UTC:</strong> Zatím čeká na uzavření budoucích 1H svíček pro srovnání s realitou.`;
+        }
+        return;
+    }
+
+    // Režim "history": spojitá křivka skutečnosti vs. AI predikcí s předstihem +1h / +3h / +6h
+    const actualMap = new Map();
+    (CANDLES["1h"] || []).forEach(c => {
+        actualMap.set(c.time, c.close);
+    });
+
+    const predMap = new Map();
+    const hIdx = compareHorizon - 1;
+    HISTORY.forEach(item => {
+        const baseSec = floorToHourSec(item.timestamp_utc);
+        if (baseSec === null) return;
+
+        // Doplníme i starší uložené reálné body, které už odrolovaly z posledních 120 svíček
+        if (typeof item.current_price === "number" && item.current_price > 0 && !actualMap.has(baseSec)) {
+            actualMap.set(baseSec, item.current_price);
+        }
+        const savedAct = Array.isArray(item.actual_path_6h) ? item.actual_path_6h : [];
+        savedAct.forEach((v, i) => {
+            if (typeof v === "number" && v > 0) {
+                const t = baseSec + (i + 1) * 3600;
+                if (!actualMap.has(t)) actualMap.set(t, v);
+            }
+        });
+
+        const path = Array.isArray(item.predicted_path_6h) ? item.predicted_path_6h : [];
+        if (path.length > hIdx) {
+            const val = Number(path[hIdx]);
+            if (Number.isFinite(val) && val > 0) {
+                predMap.set(baseSec + compareHorizon * 3600, val);
+            }
+        }
+    });
+
+    const predData = Array.from(predMap.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([time, value]) => ({ time, value }));
+
+    // Zobrazíme skutečnost v rozsahu od první predikce (nebo posledních 48h), aby graf nebyl zbytečně roztažený
+    const minPredTime = predData.length ? predData[0].time - 6 * 3600 : 0;
+    const actualData = Array.from(actualMap.entries())
+        .filter(([time]) => time >= minPredTime)
+        .sort((a, b) => a[0] - b[0])
+        .map(([time, value]) => ({ time, value }));
+
+    cmpActualSeries.setData(actualData);
+    cmpPredSeries.setData(predData);
+    compareChart.timeScale().fitContent();
+
+    detailBox.innerHTML = `
+        <strong>Historický pohled (předstih +${compareHorizon}h):</strong>
+        Každý bod na modré křivce ukazuje cenu, kterou AI předpověděla <strong>${compareHorizon} h předem</strong> pro daný čas,
+        přímo proti zelené křivce skutečného vývoje. Kliknutím na řádek v tabulce nebo na tlačítko <em>Detail vybrané (6h)</em> uvidíš celou 6h projekci jedné analýzy.
+    `;
+}
+
+function setCompareMode(mode, horizon) {
+    compareMode = mode;
+    if (horizon > 0) compareHorizon = horizon;
+
+    document.getElementById("cmp-history-1h").classList.toggle("active", mode === "history" && compareHorizon === 1);
+    document.getElementById("cmp-history-3h").classList.toggle("active", mode === "history" && compareHorizon === 3);
+    document.getElementById("cmp-history-6h").classList.toggle("active", mode === "history" && compareHorizon === 6);
+    document.getElementById("cmp-detail").classList.toggle("active", mode === "detail");
+
+    renderCompareChart();
+}
+
 function renderMarkers() {
     const candles = CANDLES[currentTf] || [];
     const showWait = document.getElementById("toggle-wait").checked;
     const markers = [];
 
-    // 1. BOS / CHoCH / MSS markery z institucionální PA
     if (showSmc) {
         const pa = PA_DATA[currentTf] || {};
         (pa.structure_events || []).forEach(ev => {
@@ -328,7 +542,6 @@ function renderMarkers() {
         });
     }
 
-    // 2. Svíčkové formace
     if (showPatterns) {
         (PATTERNS[currentTf] || []).forEach(p => {
             markers.push({
@@ -341,7 +554,6 @@ function renderMarkers() {
         });
     }
 
-    // 3. Historie AI signálů
     HISTORY.forEach((item, idx) => {
         const action = item.action || "WAIT";
         if (action === "WAIT" && !showWait) return;
@@ -511,27 +723,21 @@ function drawSmcLines() {
         }
     };
 
-    // Order Blocks (OB)
     (pa.order_blocks || []).slice(-2).forEach(ob => {
         const col = ob.bias === "bullish" ? "#22c55e" : "#ef4444";
         const tag = ob.bias === "bullish" ? "Bull OB" : "Bear OB";
         add(ob.mid, tag, col, LightweightCharts.LineStyle.Solid, 2);
     });
 
-    // FVG / Imbalance (střed zóny)
     (pa.fvgs || []).slice(-2).forEach(fvg => {
         const tag = fvg.bias === "bullish" ? "Bull FVG" : "Bear FVG";
         add(fvg.mid, tag, "#60a5fa", LightweightCharts.LineStyle.Dashed, 1);
     });
 
-    // Equal Highs / Equal Lows (Likvidita)
     (pa.eqh || []).forEach(p => add(p, "EQH (Liq)", "#facc15", LightweightCharts.LineStyle.Dotted, 1));
     (pa.eql || []).forEach(p => add(p, "EQL (Liq)", "#facc15", LightweightCharts.LineStyle.Dotted, 1));
-
-    // Quasimodo (QML)
     (pa.qml || []).forEach(q => add(q.price, q.label, "#c084fc", LightweightCharts.LineStyle.Dashed, 2));
 
-    // Previous Day High / Low & 50% Equilibrium
     add(pa.pdh, "PDH", "#eab308", LightweightCharts.LineStyle.SparseDotted, 1);
     add(pa.pdl, "PDL", "#eab308", LightweightCharts.LineStyle.SparseDotted, 1);
     add(pa.equilibrium, "EQ 50%", "#64748b", LightweightCharts.LineStyle.Dotted, 1);
@@ -582,6 +788,7 @@ function selectPrediction(idx) {
     drawForecastPath(item);
     drawLevelLines();
     renderMarkers();
+    renderCompareChart();
 
     const ts = (item.timestamp_utc || "").slice(0, 16).replace("T", " ");
     const box = document.getElementById("selected-detail");
@@ -609,10 +816,12 @@ function setTimeframe(tf) {
 
 window.addEventListener("resize", () => {
     chart.applyOptions({ width: chartContainer.clientWidth });
+    compareChart.applyOptions({ width: compareContainer.clientWidth });
 });
 
 setTimeframe("1h");
 selectPrediction(selectedIdx);
+setCompareMode("history", 1);
 </script>
 </body>
 </html>
@@ -634,6 +843,10 @@ selectPrediction(selectedIdx);
         "__WIN_RATE__": f"{win_rate:.1f}",
         "__WINS__": str(wins),
         "__TOTAL_EVAL__": str(len(evaluated)),
+        "__FC_COUNT__": str(fc_acc.get("evaluated_forecasts", 0)),
+        "__FC_DIR_ACC__": f"{fc_acc.get('direction_accuracy_pct', 0.0):.1f}",
+        "__FC_MAE__": f"{fc_acc.get('avg_mae', 0.0):.4f}" if fc_acc.get("evaluated_forecasts", 0) > 0 else "-",
+        "__FC_BIAS__": bias_label,
         "__TREND_1H__": html.escape(str(latest.get("trend_1h", ""))),
         "__REASONING__": html.escape(str(latest.get("reasoning_short", ""))),
         "__PATTERNS__": patterns_html,
@@ -662,6 +875,7 @@ def main() -> None:
     data, source = get_market_data()
     history = load_history()
     history = evaluate_history(history, data["15m"])
+    history = evaluate_forecast_accuracy(history, data["1h"])
     analysis = run_gemini_analysis(data, history)
     history.append(analysis)
     save_history(history)
