@@ -196,3 +196,95 @@ def format_candles_for_prompt(df: pd.DataFrame, n: int = 24) -> str:
             f"{row['close']:.4f},{int(row['volume'])}"
         )
     return "\n".join(lines)
+def detect_candlestick_patterns(df: pd.DataFrame) -> list[dict]:
+    """Matematicky detekuje klíčové svíčkové formace na celém DataFrame."""
+    df = df.sort_index()
+    patterns: list[dict] = []
+
+    if len(df) < 12:
+        return patterns
+
+    for i in range(2, len(df)):
+        ts = df.index[i]
+        o, h, l, c = (
+            float(df["open"].iloc[i]),
+            float(df["high"].iloc[i]),
+            float(df["low"].iloc[i]),
+            float(df["close"].iloc[i]),
+        )
+        po, ph, pl, pc = (
+            float(df["open"].iloc[i - 1]),
+            float(df["high"].iloc[i - 1]),
+            float(df["low"].iloc[i - 1]),
+            float(df["close"].iloc[i - 1]),
+        )
+        p2o, p2c = float(df["open"].iloc[i - 2]), float(df["close"].iloc[i - 2])
+
+        rng = h - l
+        if rng <= 0:
+            continue
+
+        body = abs(c - o)
+        prev_body = abs(pc - po)
+        upper_wick = h - max(o, c)
+        lower_wick = min(o, c) - l
+
+        found = None
+
+        # 1. Bullish / Bearish Pin Bar (Hammer / Shooting Star)
+        if lower_wick >= max(body * 2.0, rng * 0.55) and upper_wick <= rng * 0.25:
+            found = ("Pin Bar (Bull)", "bullish")
+        elif upper_wick >= max(body * 2.0, rng * 0.55) and lower_wick <= rng * 0.25:
+            found = ("Pin Bar (Bear)", "bearish")
+
+        # 2. Bullish / Bearish Engulfing
+        elif pc < po and c > o and o <= pc and c >= po and body > prev_body * 1.05:
+            found = ("Engulfing (Bull)", "bullish")
+        elif pc > po and c < o and o >= pc and c <= po and body > prev_body * 1.05:
+            found = ("Engulfing (Bear)", "bearish")
+
+        # 3. Morning Star / Evening Star (3-svíčkový obrat)
+        elif (
+            p2c < p2o
+            and prev_body < abs(p2c - p2o) * 0.45
+            and c > o
+            and c > (p2o + p2c) / 2.0
+        ):
+            found = ("Morning Star", "bullish")
+        elif (
+            p2c > p2o
+            and prev_body < abs(p2c - p2o) * 0.45
+            and c < o
+            and c < (p2o + p2c) / 2.0
+        ):
+            found = ("Evening Star", "bearish")
+
+        # 4. Liquidity Sweep (vybrání stop-lossů nad/pod posledními 10 svíčkami)
+        elif i >= 10:
+            recent_low = float(df["low"].iloc[i - 10 : i].min())
+            recent_high = float(df["high"].iloc[i - 10 : i].max())
+            if l < recent_low and c > recent_low and c > o:
+                found = ("Liq Sweep (Bull)", "bullish")
+            elif h > recent_high and c < recent_high and c < o:
+                found = ("Liq Sweep (Bear)", "bearish")
+
+        # 5. Inside Bar a Doji (nižší priorita, jen pokud nebyla silnější formace)
+        if found is None:
+            if h < ph and l > pl:
+                found = ("Inside Bar", "neutral")
+            elif body <= rng * 0.12:
+                found = ("Doji", "neutral")
+
+        if found:
+            name, bias = found
+            patterns.append(
+                {
+                    "time": int(ts.timestamp()),
+                    "time_utc": ts.strftime("%Y-%m-%d %H:%M"),
+                    "name": name,
+                    "bias": bias,
+                    "price": round(c, 4),
+                }
+            )
+
+    return patterns
