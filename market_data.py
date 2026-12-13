@@ -9,8 +9,8 @@ import pandas as pd
 from websocket import create_connection
 
 TV_WS_URL = "wss://data.tradingview.com/socket.io/websocket"
-TV_SYMBOL = os.environ.get("TV_SYMBOL", "FX:NGAS")
-TV_EXCHANGE = os.environ.get("TV_EXCHANGE", "NYMEX")
+TV_SYMBOL = os.environ.get("TV_SYMBOL", "NGAS")
+TV_EXCHANGE = os.environ.get("TV_EXCHANGE", "FX")
 
 INTERVAL_MAP = {
     "1h": "60",
