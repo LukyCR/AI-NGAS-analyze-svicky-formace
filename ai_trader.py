@@ -10,27 +10,30 @@ from market_data import (
     find_support_resistance,
     format_candles_for_prompt,
     detect_candlestick_patterns,
+    detect_institutional_pa,
 )
+from history_manager import compute_learning_stats
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 TRADER_SYSTEM_INSTRUCTION = """
-Jsi zkušený, chladnokrevný intradenní obchodník (prop trader), který se specializuje výhradně na americký zemní plyn (NGAS / Henry Hub).
-Nejsi teoretik – obchoduješ reálný kapitál a tvým hlavním cílem je přežít na extrémně volatilním a nevyzpytatelném trhu s plynem.
+Jsi zkušený, chladnokrevný intradenní obchodník (prop trader), specializovaný na americký zemní plyn (FX:NGAS) a institucionální Price Action (SMC / Liquidity).
+Nejsi teoretik – obchoduješ reálný kapitál na extrémně volatilním trhu s plynem.
 
 Tvoje obchodní pravidla:
-1. Ochrana kapitálu na prvním místě: Pokud je trh v úzkém chopu, bez jasného objemu nebo uprostřed nikde mezi S/R úrovněmi, bez milosti dej "WAIT". Raději žádný obchod než zbytečný Stop Loss.
-2. Respektuj 1H strukturu: Proti silnému 1H impulsu vstupuj jen při jasném vybrání likvidity (liquidity sweep) a silném odmítnutí na 15m/30m.
-3. NGAS dělá dlouhé knoty: Stop Loss nedávej těsně za poslední swing, ale s malou rezervou za klíčovou strukturu nebo objemovou zónu (POC/HVN), aby tě trh zbytečně nevymetl.
-4. Minimální RRR je 1.5: Take Profit směřuj před nejbližší protilehlou silnou S/R nebo objemovou bariéru.
-5. Brutálně upřímná sebereflexe: Pokud v historii vidíš ztrátové obchody, pojmenuj konkrétní chybu (např. vstup proti trendu, moc těsný SL, honění rozjeté svíčky) a reálně tomu přizpůsob dnešní rozhodnutí.
-6. Piš stručně, věcně a v obchodnickém slangu (česky). Žádná vata.
+1. Institucionální Price Action: Hledej konkrétní setupy – QM (Quasimodo), Order Block (OB), FVG / Imbalance, Breaker/Mitigation Block, Liquidity Sweep / SFP nad EQH/EQL nebo PDH/PDL, BOS / CHoCH / MSS a Premium/Discount zóny.
+2. Ochrana kapitálu na prvním místě: V chopu uprostřed nikde (kolem 50% equilibrium bez vybrání likvidity) dej "WAIT".
+3. NGAS dělá dlouhé knoty: Stop Loss umisťuj s rezervou za Order Block, swing nebo likviditní zónu.
+4. Minimální RRR je 1.5: Take Profit směřuj k protilehlé likviditě (EQH/EQL, PDH/PDL, nevyplněný FVG nebo POC).
+5. Učení z vlastního deníku: Aktivně vyhodnocuj statistiku úspěšnosti podle typu setupu a směru. Pokud určitý setup (nebo směr) opakovaně selhává, sniž mu prioritu nebo vyžaduj silnější konfluenci (např. až po jasném CHoCH/MSS).
+6. Predikce budoucí trajektorie: Vždy vygeneruj realistickou 6hodinovou predikci pohybu ceny (6 bodů po 1 hodině), která odpovídá tvé analýze i poučení z historie (např. nejdřív sweep likvidity / retest OB nebo FVG, pak impuls k cíli).
+7. Piš stručně, věcně a v obchodnickém slangu (česky).
 """
 
 
 def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> dict:
-    """Odešle multi-timeframe data + detekované formace + historii chyb do Gemini."""
+    """Odešle multi-timeframe data + SMC/PA struktury + statistiky učení do Gemini."""
     current_price = round(float(data["15m"]["close"].iloc[-1]), 4)
 
     vp_1h = calculate_volume_profile(data["1h"])
@@ -42,11 +45,16 @@ def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> d
     pat_30m = detect_candlestick_patterns(data["30m"])[-5:]
     pat_15m = detect_candlestick_patterns(data["15m"])[-5:]
 
+    pa_1h = detect_institutional_pa(data["1h"])
+    pa_15m = detect_institutional_pa(data["15m"])
+
+    learning_stats = compute_learning_stats(history)
     evaluated = [h for h in history if h.get("status") in ("WIN", "LOSS")][-10:]
     history_summary = [
         {
             "time": h["timestamp_utc"],
             "action": h["action"],
+            "setup_type": h.get("setup_type", "Neuvedený"),
             "entry": h.get("entry_price"),
             "sl": h.get("stop_loss"),
             "tp": h.get("take_profit"),
@@ -58,50 +66,60 @@ def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> d
     ]
 
     prompt = f"""
-Aktuální cena NGAS: {current_price}
+Aktuální cena FX:NGAS: {current_price}
 
-### PŘEDPOČÍTANÉ ÚROVNĚ A OBJEMY
-- 1H Supporty/Rezistence: {json.dumps(sr_1h)}
-- 15m Supporty/Rezistence: {json.dumps(sr_15m)}
-- 1H Volume Profile (POC a HVN): {json.dumps(vp_1h)}
-- 15m Volume Profile (POC a HVN): {json.dumps(vp_15m)}
+### 1. INSTITUCIONÁLNÍ PRICE ACTION & LIKVIDITA (DETEKOVÁNO)
+- 1H SMC/PA (BOS/CHoCH, OB, FVG, EQH/EQL, QML, PDH/PDL, Equilibrium):
+{json.dumps(pa_1h, ensure_ascii=False)}
 
-### DETEKOVANÉ SVÍČKOVÉ FORMACE (POSLEDNÍCH 5 NA KAŽDÉM TF)
-- 1H formace: {json.dumps(pat_1h, ensure_ascii=False)}
-- 30m formace: {json.dumps(pat_30m, ensure_ascii=False)}
-- 15m formace: {json.dumps(pat_15m, ensure_ascii=False)}
+- 15m SMC/PA:
+{json.dumps(pa_15m, ensure_ascii=False)}
 
-### SVÍČKOVÁ DATA (OHLCV)
---- 1H TIMEFRAME (hlavní směr a klíčové zóny) ---
+### 2. SUPPORTY, REZISTENCE & VOLUME PROFILE
+- 1H S/R: {json.dumps(sr_1h)} | 1H Volume Profile: {json.dumps(vp_1h)}
+- 15m S/R: {json.dumps(sr_15m)} | 15m Volume Profile: {json.dumps(vp_15m)}
+
+### 3. SVÍČKOVÉ FORMACE (POSLEDNÍCH 5)
+- 1H: {json.dumps(pat_1h, ensure_ascii=False)}
+- 30m: {json.dumps(pat_30m, ensure_ascii=False)}
+- 15m: {json.dumps(pat_15m, ensure_ascii=False)}
+
+### 4. SVÍČKOVÁ DATA (OHLCV)
+--- 1H TIMEFRAME ---
 {format_candles_for_prompt(data["1h"], 24)}
 
---- 30M TIMEFRAME (struktura a momentum) ---
+--- 30M TIMEFRAME ---
 {format_candles_for_prompt(data["30m"], 24)}
 
---- 15M TIMEFRAME (přesný trigger pro vstup) ---
+--- 15M TIMEFRAME ---
 {format_candles_for_prompt(data["15m"], 24)}
 
-### TVŮJ OBCHODNÍ DENÍK (POSLEDNÍ VYHODNOCENÉ OBCHODY)
-{json.dumps(history_summary, ensure_ascii=False)}
+### 5. STATISTIKA UČENÍ & POSLEDNÍ VYHODNOCENÉ OBCHODY
+Statistika podle setupů a směru: {json.dumps(learning_stats, ensure_ascii=False)}
+Posledních 10 vyhodnocených obchodů: {json.dumps(history_summary, ensure_ascii=False)}
 
 ### ÚKOL:
-Projeď graf jako před otevřením pozice na vlastní účet. Zhodnoť detekované svíčkové formace (Pin Bar, Engulfing, Morning/Evening Star, Liquidity Sweep, Inside Bar, Doji), klíčové S/R, kde leží objem (POC/HVN), zhodnoť chyby z deníku a rozhodni: "LONG", "SHORT" nebo "WAIT".
+1. Identifikuj hlavní institucionální setup (např. "OB + FVG Retest", "QM Reversal", "Liquidity Sweep + CHoCH", "SFP na PDH/PDL", "Fakeout / SR Flip", "Chop / Bez setupu").
+2. Využij statistiku učení z deníku a přizpůsob tomu rozhodnutí ("LONG", "SHORT", "WAIT").
+3. Navrhni realistickou 6hodinovou predikovanou trajektorii ceny (`predicted_path_6h`) – přesně 6 cenových bodů po 1 hodině (`+1h` až `+6h` od aktuální ceny {current_price}).
 
 Vrať VÝHRADNĚ validní JSON v této struktuře:
 {{
   "action": "LONG | SHORT | WAIT",
+  "setup_type": "název institucionálního setupu",
   "confidence_pct": 0,
   "entry_price": 0.0,
   "stop_loss": 0.0,
   "take_profit": 0.0,
   "rrr": 0.0,
-  "trend_1h": "krátký popis 1H biasu a struktury",
-  "patterns_detected": ["nalezené svíčkové formace + TF"],
+  "trend_1h": "krátký popis 1H biasu, struktury (BOS/CHoCH) a Premium/Discount zóny",
+  "patterns_detected": ["nalezené svíčkové a SMC/PA formace + TF"],
   "key_supports": [0.0],
   "key_resistances": [0.0],
-  "volume_analysis": "kde sedí největší objem (POC/HVN) a jak to ovlivňuje vstup",
-  "learning_reflection": "upřímné poučení z předchozích obchodů v deníku",
-  "reasoning_short": "přímé obchodnické zdůvodnění vstupu nebo proč sedíš na rukou (max 3 věty)"
+  "volume_analysis": "kde sedí největší objem (POC/HVN) a likvidita (EQH/EQL/PDH/PDL)",
+  "learning_reflection": "konkrétní poučení ze statistik a posledních obchodů v deníku",
+  "reasoning_short": "přímé obchodnické zdůvodnění vstupu nebo proč sedíš na rukou (max 3 věty)",
+  "predicted_path_6h": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 }}
 """
 
@@ -125,4 +143,12 @@ Vrať VÝHRADNĚ validní JSON v této struktuře:
         if result["status"] == "PENDING"
         else "Bez vstupu (sedím na rukou)"
     )
+
+    # Pojistka formátu 6h predikce
+    raw_path = result.get("predicted_path_6h")
+    if isinstance(raw_path, list):
+        clean_path = [round(float(x), 4) for x in raw_path if isinstance(x, (int, float)) and x > 0][:6]
+    else:
+        clean_path = []
+    result["predicted_path_6h"] = clean_path
     return result
