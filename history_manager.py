@@ -1,5 +1,6 @@
 import os
 import json
+from collections import defaultdict
 from datetime import datetime, timezone
 import pandas as pd
 
@@ -77,3 +78,34 @@ def evaluate_history(history: list[dict], df_15m: pd.DataFrame) -> list[dict]:
             item["outcome_note"] = f"Expirace 6h, zavřeno na {last_close:.4f} (PnL: {pnl:+.4f})"
 
     return history
+
+
+def compute_learning_stats(history: list[dict]) -> dict:
+    """Spočítá statistiku úspěšnosti podle typu Price Action setupu a směru pro učení AI."""
+    evaluated = [h for h in history if h.get("status") in ("WIN", "LOSS")]
+    by_setup = defaultdict(lambda: {"wins": 0, "losses": 0})
+    by_dir = defaultdict(lambda: {"wins": 0, "losses": 0})
+
+    for h in evaluated:
+        key = "wins" if h["status"] == "WIN" else "losses"
+        setup = h.get("setup_type") or "Neuvedený setup"
+        direction = h.get("action") or "UNKNOWN"
+        by_setup[setup][key] += 1
+        by_dir[direction][key] += 1
+
+    def _fmt(bucket: dict) -> dict:
+        out = {}
+        for k, v in bucket.items():
+            total = v["wins"] + v["losses"]
+            out[k] = {
+                "wins": v["wins"],
+                "losses": v["losses"],
+                "win_rate_pct": round(v["wins"] / total * 100, 1) if total else 0.0,
+            }
+        return out
+
+    return {
+        "total_evaluated": len(evaluated),
+        "by_direction": _fmt(by_dir),
+        "by_setup": _fmt(by_setup),
+    }
