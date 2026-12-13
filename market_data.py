@@ -1,86 +1,146 @@
+import json
 import os
+import random
+import re
+import string
+import time
 import numpy as np
 import pandas as pd
-import yfinance as yf
+from websocket import create_connection
 
-TV_SYMBOL = os.environ.get("TV_SYMBOL", "NG1!")
+TV_WS_URL = "wss://data.tradingview.com/socket.io/websocket"
+TV_SYMBOL = os.environ.get("TV_SYMBOL", "FX:NGAS")
 TV_EXCHANGE = os.environ.get("TV_EXCHANGE", "NYMEX")
-YF_TICKER = "NG=F"
+
+INTERVAL_MAP = {
+    "1h": "60",
+    "30m": "30",
+    "15m": "15",
+}
 
 
-def fetch_candles_tv(interval_name: str, n_bars: int = 120) -> pd.DataFrame | None:
-    """Pokusí se stáhnout svíčky přímo z TradingView (neoficiální knihovna)."""
+def _gen_session_id(prefix: str = "cs_") -> str:
+    chars = string.ascii_lowercase + string.digits
+    return prefix + "".join(random.choices(chars, k=12))
+
+
+def _frame_message(func: str, params: list) -> str:
+    payload = json.dumps({"m": func, "p": params}, separators=(",", ":"))
+    return f"~m~{len(payload)}~m~{payload}"
+
+
+def _fetch_tv_once(full_symbol: str, tv_interval: str, n_bars: int = 120) -> pd.DataFrame:
+    """Stáhne OHLCV svíčky přímo přes TradingView WebSocket protokol."""
+    ws = create_connection(
+        TV_WS_URL,
+        header=[
+            "Origin: https://www.tradingview.com",
+            "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+        ],
+        timeout=15,
+    )
+    chart_session = _gen_session_id("cs_")
+    bars: list[dict] = []
+
     try:
-        from tvDatafeed import TvDatafeed, Interval
-
-        interval_map = {
-            "1h": Interval.in_1_hour,
-            "30m": Interval.in_30_minute,
-            "15m": Interval.in_15_minute,
-        }
-        tv = TvDatafeed()
-        df = tv.get_hist(
-            symbol=TV_SYMBOL,
-            exchange=TV_EXCHANGE,
-            interval=interval_map[interval_name],
-            n_bars=n_bars,
+        ws.send(_frame_message("set_auth_token", ["unauthorized_user_token"]))
+        ws.send(_frame_message("chart_create_session", [chart_session, ""]))
+        symbol_spec = json.dumps(
+            {"symbol": full_symbol, "adjustment": "splits"},
+            separators=(",", ":"),
         )
-        if df is None or df.empty:
-            return None
-        df = df[["open", "high", "low", "close", "volume"]].copy()
-        df.index = pd.to_datetime(df.index, utc=True)
-        return df
-    except Exception as e:
-        print(f"[WARN] TradingView fetch selhal pro {interval_name}: {e}")
-        return None
+        ws.send(_frame_message("resolve_symbol", [chart_session, "sds_sym_1", f"={symbol_spec}"]))
+        ws.send(
+            _frame_message(
+                "create_series",
+                [chart_session, "sds_1", "s1", "sds_sym_1", tv_interval, n_bars, ""],
+            )
+        )
+
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            raw = ws.recv()
+            if not raw:
+                continue
+
+            for chunk in re.split(r"~m~\d+~m~", raw):
+                if not chunk:
+                    continue
+                if chunk.startswith("~h~"):
+                    ws.send(f"~m~{len(chunk)}~m~{chunk}")
+                    continue
+
+                try:
+                    msg = json.loads(chunk)
+                except json.JSONDecodeError:
+                    continue
+
+                method = msg.get("m")
+                params = msg.get("p", [])
+
+                if method == "symbol_error":
+                    raise RuntimeError(f"TradingView nezná symbol {full_symbol}: {params}")
+                if method == "protocol_error":
+                    raise RuntimeError(f"TradingView protocol error: {params}")
+
+                if method == "timescale_update" and len(params) > 1 and isinstance(params[1], dict):
+                    series = params[1].get("sds_1", {}).get("s", [])
+                    for entry in series:
+                        v = entry.get("v", [])
+                        if len(v) >= 5:
+                            bars.append(
+                                {
+                                    "time": int(v[0]),
+                                    "open": float(v[1]),
+                                    "high": float(v[2]),
+                                    "low": float(v[3]),
+                                    "close": float(v[4]),
+                                    "volume": float(v[5]) if len(v) > 5 and v[5] is not None else 0.0,
+                                }
+                            )
+
+                if method == "series_completed" and bars:
+                    break
+            else:
+                continue
+            break
+    finally:
+        ws.close()
+
+    if not bars:
+        raise RuntimeError(f"TradingView nevrátil žádné svíčky pro {full_symbol} ({tv_interval})")
+
+    df = pd.DataFrame(bars).drop_duplicates(subset="time").sort_values("time")
+    df["time"] = pd.to_datetime(df["time"], unit="s", utc=True)
+    df = df.set_index("time")[["open", "high", "low", "close", "volume"]]
+    return df.tail(n_bars)
 
 
-def fetch_candles_yf(interval_name: str) -> pd.DataFrame:
-    """Záložní zdroj dat přes Yahoo Finance (NG=F)."""
-    period_map = {"1h": "14d", "30m": "7d", "15m": "5d"}
-    df = yf.download(
-        YF_TICKER,
-        period=period_map[interval_name],
-        interval=interval_name,
-        progress=False,
-        auto_adjust=False,
-    )
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.get_level_values(0)
-    df = df.rename(
-        columns={
-            "Open": "open",
-            "High": "high",
-            "Low": "low",
-            "Close": "close",
-            "Volume": "volume",
-        }
-    )
-    df = df[["open", "high", "low", "close", "volume"]].dropna()
-    if df.index.tz is None:
-        df.index = df.index.tz_localize("UTC")
-    else:
-        df.index = df.index.tz_convert("UTC")
-    return df.tail(120)
+def fetch_candles_tv(interval_name: str, n_bars: int = 120, retries: int = 3) -> pd.DataFrame:
+    """Stáhne svíčky z TradingView s automatickým opakováním při výpadku spojení."""
+    full_symbol = f"{TV_EXCHANGE}:{TV_SYMBOL}"
+    tv_interval = INTERVAL_MAP[interval_name]
+    last_err = None
+
+    for attempt in range(1, retries + 1):
+        try:
+            return _fetch_tv_once(full_symbol, tv_interval, n_bars=n_bars)
+        except Exception as e:
+            last_err = e
+            print(f"[WARN] TradingView pokus {attempt}/{retries} selhal ({interval_name}): {e}")
+            if attempt < retries:
+                time.sleep(2 * attempt)
+
+    raise RuntimeError(f"Nepodařilo se stáhnout data z TradingView ({full_symbol} {interval_name}): {last_err}")
 
 
 def get_market_data() -> tuple[dict[str, pd.DataFrame], str]:
-    """Stáhne data pro 1h, 30m a 15m s fallbackem."""
+    """Stáhne data pro 1h, 30m a 15m přímo z TradingView."""
     data = {}
-    used_fallback = False
     for tf in ["1h", "30m", "15m"]:
-        df = fetch_candles_tv(tf)
-        if df is None or len(df) < 30:
-            df = fetch_candles_yf(tf)
-            used_fallback = True
-        data[tf] = df
-
-    source = (
-        f"Yahoo Finance ({YF_TICKER} - fallback)"
-        if used_fallback
-        else f"TradingView ({TV_EXCHANGE}:{TV_SYMBOL})"
-    )
-    return data, source
+        data[tf] = fetch_candles_tv(tf)
+        time.sleep(0.5)
+    return data, f"TradingView ({TV_EXCHANGE}:{TV_SYMBOL})"
 
 
 def calculate_volume_profile(df: pd.DataFrame, bins: int = 20) -> dict:
