@@ -1,5 +1,7 @@
 import html
 import json
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import pandas as pd
 
 from market_data import (
@@ -19,6 +21,22 @@ from history_manager import (
 from ai_trader import run_gemini_analysis, GEMINI_MODEL
 
 HTML_FILE = "index.html"
+PRAGUE_TZ = ZoneInfo("Europe/Prague")
+
+
+def format_prague_time(iso_str: str, with_seconds: bool = False) -> str:
+    """Převede ISO UTC čas na lokální čas Europe/Prague (CET/CEST)."""
+    if not iso_str:
+        return "-"
+    try:
+        dt = datetime.fromisoformat(iso_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        local_dt = dt.astimezone(PRAGUE_TZ)
+        fmt = "%d.%m.%Y %H:%M:%S %Z" if with_seconds else "%d.%m. %H:%M"
+        return local_dt.strftime(fmt)
+    except Exception:
+        return iso_str[:16].replace("T", " ")
 
 
 def df_to_chart_candles(df: pd.DataFrame) -> list[dict]:
@@ -101,13 +119,13 @@ def generate_html(
             "LOSS": "#ef4444",
             "PENDING": "#38bdf8",
         }.get(st, "#94a3b8")
-        ts_short = item.get("timestamp_utc", "")[:16].replace("T", " ")
+        ts_local = format_prague_time(item.get("timestamp_utc", ""), with_seconds=False)
         setup_label = item.get("setup_type", "-")
         fe = item.get("forecast_eval") or {}
         mae_str = f"{fe['mae']:.4f}" if isinstance(fe.get("mae"), (int, float)) else "-"
         rows_html += f"""
         <tr class="history-row" data-idx="{idx}" onclick="selectPrediction({idx})">
-            <td>{html.escape(ts_short)} UTC</td>
+            <td>{html.escape(ts_local)}</td>
             <td><strong>{html.escape(str(item.get('action')))}</strong></td>
             <td>{html.escape(str(setup_label))}</td>
             <td>{item.get('entry_price', '-')}</td>
@@ -179,7 +197,7 @@ def generate_html(
     <div class="header">
         <div>
             <h1 style="margin:0;">NGAS Institutional AI Trader (1H / 30m / 15m)</h1>
-            <div class="meta">Aktualizováno: __UPDATED_AT__ UTC | Zdroj: __SOURCE__ | Model: __MODEL__ | Setup: <strong>__SETUP_TYPE__</strong></div>
+            <div class="meta">Aktualizováno: __UPDATED_AT__ | Zdroj: __SOURCE__ | Model: __MODEL__ | Setup: <strong>__SETUP_TYPE__</strong></div>
         </div>
         <div class="badge">__ACTION__ (__CONFIDENCE__%)</div>
     </div>
@@ -272,10 +290,10 @@ def generate_html(
     </div>
 
     <div class="section" style="margin-top:20px; overflow-x:auto;">
-        <h2>Historie predikcí (klikni na řádek pro porovnání 6h predikce s realitou v obou grafech)</h2>
+        <h2>Historie predikcí (čas ČR – klikni na řádek pro porovnání v obou grafech)</h2>
         <table>
             <thead>
-                <tr><th>Čas</th><th>Akce</th><th>Setup</th><th>Entry</th><th>SL</th><th>TP</th><th>MAE</th><th>Výsledek</th><th>Poznámka</th></tr>
+                <tr><th>Čas (ČR)</th><th>Akce</th><th>Setup</th><th>Entry</th><th>SL</th><th>TP</th><th>MAE</th><th>Výsledek</th><th>Poznámka</th></tr>
             </thead>
             <tbody>__ROWS__</tbody>
         </table>
@@ -289,6 +307,59 @@ const LEVELS = __LEVELS_JSON__;
 const PATTERNS = __PATTERNS_JSON__;
 const PA_DATA = __PA_JSON__;
 
+const TZ = "Europe/Prague";
+const fmtFull = new Intl.DateTimeFormat("cs-CZ", {
+    timeZone: TZ,
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+});
+const fmtDateOnly = new Intl.DateTimeFormat("cs-CZ", {
+    timeZone: TZ,
+    day: "2-digit",
+    month: "2-digit",
+});
+const fmtTimeOnly = new Intl.DateTimeFormat("cs-CZ", {
+    timeZone: TZ,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+});
+
+function formatPragueUnix(unixSec) {
+    return fmtFull.format(new Date(unixSec * 1000));
+}
+
+function formatPragueIso(isoStr) {
+    const d = new Date(isoStr);
+    return Number.isNaN(d.getTime()) ? String(isoStr || "-") : fmtFull.format(d);
+}
+
+function formatPragueTick(unixSec, tickMarkType) {
+    const d = new Date(unixSec * 1000);
+    // 0 = Year, 1 = Month, 2 = DayOfMonth, 3 = Time, 4 = TimeWithSeconds
+    return tickMarkType <= 2 ? fmtDateOnly.format(d) : fmtTimeOnly.format(d);
+}
+
+const commonChartOptions = {
+    layout: { background: { color: "#0f172a" }, textColor: "#cbd5e1" },
+    grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } },
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+    rightPriceScale: { borderColor: "#334155" },
+    localization: {
+        locale: "cs-CZ",
+        timeFormatter: formatPragueUnix,
+    },
+    timeScale: {
+        borderColor: "#334155",
+        timeVisible: true,
+        secondsVisible: false,
+        tickMarkFormatter: formatPragueTick,
+    },
+};
+
 let currentTf = "1h";
 let selectedIdx = HISTORY.length - 1;
 let showForecast = true;
@@ -296,8 +367,8 @@ let showSmc = true;
 let showLevels = true;
 let showPatterns = false;
 
-let compareMode = "history"; // "history" | "detail"
-let compareHorizon = 1;      // 1, 3, 6
+let compareMode = "history";
+let compareHorizon = 1;
 
 let tradePriceLines = [];
 let levelPriceLines = [];
@@ -305,13 +376,7 @@ let smcPriceLines = [];
 
 // --- GRAF 1: HLAVNÍ SVÍČKOVÝ GRAF ---
 const chartContainer = document.getElementById("tv-chart");
-const chart = LightweightCharts.createChart(chartContainer, {
-    layout: { background: { color: "#0f172a" }, textColor: "#cbd5e1" },
-    grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } },
-    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-    rightPriceScale: { borderColor: "#334155" },
-    timeScale: { borderColor: "#334155", timeVisible: true, secondsVisible: false },
-});
+const chart = LightweightCharts.createChart(chartContainer, commonChartOptions);
 
 const candleSeries = chart.addCandlestickSeries({
     upColor: "#22c55e",
@@ -333,13 +398,7 @@ const forecastSeries = chart.addLineSeries({
 
 // --- GRAF 2: POROVNÁNÍ PREDIKCE VS. REALITA ---
 const compareContainer = document.getElementById("compare-chart");
-const compareChart = LightweightCharts.createChart(compareContainer, {
-    layout: { background: { color: "#0f172a" }, textColor: "#cbd5e1" },
-    grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } },
-    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-    rightPriceScale: { borderColor: "#334155" },
-    timeScale: { borderColor: "#334155", timeVisible: true, secondsVisible: false },
-});
+const compareChart = LightweightCharts.createChart(compareContainer, commonChartOptions);
 
 const cmpActualSeries = compareChart.addLineSeries({
     color: "#22c55e",
@@ -440,24 +499,23 @@ function renderCompareChart() {
         compareChart.timeScale().fitContent();
 
         const fe = item.forecast_eval;
-        const ts = (item.timestamp_utc || "").slice(0, 16).replace("T", " ");
+        const tsLocal = formatPragueIso(item.timestamp_utc);
         if (fe && fe.points_evaluated > 0) {
             const dirText = fe.direction_hit === true ? "TREFEN" : (fe.direction_hit === false ? "MIMO" : "-");
             const biasHint = fe.bias > 0 ? "(AI přestřelila nahoru)" : (fe.bias < 0 ? "(AI podstřelila dolů)" : "(přesně)");
             detailBox.innerHTML = `
-                <strong>Detail predikce z ${escapeHtml(ts)} UTC:</strong>
+                <strong>Detail predikce z ${escapeHtml(tsLocal)}:</strong>
                 Vyhodnoceno ${fe.points_evaluated}/${fe.total_points} h |
                 MAE: <strong>${fe.mae}</strong> |
                 Bias: <strong>${fe.bias > 0 ? "+" : ""}${fe.bias}</strong> ${biasHint} |
                 Směr: <strong>${dirText}</strong>
             `;
         } else {
-            detailBox.innerHTML = `<strong>Detail predikce z ${escapeHtml(ts)} UTC:</strong> Zatím čeká na uzavření budoucích 1H svíček pro srovnání s realitou.`;
+            detailBox.innerHTML = `<strong>Detail predikce z ${escapeHtml(tsLocal)}:</strong> Zatím čeká na uzavření budoucích 1H svíček pro srovnání s realitou.`;
         }
         return;
     }
 
-    // Režim "history": spojitá křivka skutečnosti vs. AI predikcí s předstihem +1h / +3h / +6h
     const actualMap = new Map();
     (CANDLES["1h"] || []).forEach(c => {
         actualMap.set(c.time, c.close);
@@ -469,7 +527,6 @@ function renderCompareChart() {
         const baseSec = floorToHourSec(item.timestamp_utc);
         if (baseSec === null) return;
 
-        // Doplníme i starší uložené reálné body, které už odrolovaly z posledních 120 svíček
         if (typeof item.current_price === "number" && item.current_price > 0 && !actualMap.has(baseSec)) {
             actualMap.set(baseSec, item.current_price);
         }
@@ -494,7 +551,6 @@ function renderCompareChart() {
         .sort((a, b) => a[0] - b[0])
         .map(([time, value]) => ({ time, value }));
 
-    // Zobrazíme skutečnost v rozsahu od první predikce (nebo posledních 48h), aby graf nebyl zbytečně roztažený
     const minPredTime = predData.length ? predData[0].time - 6 * 3600 : 0;
     const actualData = Array.from(actualMap.entries())
         .filter(([time]) => time >= minPredTime)
@@ -790,10 +846,10 @@ function selectPrediction(idx) {
     renderMarkers();
     renderCompareChart();
 
-    const ts = (item.timestamp_utc || "").slice(0, 16).replace("T", " ");
+    const tsLocal = formatPragueIso(item.timestamp_utc);
     const box = document.getElementById("selected-detail");
     box.innerHTML = `
-        <strong>Vybraná analýza (${escapeHtml(ts)} UTC):</strong>
+        <strong>Vybraná analýza (${escapeHtml(tsLocal)}):</strong>
         ${escapeHtml(item.action)} | Setup: <strong>${escapeHtml(item.setup_type || "-")}</strong> | Stav: <strong>${escapeHtml(item.status)}</strong>
         | Entry: ${escapeHtml(item.entry_price)} | SL: ${escapeHtml(item.stop_loss)} | TP: ${escapeHtml(item.take_profit)}
         <div style="margin-top:6px; color:#cbd5e1;"><strong>Zdůvodnění:</strong> ${escapeHtml(item.reasoning_short)}</div>
@@ -829,7 +885,7 @@ setCompareMode("history", 1);
 
     replacements = {
         "__BADGE_COLOR__": badge_color,
-        "__UPDATED_AT__": html.escape(latest["timestamp_utc"][:19].replace("T", " ")),
+        "__UPDATED_AT__": html.escape(format_prague_time(latest["timestamp_utc"], with_seconds=True)),
         "__SOURCE__": html.escape(source),
         "__MODEL__": html.escape(GEMINI_MODEL),
         "__SETUP_TYPE__": html.escape(str(latest.get("setup_type", "Neuvedený"))),
