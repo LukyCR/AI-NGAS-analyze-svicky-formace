@@ -66,9 +66,9 @@ def safe_json_for_script(obj) -> str:
 
 
 def build_levels_payload(data: dict[str, pd.DataFrame]) -> dict:
-    """Připraví předpočítané S/R úrovně a Volume Profile POC pro 1h a 15m."""
+    """Připraví předpočítané S/R úrovně a Volume Profile POC pro 1h, 30m a 15m."""
     levels = {}
-    for tf in ("1h", "15m"):
+    for tf in ("1h", "30m", "15m"):
         vp = calculate_volume_profile(data[tf])
         sr = find_support_resistance(data[tf])
         levels[tf] = {
@@ -82,7 +82,7 @@ def build_levels_payload(data: dict[str, pd.DataFrame]) -> dict:
 def generate_html(
     history: list[dict], data: dict[str, pd.DataFrame], source: str
 ) -> None:
-    """Vygeneruje HTML stránku s hlavním grafem a druhým grafem Predikce AI vs. Skutečnost."""
+    """Vygeneruje HTML stránku s hlavním grafem (1H/30m/15m) a grafem Predikce AI vs. Skutečnost."""
     latest = history[-1]
     evaluated = [h for h in history if h.get("status") in ("WIN", "LOSS")]
     wins = sum(1 for h in evaluated if h["status"] == "WIN")
@@ -139,15 +139,18 @@ def generate_html(
 
     candles_payload = {
         "1h": df_to_chart_candles(data["1h"]),
+        "30m": df_to_chart_candles(data["30m"]),
         "15m": df_to_chart_candles(data["15m"]),
     }
     levels_payload = build_levels_payload(data)
     patterns_payload = {
         "1h": detect_candlestick_patterns(data["1h"]),
+        "30m": detect_candlestick_patterns(data["30m"]),
         "15m": detect_candlestick_patterns(data["15m"]),
     }
     pa_payload = {
         "1h": detect_institutional_pa(data["1h"]),
+        "30m": detect_institutional_pa(data["30m"]),
         "15m": detect_institutional_pa(data["15m"]),
     }
 
@@ -226,6 +229,7 @@ def generate_html(
             </div>
             <div class="btn-group">
                 <button class="btn active" id="btn-1h" onclick="setTimeframe('1h')">1H</button>
+                <button class="btn" id="btn-30m" onclick="setTimeframe('30m')">30m</button>
                 <button class="btn" id="btn-15m" onclick="setTimeframe('15m')">15m</button>
                 <button class="btn active" id="btn-forecast" onclick="toggleForecast()">Predikce AI</button>
                 <button class="btn active" id="btn-smc" onclick="toggleSmc()">SMC / PA</button>
@@ -859,6 +863,7 @@ function selectPrediction(idx) {
 function setTimeframe(tf) {
     currentTf = tf;
     document.getElementById("btn-1h").classList.toggle("active", tf === "1h");
+    document.getElementById("btn-30m").classList.toggle("active", tf === "30m");
     document.getElementById("btn-15m").classList.toggle("active", tf === "15m");
     candleSeries.setData(CANDLES[tf] || []);
     drawSmcLines();
