@@ -174,6 +174,55 @@
     "timestamp_utc": "2026-12-13T16:57:01.855519+00:00",
     "current_price": 3.9961,
     "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je v Premium zóně (nad 50% equilibrium 3.8115), po nedávném CHoCH dolů na 3.9696 se cena plácá v konsolidaci kolem 3.9961.",
+    "patterns_detected": [
+      "15m Evening Star (bearish)",
+      "15m Pin Bar (bearish)",
+      "1H S/R zóna 4.00",
+      "15m Equilibrium (3.9939)"
+    ],
+    "key_supports": [
+      3.9696,
+      3.9554,
+      3.8941
+    ],
+    "key_resistances": [
+      4.0326,
+      4.0596,
+      4.0936
+    ],
+    "volume_analysis": "15m POC sedí na 4.0225, silný uzlík objemu na 3.9788. Likvidita leží v ekvidistantních high (EQH) kolem 4.058-4.059 a lows na 3.955.",
+    "learning_reflection": "Zatím nemám historická data pro vyhodnocení odchylek (MAE/Bias = 0). Držím se přísného pravidla: v chopu uprostřed 15m equilibrium zóny (3.9939 vs aktuální 3.9961) bez jasného sweepu likvidity nebo retestu OB/FVG neobchoduji a dávám WAIT.",
+    "reasoning_short": "Cena se nachází přesně na 15m equilibrium uprostřed rostoucího a klesajícího šumu bez vybrání vnějších likvidit. NGAS má dlouhé knoty, proto v této zóně nenasazuji kapitál. Čekám na test PDH 4.0326 nebo sweep pod 3.955.",
+    "predicted_path_6h": [
+      3.992,
+      3.985,
+      3.978,
+      3.99,
+      4.005,
+      4.012
+    ],
+    "timestamp_utc": "2026-12-13T17:06:39.692413+00:00",
+    "current_price": 3.9961,
+    "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
