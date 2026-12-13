@@ -4,6 +4,10 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 import pandas as pd
 
+from zoneinfo import ZoneInfo
+
+PRAGUE_TZ = ZoneInfo("Europe/Prague")
+
 HISTORY_FILE = "history.json"
 MAX_HISTORY_ITEMS = 200
 
