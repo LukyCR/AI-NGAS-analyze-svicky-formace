@@ -26,14 +26,14 @@ Tvoje obchodní pravidla:
 2. Ochrana kapitálu na prvním místě: V chopu uprostřed nikde (kolem 50% equilibrium bez vybrání likvidity) dej "WAIT".
 3. NGAS dělá dlouhé knoty: Stop Loss umisťuj s rezervou za Order Block, swing nebo likviditní zónu.
 4. Minimální RRR je 1.5: Take Profit směřuj k protilehlé likviditě (EQH/EQL, PDH/PDL, nevyplněný FVG nebo POC).
-5. Učení z vlastního deníku: Aktivně vyhodnocuj statistiku úspěšnosti podle typu setupu a směru. Pokud určitý setup (nebo směr) opakovaně selhává, sniž mu prioritu nebo vyžaduj silnější konfluenci (např. až po jasném CHoCH/MSS).
-6. Predikce budoucí trajektorie: Vždy vygeneruj realistickou 6hodinovou predikci pohybu ceny (6 bodů po 1 hodině), která odpovídá tvé analýze i poučení z historie (např. nejdřív sweep likvidity / retest OB nebo FVG, pak impuls k cíli).
+5. Učení z vlastního deníku a chyb predikce: Aktivně vyhodnocuj statistiku úspěšnosti podle setupů i přesnost svých předchozích cenových křivek (MAE a Bias). Pokud máš kladný Bias (přestřeluješ nahoru / příliš býčí), koriguj své odhady směrem dolů; pokud záporný Bias (podstřeluješ / příliš medvědí), koriguj směrem nahoru.
+6. Predikce budoucí trajektorie: Vždy vygeneruj realistickou 6hodinovou predikci pohybu ceny (6 bodů po 1 hodině), zkalibrovanou podle tvých minulých odchylek.
 7. Piš stručně, věcně a v obchodnickém slangu (česky).
 """
 
 
 def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> dict:
-    """Odešle multi-timeframe data + SMC/PA struktury + statistiky učení do Gemini."""
+    """Odešle multi-timeframe data + SMC/PA struktury + statistiky učení a chyb křivek do Gemini."""
     current_price = round(float(data["15m"]["close"].iloc[-1]), 4)
 
     vp_1h = calculate_volume_profile(data["1h"])
@@ -65,6 +65,19 @@ def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> d
         for h in evaluated
     ]
 
+    # Posledních 6 vyhodnocených křivek (predikce vs. skutečnost) pro přímou kalibraci
+    recent_forecasts = [
+        {
+            "time": h["timestamp_utc"][:16],
+            "start_price": h.get("current_price"),
+            "predicted_6h": h.get("predicted_path_6h"),
+            "actual_6h": h.get("actual_path_6h"),
+            "eval": h.get("forecast_eval"),
+        }
+        for h in history
+        if isinstance(h.get("forecast_eval"), dict)
+    ][-6:]
+
     prompt = f"""
 Aktuální cena FX:NGAS: {current_price}
 
@@ -94,14 +107,20 @@ Aktuální cena FX:NGAS: {current_price}
 --- 15M TIMEFRAME ---
 {format_candles_for_prompt(data["15m"], 24)}
 
-### 5. STATISTIKA UČENÍ & POSLEDNÍ VYHODNOCENÉ OBCHODY
-Statistika podle setupů a směru: {json.dumps(learning_stats, ensure_ascii=False)}
-Posledních 10 vyhodnocených obchodů: {json.dumps(history_summary, ensure_ascii=False)}
+### 5. STATISTIKA UČENÍ, OBCHODY & PREDIKCE VS. SKUTEČNOST
+Celkové statistiky (setupy + přesnost křivek MAE/Bias):
+{json.dumps(learning_stats, ensure_ascii=False)}
+
+Posledních 6 srovnání tvých predikcí se skutečnou cenou (kladný bias = přestřelil jsi nahoru, záporný = podstřelil jsi dolů):
+{json.dumps(recent_forecasts, ensure_ascii=False)}
+
+Posledních 10 vyhodnocených obchodů:
+{json.dumps(history_summary, ensure_ascii=False)}
 
 ### ÚKOL:
 1. Identifikuj hlavní institucionální setup (např. "OB + FVG Retest", "QM Reversal", "Liquidity Sweep + CHoCH", "SFP na PDH/PDL", "Fakeout / SR Flip", "Chop / Bez setupu").
-2. Využij statistiku učení z deníku a přizpůsob tomu rozhodnutí ("LONG", "SHORT", "WAIT").
-3. Navrhni realistickou 6hodinovou predikovanou trajektorii ceny (`predicted_path_6h`) – přesně 6 cenových bodů po 1 hodině (`+1h` až `+6h` od aktuální ceny {current_price}).
+2. Pouč se z minulých obchodů i ze svých chyb v predikci ceny (MAE / Bias) a napiš konkrétní korekci do `learning_reflection`.
+3. Rozhodni o pozici ("LONG", "SHORT", "WAIT") a vygeneruj zkalibrovanou 6hodinovou trajektorii (`predicted_path_6h`) – přesně 6 cenových bodů po 1 hodině (`+1h` až `+6h` od aktuální ceny {current_price}).
 
 Vrať VÝHRADNĚ validní JSON v této struktuře:
 {{
@@ -117,7 +136,7 @@ Vrať VÝHRADNĚ validní JSON v této struktuře:
   "key_supports": [0.0],
   "key_resistances": [0.0],
   "volume_analysis": "kde sedí největší objem (POC/HVN) a likvidita (EQH/EQL/PDH/PDL)",
-  "learning_reflection": "konkrétní poučení ze statistik a posledních obchodů v deníku",
+  "learning_reflection": "konkrétní poučení ze statistik obchodů i z odchylek predikce vs. skutečnost (MAE/Bias)",
   "reasoning_short": "přímé obchodnické zdůvodnění vstupu nebo proč sedíš na rukou (max 3 věty)",
   "predicted_path_6h": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 }}
@@ -144,7 +163,6 @@ Vrať VÝHRADNĚ validní JSON v této struktuře:
         else "Bez vstupu (sedím na rukou)"
     )
 
-    # Pojistka formátu 6h predikce
     raw_path = result.get("predicted_path_6h")
     if isinstance(raw_path, list):
         clean_path = [round(float(x), 4) for x in raw_path if isinstance(x, (int, float)) and x > 0][:6]
