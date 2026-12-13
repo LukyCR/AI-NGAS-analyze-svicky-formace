@@ -233,19 +233,14 @@ def detect_candlestick_patterns(df: pd.DataFrame) -> list[dict]:
 
         found = None
 
-        # 1. Bullish / Bearish Pin Bar (Hammer / Shooting Star)
         if lower_wick >= max(body * 2.0, rng * 0.55) and upper_wick <= rng * 0.25:
             found = ("Pin Bar (Bull)", "bullish")
         elif upper_wick >= max(body * 2.0, rng * 0.55) and lower_wick <= rng * 0.25:
             found = ("Pin Bar (Bear)", "bearish")
-
-        # 2. Bullish / Bearish Engulfing
         elif pc < po and c > o and o <= pc and c >= po and body > prev_body * 1.05:
             found = ("Engulfing (Bull)", "bullish")
         elif pc > po and c < o and o >= pc and c <= po and body > prev_body * 1.05:
             found = ("Engulfing (Bear)", "bearish")
-
-        # 3. Morning Star / Evening Star (3-svíčkový obrat)
         elif (
             p2c < p2o
             and prev_body < abs(p2c - p2o) * 0.45
@@ -260,17 +255,14 @@ def detect_candlestick_patterns(df: pd.DataFrame) -> list[dict]:
             and c < (p2o + p2c) / 2.0
         ):
             found = ("Evening Star", "bearish")
-
-        # 4. Liquidity Sweep (vybrání stop-lossů nad/pod posledními 10 svíčkami)
         elif i >= 10:
             recent_low = float(df["low"].iloc[i - 10 : i].min())
             recent_high = float(df["high"].iloc[i - 10 : i].max())
             if l < recent_low and c > recent_low and c > o:
-                found = ("Liq Sweep (Bull)", "bullish")
+                found = ("SFP / Sweep (Bull)", "bullish")
             elif h > recent_high and c < recent_high and c < o:
-                found = ("Liq Sweep (Bear)", "bearish")
+                found = ("SFP / Sweep (Bear)", "bearish")
 
-        # 5. Inside Bar a Doji (nižší priorita, jen pokud nebyla silnější formace)
         if found is None:
             if h < ph and l > pl:
                 found = ("Inside Bar", "neutral")
@@ -290,3 +282,202 @@ def detect_candlestick_patterns(df: pd.DataFrame) -> list[dict]:
             )
 
     return patterns
+
+
+def detect_institutional_pa(df: pd.DataFrame, swing_window: int = 3) -> dict:
+    """
+    Detekuje institucionální Price Action & Liquidity struktury:
+    BOS, CHoCH/MSS, Order Blocks (OB), FVG/Imbalance, EQH/EQL, PDH/PDL,
+    Quasimodo (QML) a Premium/Discount (50% Equilibrium).
+    """
+    df = df.sort_index()
+    n = len(df)
+    if n < 20:
+        return {
+            "structure_events": [],
+            "fvgs": [],
+            "order_blocks": [],
+            "eqh": [],
+            "eql": [],
+            "qml": [],
+            "pdh": None,
+            "pdl": None,
+            "equilibrium": None,
+            "zone_status": "UNKNOWN",
+        }
+
+    # 1. Swing Highs & Swing Lows
+    swing_highs: list[tuple[int, int, float]] = []
+    swing_lows: list[tuple[int, int, float]] = []
+    for i in range(swing_window, n - swing_window):
+        hi = float(df["high"].iloc[i])
+        lo = float(df["low"].iloc[i])
+        ts = int(df.index[i].timestamp())
+        if hi == float(df["high"].iloc[i - swing_window : i + swing_window + 1].max()):
+            swing_highs.append((i, ts, hi))
+        if lo == float(df["low"].iloc[i - swing_window : i + swing_window + 1].min()):
+            swing_lows.append((i, ts, lo))
+
+    # 2. BOS & CHoCH/MSS + Order Blocks
+    structure_events: list[dict] = []
+    order_blocks: list[dict] = []
+    trend = None  # "bull" | "bear"
+    last_sh = swing_highs[0] if swing_highs else None
+    last_sl = swing_lows[0] if swing_lows else None
+
+    sh_idx_map = {idx: (ts, val) for idx, ts, val in swing_highs}
+    sl_idx_map = {idx: (ts, val) for idx, ts, val in swing_lows}
+
+    for i in range(swing_window + 1, n):
+        if i - 1 in sh_idx_map:
+            last_sh = (i - 1, sh_idx_map[i - 1][0], sh_idx_map[i - 1][1])
+        if i - 1 in sl_idx_map:
+            last_sl = (i - 1, sl_idx_map[i - 1][0], sl_idx_map[i - 1][1])
+
+        close_i = float(df["close"].iloc[i])
+        ts_i = int(df.index[i].timestamp())
+
+        if last_sh and close_i > last_sh[2]:
+            ev_type = "CHoCH (Bull)" if trend == "bear" else "BOS (Bull)"
+            structure_events.append(
+                {
+                    "time": ts_i,
+                    "type": ev_type,
+                    "bias": "bullish",
+                    "price": round(last_sh[2], 4),
+                }
+            )
+            # Poslední medvědí svíčka před průrazem = Bullish Order Block
+            for j in range(i - 1, max(0, i - 10), -1):
+                if float(df["close"].iloc[j]) < float(df["open"].iloc[j]):
+                    order_blocks.append(
+                        {
+                            "bias": "bullish",
+                            "high": round(float(df["high"].iloc[j]), 4),
+                            "low": round(float(df["low"].iloc[j]), 4),
+                            "mid": round(float((df["high"].iloc[j] + df["low"].iloc[j]) / 2.0), 4),
+                            "time": int(df.index[j].timestamp()),
+                        }
+                    )
+                    break
+            trend = "bull"
+            last_sh = None
+
+        elif last_sl and close_i < last_sl[2]:
+            ev_type = "CHoCH (Bear)" if trend == "bull" else "BOS (Bear)"
+            structure_events.append(
+                {
+                    "time": ts_i,
+                    "type": ev_type,
+                    "bias": "bearish",
+                    "price": round(last_sl[2], 4),
+                }
+            )
+            # Poslední býčí svíčka před průrazem = Bearish Order Block
+            for j in range(i - 1, max(0, i - 10), -1):
+                if float(df["close"].iloc[j]) > float(df["open"].iloc[j]):
+                    order_blocks.append(
+                        {
+                            "bias": "bearish",
+                            "high": round(float(df["high"].iloc[j]), 4),
+                            "low": round(float(df["low"].iloc[j]), 4),
+                            "mid": round(float((df["high"].iloc[j] + df["low"].iloc[j]) / 2.0), 4),
+                            "time": int(df.index[j].timestamp()),
+                        }
+                    )
+                    break
+            trend = "bear"
+            last_sl = None
+
+    # 3. Nevyplněné FVG (Fair Value Gap / Imbalance) za posledních 40 svíček
+    fvgs: list[dict] = []
+    start_fvg = max(2, n - 40)
+    for i in range(start_fvg, n):
+        h_prev2 = float(df["high"].iloc[i - 2])
+        l_prev2 = float(df["low"].iloc[i - 2])
+        h_curr = float(df["high"].iloc[i])
+        l_curr = float(df["low"].iloc[i])
+
+        if l_curr > h_prev2:
+            # Kontrola, zda FVG nebyl později zcela vyplněn
+            subsequent_low = float(df["low"].iloc[i + 1 :].min()) if i + 1 < n else l_curr
+            if subsequent_low > h_prev2:
+                fvgs.append(
+                    {
+                        "bias": "bullish",
+                        "top": round(l_curr, 4),
+                        "bottom": round(h_prev2, 4),
+                        "mid": round((l_curr + h_prev2) / 2.0, 4),
+                        "time": int(df.index[i - 1].timestamp()),
+                    }
+                )
+        elif h_curr < l_prev2:
+            subsequent_high = float(df["high"].iloc[i + 1 :].max()) if i + 1 < n else h_curr
+            if subsequent_high < l_prev2:
+                fvgs.append(
+                    {
+                        "bias": "bearish",
+                        "top": round(l_prev2, 4),
+                        "bottom": round(h_curr, 4),
+                        "mid": round((l_prev2 + h_curr) / 2.0, 4),
+                        "time": int(df.index[i - 1].timestamp()),
+                    }
+                )
+
+    # 4. Equal Highs (EQH) & Equal Lows (EQL) – tolerance 0.15 %
+    eqh: list[float] = []
+    for a in range(len(swing_highs)):
+        for b in range(a + 1, len(swing_highs)):
+            p1, p2 = swing_highs[a][2], swing_highs[b][2]
+            if abs(p1 - p2) / max(p1, 1e-6) <= 0.0015:
+                eqh.append(round((p1 + p2) / 2.0, 4))
+    eqh = sorted(set(eqh))[-2:]
+
+    eql: list[float] = []
+    for a in range(len(swing_lows)):
+        for b in range(a + 1, len(swing_lows)):
+            p1, p2 = swing_lows[a][2], swing_lows[b][2]
+            if abs(p1 - p2) / max(p1, 1e-6) <= 0.0015:
+                eql.append(round((p1 + p2) / 2.0, 4))
+    eql = sorted(set(eql))[:2]
+
+    # 5. Quasimodo (QML) – detekce posledního HH->LL nebo LL->HH
+    qml: list[dict] = []
+    if len(swing_highs) >= 2 and len(swing_lows) >= 2:
+        sh1, sh2 = swing_highs[-2], swing_highs[-1]
+        sl1, sl2 = swing_lows[-2], swing_lows[-1]
+        if sh2[2] > sh1[2] and sl2[2] < sl1[2] and sl2[0] > sh2[0]:
+            qml.append({"bias": "bearish", "price": round(sh1[2], 4), "label": "Bear QML"})
+        if sl2[2] < sl1[2] and sh2[2] > sh1[2] and sh2[0] > sl2[0]:
+            qml.append({"bias": "bullish", "price": round(sl1[2], 4), "label": "Bull QML"})
+
+    # 6. Previous Day High / Low (PDH / PDL)
+    dates = sorted(set(df.index.date))
+    pdh, pdl = None, None
+    if len(dates) >= 2:
+        prev_day = dates[-2]
+        prev_df = df[df.index.date == prev_day]
+        if not prev_df.empty:
+            pdh = round(float(prev_df["high"].max()), 4)
+            pdl = round(float(prev_df["low"].min()), 4)
+
+    # 7. Premium / Discount & 50% Equilibrium za posledních 60 svíček
+    recent_range = df.tail(60)
+    rng_high = float(recent_range["high"].max())
+    rng_low = float(recent_range["low"].min())
+    eq = round((rng_high + rng_low) / 2.0, 4)
+    curr_close = float(df["close"].iloc[-1])
+    zone_status = "PREMIUM (nad 50%)" if curr_close > eq else "DISCOUNT (pod 50%)"
+
+    return {
+        "structure_events": structure_events[-8:],
+        "fvgs": fvgs[-3:],
+        "order_blocks": order_blocks[-3:],
+        "eqh": eqh,
+        "eql": eql,
+        "qml": qml,
+        "pdh": pdh,
+        "pdl": pdl,
+        "equilibrium": eq,
+        "zone_status": zone_status,
+    }
