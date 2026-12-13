@@ -223,6 +223,55 @@
     "timestamp_utc": "2026-12-13T17:06:39.692413+00:00",
     "current_price": 3.9961,
     "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je v konsolidaci po předchozím CHoCH (Bear) na 3.9696 a následném odrazu. Trh se nachází v Premium zóně nad 50% equilibrium (3.81), ale v těsné blízkosti 15m equilibrium (3.9939). Chybí jasný směr.",
+    "patterns_detected": [
+      "Pin Bar (Bear) 1H",
+      "Evening Star 30M",
+      "Pin Bar (Bear) 15M",
+      "BOS/CHoCH na 15M"
+    ],
+    "key_supports": [
+      3.9696,
+      3.8941,
+      3.5906
+    ],
+    "key_resistances": [
+      4.0326,
+      4.0596,
+      4.0936
+    ],
+    "volume_analysis": "15m POC sedí na 4.0225, nejbližší silné volume node u aktuální ceny na 3.9788 a 4.0116. Likvidita je rozptýlená mezi 15m EQH (4.0583-4.0596) a EQL (3.955-4.005).",
+    "learning_reflection": "Zatím bez historických dat v deníku (0 vyhodnocených obchodů). Vzhledem k vysoké volatilitě NGAS a pozici ceny uprostřed range bez jasného sweepu likvidity nebo retestu klíčového OB zachovávám disciplínu a neobchoduji v chopu.",
+    "reasoning_short": "Cena se plácá kolem 3.996 Equilibrium na 15M bez vybrání jasné likvidity nad EQH nebo pod EQL. Dlouhé knoty na obě strany a absence čistého SMC setupu velí sedět na rukou. Čekáme na sweep.",
+    "predicted_path_6h": [
+      3.994,
+      3.985,
+      3.978,
+      3.985,
+      4.002,
+      4.015
+    ],
+    "timestamp_utc": "2026-12-13T17:57:22.955124+00:00",
+    "current_price": 3.9961,
+    "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
