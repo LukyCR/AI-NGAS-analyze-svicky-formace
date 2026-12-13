@@ -2,7 +2,7 @@ name: NGAS Hourly AI Technical Analysis
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '0 5-22 * * 1-5'   # 5:00–22:00 UTC pokrývá 7:00–23:00 ČR v zimě i v létě
   workflow_dispatch:
 
 permissions:
@@ -16,16 +16,35 @@ jobs:
   analyze:
     runs-on: ubuntu-latest
     steps:
+      - name: Kontrola obchodního okna (Po–Pá 7:00–23:00 ČR)
+        id: time-check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DOW=$(TZ=Europe/Prague date +%u)
+          HOUR=$(TZ=Europe/Prague date +%H)
+          if [ "$DOW" -le 5 ] && [ $((10#$HOUR)) -ge 7 ] && [ $((10#$HOUR)) -le 23 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Mimo okno (den=$DOW, hodina=$HOUR ČR) – přeskakuji."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repozitáře
+        if: steps.time-check.outputs.run == 'true'
         uses: actions/checkout@v6
 
       - name: Nastavení Pythonu
+        if: steps.time-check.outputs.run == 'true'
         id: setup-python
         uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
       - name: Cache Python prostředí (.venv)
+        if: steps.time-check.outputs.run == 'true'
         id: cache-venv
         uses: actions/cache@v5
         with:
@@ -33,25 +52,27 @@ jobs:
           key: ${{ runner.os }}-venv-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('requirements.txt') }}
 
       - name: Instalace závislostí (jen pokud není v cache)
-        if: steps.cache-venv.outputs.cache-hit != 'true'
+        if: steps.time-check.outputs.run == 'true' && steps.cache-venv.outputs.cache-hit != 'true'
         run: |
           python -m venv .venv
           .venv/bin/pip install --upgrade pip
           .venv/bin/pip install -r requirements.txt
 
       - name: Spuštění analýzy a generování HTML
+        if: steps.time-check.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: .venv/bin/python build_page.py
 
       - name: Uložení historie a HTML na GitHub
+        if: steps.time-check.outputs.run == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add history.json index.html
           if ! git diff --staged --quiet; then
-            git commit -m "Update NGAS analysis $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git commit -m "Update NGAS analysis $(TZ=Europe/Prague date +'%Y-%m-%d %H:%M %Z')"
             git pull --rebase -X theirs origin main
             git push origin main
           fi
