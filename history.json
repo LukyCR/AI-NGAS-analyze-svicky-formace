@@ -214,15 +214,15 @@
       3.8519,
       3.933,
       3.9126,
-      null,
-      null,
+      3.9091,
+      3.9079,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0738,
-      "bias": -0.0738,
+      "mae": 0.0827,
+      "bias": -0.0827,
       "direction_hit": false
     }
   },
@@ -266,6 +266,62 @@
     "timestamp_utc": "2026-12-14T19:55:19.292479+00:00",
     "current_price": 3.9126,
     "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení"
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.9091,
+      3.9079,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 2,
+      "total_points": 6,
+      "mae": 0.012,
+      "bias": -0.012,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 30,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura v Premium zóně (nad 50% equilibrium 3.8423), po předchozím CHoCH dolů a následném pin-barovém odrazu se cena plácá uprostřed 1H rozsahu kolem 3.9079 bez jasného impulzu.",
+    "patterns_detected": [
+      "Pin Bar (Bull) - 1H",
+      "Pin Bar (Bull) - 30m",
+      "Morning Star - 15m"
+    ],
+    "key_supports": [
+      3.891,
+      3.8574,
+      3.7939
+    ],
+    "key_resistances": [
+      3.928,
+      3.9675,
+      4.0596
+    ],
+    "volume_analysis": "Největší 15m objemy sedí na POC 4.0102 a 3.9125. Likvidita leží na 15m EQH (3.9295-3.9329) a EQL (3.8594-3.8635).",
+    "learning_reflection": "Minulé predikce vykazovaly občasné přílišné nagativní zkreslení (bias) v rozkmity trendu, proto kalibruji predikci 6H trajektorie s ohledem na aktuální konsolidaci těsně pod lokální rezistencí umírněněji. Současně pravidlo velí: v chopu uprostřed nikde bez jasného sweepu likvidity zůstávám na rukou.",
+    "reasoning_short": "Cena se nachází v Premium zóně a v konsolidaci uprostřed bez jasného testu extrémní likvidity (EQH/EQL). Ochrana kapitálu má přednost, proto nedávám exekuci a čekám na setup SFP nebo OB retestu.",
+    "predicted_path_6h": [
+      3.905,
+      3.912,
+      3.918,
+      3.91,
+      3.895,
+      3.885
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-14T21:07:01.890040+00:00",
+    "current_price": 3.9079,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
