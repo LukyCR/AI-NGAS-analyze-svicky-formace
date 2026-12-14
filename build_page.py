@@ -891,7 +891,7 @@ setCompareMode("history", 1);
         "__BADGE_COLOR__": badge_color,
         "__UPDATED_AT__": html.escape(format_prague_time(latest["timestamp_utc"], with_seconds=True)),
         "__SOURCE__": html.escape(source),
-        "__MODEL__": html.escape(GEMINI_MODEL),
+        "__MODEL__": html.escape(str(latest.get("model_used", GEMINI_MODEL))),
         "__SETUP_TYPE__": html.escape(str(latest.get("setup_type", "Neuvedený"))),
         "__ACTION__": html.escape(str(action)),
         "__CONFIDENCE__": html.escape(str(latest.get("confidence_pct", 0))),
