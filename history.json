@@ -158,16 +158,17 @@
       3.8694,
       3.8436,
       3.8211,
-      null,
-      null
+      3.8519,
+      3.933
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0466,
-      "bias": 0.0466,
-      "direction_hit": true
-    }
+      "mae": 0.0456,
+      "bias": 0.0209,
+      "direction_hit": false
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -208,6 +209,63 @@
     "timestamp_utc": "2026-12-14T16:34:55.964311+00:00",
     "current_price": 3.8211,
     "status": "SKIPPED",
-    "outcome_note": "Bez vstupu (sedím na rukou)"
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.8519,
+      3.933,
+      3.9126,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 3,
+      "total_points": 6,
+      "mae": 0.0738,
+      "bias": -0.0738,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 82,
+    "entry_price": 3.9126,
+    "stop_loss": 3.975,
+    "take_profit": 3.8574,
+    "rrr": 1.87,
+    "trend_1h": "1H trh je v PREMIUM zóně nad 50% equilibrium (3.8421), po proběhnutém SFP / Sweepu nad lokální likviditou a 15m CHoCH směřuje dolů.",
+    "patterns_detected": [
+      "SFP / Sweep (Bear) 15m",
+      "Pin Bar (Bear) 1H",
+      "Evening Star 30m",
+      "Engulfing (Bear) 15m"
+    ],
+    "key_supports": [
+      3.891,
+      3.8574,
+      3.7939
+    ],
+    "key_resistances": [
+      3.9675,
+      4.012,
+      4.0596
+    ],
+    "volume_analysis": "POC na 15m sedí na 4.006, největší objemy aktuální vlny jsou v zóně 3.90-4.00, likvidita EQL se nachází kolem 3.8594.",
+    "learning_reflection": "Minulá predikce trpěla kladným biasem a přestřelením směrem nahoru. Trh po vybrání likvidity nahoře prudce odmítá ceny, proto koriguji predikci 6H trajektorie níže do slevové zóny (Discount).",
+    "reasoning_short": "Cena provedla SFP a Sweep nad lokální likviditou v Premium zóně a vytvořila 15m CHoCH dolů s medvědí Evening Star. Vstupuji do shortu s cílem k supportu PDL, SL dávám bezpečně nad poslední swing high.",
+    "predicted_path_6h": [
+      3.902,
+      3.891,
+      3.878,
+      3.865,
+      3.858,
+      3.87
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-14T19:55:19.292479+00:00",
+    "current_price": 3.9126,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení"
   }
 ]
