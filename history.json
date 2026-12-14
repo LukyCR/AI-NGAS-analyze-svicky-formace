@@ -39,6 +39,62 @@
     "timestamp_utc": "2026-12-14T07:02:48.232018+00:00",
     "current_price": 3.911,
     "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.9181,
+      3.9055,
+      3.9156,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 3,
+      "total_points": 6,
+      "mae": 0.0101,
+      "bias": 0.0009,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je v bearish chohu po předchozím sweepu nad PDH, nacházíme se v Premium zóně (nad 50% equilibrium 3.8421), aktuálně cena kmitá kolem hodnoty 3.9156 bez jasného směrového 1H impulzu.",
+    "patterns_detected": [
+      "Engulfing (Bear) - 1H/15m",
+      "Pin Bar (Bear) - 15m",
+      "CHoCH (Bear) - 1H",
+      "FVG Bearish - 1H"
+    ],
+    "key_supports": [
+      3.8941,
+      3.8574,
+      3.5906
+    ],
+    "key_resistances": [
+      3.9675,
+      4.012,
+      4.0596
+    ],
+    "volume_analysis": "1H POC sedí nízko na 3.6053, nejbližší silné HVN jsou na 4.0148 a 3.9833. Likvidita tvoří EQH na 15m (4.0455 / 4.0583) a EQL na 3.955 / 4.0082.",
+    "learning_reflection": "Minulá predikce vykazovala mírný kladný bias (přelévání nahoru) a MAE 0.0101 na prvních bodech. Vzhledem k chopu a smíšeným svíčkovým formacím (střídání bear/bull engulfings) je nutné potlačit FOMO, upravit predikční trajektorii mírně do strany/dolů a počkat na čistý sweep likvidity.",
+    "reasoning_short": "Trh se nachází v nerozhodném pásmu mezi supportem a rezistencí bez jasného institucionálního spouštěče. Riskovat kapitál uvnitř range s minimem RRR nedává smysl. Sedím na rukou a čekám na test skryté likvidity.",
+    "predicted_path_6h": [
+      3.91,
+      3.905,
+      3.895,
+      3.902,
+      3.91,
+      3.908
+    ],
+    "timestamp_utc": "2026-12-14T10:23:14.779799+00:00",
+    "current_price": 3.9156,
+    "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
