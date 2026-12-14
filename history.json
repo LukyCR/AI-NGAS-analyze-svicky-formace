@@ -46,15 +46,16 @@
       3.9156,
       3.9059,
       3.9014,
-      null
+      3.8055
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0099,
-      "bias": 0.0001,
-      "direction_hit": true
-    }
+      "mae": 0.027,
+      "bias": 0.0188,
+      "direction_hit": false
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -99,18 +100,19 @@
     "actual_path_6h": [
       3.9059,
       3.9014,
-      null,
-      null,
-      null,
-      null
+      3.8055,
+      3.8694,
+      3.8436,
+      3.8211
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0038,
-      "bias": 0.0038,
+      "mae": 0.0472,
+      "bias": 0.0472,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -149,7 +151,63 @@
     ],
     "timestamp_utc": "2026-12-14T12:37:52.328628+00:00",
     "current_price": 3.9014,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení"
+    "status": "WIN",
+    "outcome_note": "Zasažen TP (3.8574) na svíčce 14.12. 14:15",
+    "actual_path_6h": [
+      3.8055,
+      3.8694,
+      3.8436,
+      3.8211,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 4,
+      "total_points": 6,
+      "mae": 0.0466,
+      "bias": 0.0466,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 30,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je medvědí po nedávných BOS směrem dolů, nacházíme se v hluboké DISCOUNT zóně (pod 50% equilibrium 3.8421), aktuální cena 3.8211 testuje 15m FVG.",
+    "patterns_detected": [
+      "Evening Star (1H)",
+      "Evening Star (30m)",
+      "Engulfing Bear (15m)",
+      "15m FVG (3.8261-3.8256)"
+    ],
+    "key_supports": [
+      3.7939,
+      3.5906,
+      3.5556
+    ],
+    "key_resistances": [
+      3.8574,
+      3.928,
+      3.9675
+    ],
+    "volume_analysis": "POC na 15m je 3.9962, zatímco 1H POC leží níže na 3.6053. Likvidita EQL se nachází kolem 3.8594-3.8635, ale cena je aktuálně pod ní v silném prodejním tlaku.",
+    "learning_reflection": "Můj průměrný bias je kladný (+0.0375), což znamená, že trvale mírně nadhodnocuji budoucí ceny a jsem příliš býčí. Je nutné tento optimismus korigovat směrem dolů a nechat trh nejdříve vytvořit jasnou likviditní reakci na supportu namísto předčasného nákupu.",
+    "reasoning_short": "Trh prudce propadl pod PDL do hlubokého discountu, kde tvoří lokální svíčkové formace, ale chybí čistý sweep likvidity spojený s 15m CHoCH do longu. Riskovat v současném silném medvědím momentum bez potvrzení nehodlám, sedím na rukou.",
+    "predicted_path_6h": [
+      3.825,
+      3.832,
+      3.819,
+      3.81,
+      3.815,
+      3.822
+    ],
+    "timestamp_utc": "2026-12-14T16:34:55.964311+00:00",
+    "current_price": 3.8211,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
