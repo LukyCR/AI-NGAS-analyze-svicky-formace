@@ -2,7 +2,7 @@ name: NGAS Hourly AI Technical Analysis
 
 on:
   schedule:
-    - cron: '0 5-22 * * 1-5'   # 5:00–22:00 UTC pokrývá 7:00–23:00 ČR v zimě i v létě
+    - cron: '1 5-22 * * 1-5'   # Vždy v XX:01 UTC (pokrývá 7:01–23:01 ČR v zimě i v létě)
   workflow_dispatch:
 
 permissions:
@@ -63,6 +63,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-2.5-flash-lite,gemini-2.5-flash' }}
         run: .venv/bin/python build_page.py
 
       - name: Uložení historie a HTML na GitHub
