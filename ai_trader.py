@@ -1,9 +1,10 @@
 import os
 import json
+import time
 from datetime import datetime, timezone
 import pandas as pd
 from google import genai
-from google.genai import types
+from google.genai import types, errors
 
 from market_data import (
     calculate_volume_profile,
@@ -16,6 +17,10 @@ from history_manager import compute_learning_stats
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_FALLBACK_MODELS = os.environ.get(
+    "GEMINI_FALLBACK_MODELS",
+    "gemini-2.5-flash-lite,gemini-2.5-flash",
+)
 
 TRADER_SYSTEM_INSTRUCTION = """
 Jsi zkušený, chladnokrevný intradenní obchodník (prop trader), specializovaný na americký zemní plyn (FX:NGAS) a institucionální Price Action (SMC / Liquidity).
@@ -30,6 +35,64 @@ Tvoje obchodní pravidla:
 6. Predikce budoucí trajektorie: Vždy vygeneruj realistickou 6hodinovou predikci pohybu ceny (6 bodů po 1 hodině), zkalibrovanou podle tvých minulých odchylek.
 7. Piš stručně, věcně a v obchodnickém slangu (česky).
 """
+
+
+def _get_model_chain() -> list[str]:
+    """Sestaví seznam modelů bez duplicit: primární model + záložní modely."""
+    raw_list = [GEMINI_MODEL] + [
+        m.strip() for m in GEMINI_FALLBACK_MODELS.split(",") if m.strip()
+    ]
+    seen = set()
+    chain = []
+    for m in raw_list:
+        if m not in seen:
+            seen.add(m)
+            chain.append(m)
+    return chain
+
+
+def _call_gemini_with_fallback(client: genai.Client, prompt: str) -> tuple[dict, str]:
+    """Zavolá primární model a při 429/503/výpadku přepne na záložní modely."""
+    models_to_try = _get_model_chain()
+    last_error = None
+
+    for model_name in models_to_try:
+        for attempt in range(1, 3):
+            try:
+                print(f"[AI] Zkouším model: {model_name} (pokus {attempt}/2)")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=TRADER_SYSTEM_INSTRUCTION,
+                        response_mime_type="application/json",
+                        temperature=0.15,
+                    ),
+                )
+                result = json.loads(response.text)
+                print(f"[AI] Úspěch s modelem: {model_name}")
+                return result, model_name
+
+            except errors.APIError as e:
+                last_error = e
+                code = getattr(e, "code", None)
+                print(f"[WARN] Model {model_name} selhal (HTTP {code}): {e}")
+                # Při vyčerpání kvóty (429) nebo neexistujícím modelu (404/400) hned přepneme
+                if code in (429, 404, 400):
+                    break
+                # Při dočasném přetížení (503/500) dáme ještě jeden pokus po pauze
+                if attempt < 2:
+                    time.sleep(5)
+
+            except Exception as e:
+                last_error = e
+                print(f"[WARN] Neočekávaná chyba u modelu {model_name}: {e}")
+                if attempt < 2:
+                    time.sleep(3)
+
+    raise RuntimeError(
+        f"Všechny Gemini modely ({', '.join(models_to_try)}) selhaly. Poslední chyba: {last_error}"
+    )
 
 
 def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> dict:
@@ -65,7 +128,6 @@ def run_gemini_analysis(data: dict[str, pd.DataFrame], history: list[dict]) -> d
         for h in evaluated
     ]
 
-    # Posledních 6 vyhodnocených křivek (predikce vs. skutečnost) pro přímou kalibraci
     recent_forecasts = [
         {
             "time": h["timestamp_utc"][:16],
@@ -143,17 +205,9 @@ Vrať VÝHRADNĚ validní JSON v této struktuře:
 """
 
     client = genai.Client(api_key=GEMINI_API_KEY)
-    response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=TRADER_SYSTEM_INSTRUCTION,
-            response_mime_type="application/json",
-            temperature=0.15,
-        ),
-    )
+    result, used_model = _call_gemini_with_fallback(client, prompt)
 
-    result = json.loads(response.text)
+    result["model_used"] = used_model
     result["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
     result["current_price"] = current_price
     result["status"] = "PENDING" if result.get("action") in ("LONG", "SHORT") else "SKIPPED"
@@ -165,7 +219,11 @@ Vrať VÝHRADNĚ validní JSON v této struktuře:
 
     raw_path = result.get("predicted_path_6h")
     if isinstance(raw_path, list):
-        clean_path = [round(float(x), 4) for x in raw_path if isinstance(x, (int, float)) and x > 0][:6]
+        clean_path = [
+            round(float(x), 4)
+            for x in raw_path
+            if isinstance(x, (int, float)) and x > 0
+        ][:6]
     else:
         clean_path = []
     result["predicted_path_6h"] = clean_path
