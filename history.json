@@ -616,15 +616,15 @@
       3.818,
       3.8385,
       3.8374,
-      null,
+      3.8745,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0179,
-      "bias": 0.0152,
-      "direction_hit": true
+      "mae": 0.0262,
+      "bias": 0.0002,
+      "direction_hit": false
     }
   },
   {
@@ -670,16 +670,16 @@
     "actual_path_6h": [
       3.8385,
       3.8374,
-      null,
+      3.8745,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0294,
-      "bias": -0.0294,
+      "mae": 0.0451,
+      "bias": -0.0451,
       "direction_hit": false
     }
   },
@@ -722,6 +722,61 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-15T20:10:06.970074+00:00",
     "current_price": 3.8374,
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.875) na svíčce 15.12. 22:45",
+    "actual_path_6h": [
+      3.8745,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0325,
+      "bias": -0.0325,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 3.8745,
+    "stop_loss": 3.9224,
+    "take_profit": 3.8024,
+    "rrr": 1.51,
+    "trend_1h": "1H struktura je bearish po sérii BOS dolů, trh se nachází v DISCOUNT zóně (pod 50% equilibrium 3.9438), ale testuje lokální medvědí OB a rezistenci.",
+    "patterns_detected": [
+      "15m CHoCH (Bear)",
+      "15m Engulfing (Bear)",
+      "1H Engulfing (Bear)"
+    ],
+    "key_supports": [
+      3.8454,
+      3.7939
+    ],
+    "key_resistances": [
+      3.8826,
+      3.9119,
+      3.9431
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.9093, nejbližší silné volume uzly jsou nad aktuální cenou. Likvidita v podobě EQL je pod námi kolem 3.8445 a PDL na 3.7939.",
+    "learning_reflection": "Minulý short selhal kvůli podcenění silné býčí reakce z lokálního supportu a příliš úzkému SL. Sleduji záporný bias v predikcích (-0.0039), což znamená, že trh má tendenci klesat hlouběji, než někdy odhaduji, proto koriguji trajektorii mírně níže a širší stop loss dávám za nadřazený 15m OB (3.9224).",
+    "reasoning_short": "Cena provedla lokální korekci a sweep nad rezistenci s následným 15m CHoCH dolů. Vstupuji do shortu s cílem na spodní likviditu a PDL, stop loss jistím bezpečně nad 15m bearish order blockem.",
+    "predicted_path_6h": [
+      3.865,
+      3.852,
+      3.838,
+      3.825,
+      3.812,
+      3.798
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-15T21:59:18.205104+00:00",
+    "current_price": 3.8745,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
