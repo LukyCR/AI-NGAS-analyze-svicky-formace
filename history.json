@@ -443,16 +443,17 @@
       3.8906,
       3.9156,
       3.9039,
-      null,
-      null
+      3.9005,
+      3.8674
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0243,
-      "bias": -0.0168,
-      "direction_hit": false
-    }
+      "mae": 0.023,
+      "bias": -0.0138,
+      "direction_hit": true
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -497,17 +498,17 @@
     "actual_path_6h": [
       3.9156,
       3.9039,
-      null,
-      null,
+      3.9005,
+      3.8674,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0273,
-      "bias": -0.0273,
-      "direction_hit": false
+      "mae": 0.0212,
+      "bias": -0.0189,
+      "direction_hit": true
     }
   },
   {
@@ -549,6 +550,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-15T14:44:34.053612+00:00",
     "current_price": 3.9039,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.9005,
+      3.8674,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 2,
+      "total_points": 6,
+      "mae": 0.0121,
+      "bias": 0.0066,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 3.8679,
+    "stop_loss": 3.925,
+    "take_profit": 3.7939,
+    "rrr": 1.95,
+    "trend_1h": "1H struktura je po odmítnutí rezistence a nedávném BOS bearish. Nacházíme se v Discount zóně, ale trh vytváří prodejní tlak pod medvědím Order Blockem a testuje EQL na 3.8622.",
+    "patterns_detected": [
+      "Engulfing (Bear) - 15m",
+      "Pin Bar (Bear) - 1H",
+      "CHoCH (Bear) - 15m",
+      "EQL - 15m"
+    ],
+    "key_supports": [
+      3.8629,
+      3.8574,
+      3.7939
+    ],
+    "key_resistances": [
+      3.8961,
+      3.9119,
+      3.9741
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.9093, 15m POC na 3.8795. Cena proráží lokální objemové uzly dolů a míří k vybrání likvidity pod EQL a dále k PDL (3.7939).",
+    "learning_reflection": "Minulá statistika shortů přes setup Liquidity Sweep + CHoCH má vysokou úspěšnost (75 %). Vzhledem k mírně zápornému biasu v predikcích (-0.0017) nebudu trajektorii zbytečně podstřelovat, ale zohledním silný tlak prodávajících k PDL.",
+    "reasoning_short": "Trh potvrdil medvědí CHoCH na 15m a tlačí se pod lokální EQL s cílem k dennímu low (PDL). Vstupuji do shortu s rozumným SL nad poslední swing high a RRR nad 1.5.",
+    "predicted_path_6h": [
+      3.861,
+      3.854,
+      3.845,
+      3.832,
+      3.815,
+      3.795
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-15T16:28:38.863394+00:00",
+    "current_price": 3.8679,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
