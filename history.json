@@ -265,21 +265,21 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-14T19:55:19.292479+00:00",
     "current_price": 3.9126,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Expirace 6h, zavřeno na 3.9280 (PnL: -0.0154)",
     "actual_path_6h": [
       3.9091,
       3.9079,
       null,
-      null,
-      null,
-      null
+      3.8921,
+      3.884,
+      3.8819
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.012,
-      "bias": -0.012,
+      "mae": 0.0178,
+      "bias": -0.0178,
       "direction_hit": true
     }
   },
@@ -322,6 +322,63 @@
     "timestamp_utc": "2026-12-14T21:07:01.890040+00:00",
     "current_price": 3.9079,
     "status": "SKIPPED",
-    "outcome_note": "Bez vstupu (sedím na rukou)"
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      null,
+      3.8921,
+      3.884,
+      3.8819,
+      3.8811,
+      3.873
+    ],
+    "forecast_eval": {
+      "points_evaluated": 5,
+      "total_points": 6,
+      "mae": 0.0216,
+      "bias": 0.0216,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.928,
+    "stop_loss": 3.978,
+    "take_profit": 3.855,
+    "rrr": 1.46,
+    "trend_1h": "1H struktura je v medvědím trendu po nedávném BOS a CHoCH, aktuálně jsme v Premium zóně nad equilibrium 3.9438.",
+    "patterns_detected": [
+      "15m CHoCH (Bear)",
+      "15m EQH 3.9295/3.9329 sweep",
+      "1H Engulfing Bearish"
+    ],
+    "key_supports": [
+      3.8941,
+      3.8629,
+      3.8574,
+      3.7939
+    ],
+    "key_resistances": [
+      3.9675,
+      3.9741,
+      4.0596
+    ],
+    "volume_analysis": "Největší objemy na 1H jsou na 3.5993 a 3.9887. Likvidita v podobě Equal Highs (EQH) na 15m byla právě vybrána v oblasti 3.929-3.933, otevírá se prostor pro návrat dolů.",
+    "learning_reflection": "Minulé obchody ukázaly nutnost širšího SL proti dlouhým knotům na NGAS (umisťuji nad 3.974 PDH). Vzhledem k mírnému historickému kladnému biasu mírně koriguji predikci trajektorie směrem dolů.",
+    "reasoning_short": "Cena provedla sweep ekvivalentních maxim (EQH) na 15m v Premium zóně a reaguje na rezistenci. Vstupuji do shortu s cílem k nejbližšímu supportu a likviditě dole, SL chráním za PDH.",
+    "predicted_path_6h": [
+      3.915,
+      3.902,
+      3.89,
+      3.878,
+      3.865,
+      3.855
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-15T06:29:44.635486+00:00",
+    "current_price": 3.928,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení"
   }
 ]
