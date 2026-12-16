@@ -839,16 +839,16 @@
     "actual_path_6h": [
       3.9496,
       3.9264,
-      null,
+      3.9359,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0295,
-      "bias": -0.0295,
+      "mae": 0.0366,
+      "bias": -0.0366,
       "direction_hit": false
     }
   },
@@ -895,17 +895,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.9264,
-      null,
+      3.9359,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0086,
-      "bias": 0.0086,
+      "mae": 0.0132,
+      "bias": -0.0047,
       "direction_hit": true
     }
   },
@@ -949,6 +949,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-16T08:45:18.414718+00:00",
     "current_price": 3.9264,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.9359,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0209,
+      "bias": -0.0209,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 3.9359,
+    "stop_loss": 3.965,
+    "take_profit": 3.86,
+    "rrr": 2.58,
+    "trend_1h": "1H struktura je v Premium zóně nad 50% equilibrium, po sweepu likvidity vytvořila CHoCH dolů a medvědí Engulfing.",
+    "patterns_detected": [
+      "1H Engulfing (Bear)",
+      "30m SFP / Sweep (Bear)",
+      "15m CHoCH (Bear)",
+      "15m Engulfing (Bear)"
+    ],
+    "key_supports": [
+      3.8941,
+      3.8629,
+      3.8024
+    ],
+    "key_resistances": [
+      3.9431,
+      3.9501,
+      3.9675
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.9093, nejbližší likvidita a EQL se nacházejí kolem 3.8600, upside likvidita byla právě vybrána pod PDH (3.9501).",
+    "learning_reflection": "Minulé shorty selhávaly na příliš těsných SL a agresivním podstřelování v chopu, zatímco predikce vykazovaly záporný bias (podstřelování růstu). Beru v potas aktuální vybrání likvidity v Premium zóně a rozšiřuji SL za 1H swing high, abych eliminoval předčasné vymetení.",
+    "reasoning_short": "Cena provedla sweep nad lokální likviditu a 15m rezistenci v Premium zóně, kde potvrdila medvědí CHoCH. Vstupuji do shortu s cílem k dolní likviditě a EQL, přičemž stop loss jistím s bezpečnou rezervou nad swing high.",
+    "predicted_path_6h": [
+      3.925,
+      3.912,
+      3.898,
+      3.885,
+      3.872,
+      3.86
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-16T09:41:58.613965+00:00",
+    "current_price": 3.9359,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
