@@ -838,17 +838,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.9496,
-      null,
+      3.9264,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0346,
-      "bias": -0.0346,
+      "mae": 0.0295,
+      "bias": -0.0295,
       "direction_hit": false
     }
   },
@@ -891,6 +891,64 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-16T07:49:05.878695+00:00",
     "current_price": 3.9489,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.9264,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0086,
+      "bias": 0.0086,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.9264,
+    "stop_loss": 3.975,
+    "take_profit": 3.8574,
+    "rrr": 1.41,
+    "trend_1h": "1H struktura ukazuje nedávný BOS dolů, cena se nachází v Discount zóně těsně pod equilibrium, ale retestuje silnou rezistenci a 15m bearish order block po předchozím sweepu likvidity.",
+    "patterns_detected": [
+      "1H Engulfing (Bear)",
+      "30m SFP / Sweep (Bear)",
+      "15m CHoCH (Bear)",
+      "15m Bearish Order Block"
+    ],
+    "key_supports": [
+      3.891,
+      3.8629,
+      3.8574,
+      3.8024
+    ],
+    "key_resistances": [
+      3.9431,
+      3.9501,
+      3.9675
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.9093, přičemž likvidita se hromadí u lokálních minim kolem 3.86 a PDL na 3.8024. Nahoře proběhl sweep nad 3.95 (PDH).",
+    "learning_reflection": "Poslední shorty selhaly kvůli příliš utaženému stop loss nebo chybnému načasování během ranní seance. Vzhledem k zápornému biasu (-0.0125) a tendenci podstřelovat trajektorii koriguji predikci mírně výše, ale držím primárně medvědí očekávání k supportům po vytvoření 15m CHoCH dolů.",
+    "reasoning_short": "Cena provedla sweep nad lokální likviditu a 15m rezistenci s následným CHoCH dolů. Vstupuji do shortu s cílem k supportu 3.8574, přičemž SL umisťuji bezpečně nad denní swing high.",
+    "predicted_path_6h": [
+      3.915,
+      3.901,
+      3.886,
+      3.872,
+      3.86,
+      3.852
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-16T08:45:18.414718+00:00",
+    "current_price": 3.9264,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
