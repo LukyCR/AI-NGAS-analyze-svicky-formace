@@ -1133,15 +1133,16 @@
       3.9226,
       3.8974,
       3.9159,
-      null
+      3.9105
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0533,
-      "bias": -0.0533,
+      "mae": 0.0537,
+      "bias": -0.0537,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -1187,14 +1188,14 @@
       3.9226,
       3.8974,
       3.9159,
-      null,
+      3.9105,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0633,
-      "bias": 0.0633,
+      "mae": 0.0545,
+      "bias": 0.0545,
       "direction_hit": true
     }
   },
@@ -1239,6 +1240,62 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-16T17:26:45.354895+00:00",
     "current_price": 3.9159,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.9105,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0145,
+      "bias": 0.0145,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.9105,
+    "stop_loss": 3.955,
+    "take_profit": 3.845,
+    "rrr": 1.45,
+    "trend_1h": "1H trh vytvořil CHoCH dolů a po předchozím sweepu likvidity nad PDH konsoliduje v Premium zóně (nad 50% equilibrium).",
+    "patterns_detected": [
+      "Pin Bar (1H)",
+      "Engulfing Bear (15m)",
+      "CHoCH Bear (15m)"
+    ],
+    "key_supports": [
+      3.891,
+      3.8629,
+      3.8024
+    ],
+    "key_resistances": [
+      3.9431,
+      3.9501,
+      3.9741
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.9262 s výraznými objemy v horní zóně, likvidita se hromadí u spodních EQL a PDL (3.8024).",
+    "learning_reflection": "Minulá statistika ukazuje příliš časté nucené shorty proti lokální volatilitě a záporný bias v predikcích (podstřelování). Zohledňuji širší SL za 15m bearish OB a koriguji predikci realističtěji k aktuálnímu POC s mírně vyšším odhadem.",
+    "reasoning_short": "Cena odmítla vyšší úrovně v Premium zóně, respektuje 15m medvědí CHoCH a směřuje k vyplnění likvidity směrem k POC a spodním supportům. Stop loss umisťuji bezpečně nad denní high/rezistenci.",
+    "predicted_path_6h": [
+      3.905,
+      3.918,
+      3.895,
+      3.882,
+      3.87,
+      3.858
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-16T18:29:35.637467+00:00",
+    "current_price": 3.9105,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
