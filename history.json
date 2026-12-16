@@ -1189,15 +1189,16 @@
       3.8974,
       3.9159,
       3.9105,
-      null
+      3.9024
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0545,
-      "bias": 0.0545,
+      "mae": 0.0484,
+      "bias": 0.0484,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "LONG",
@@ -1244,17 +1245,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.9105,
-      null,
-      null,
+      3.9024,
+      3.9096,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0145,
-      "bias": 0.0145,
+      "mae": 0.0305,
+      "bias": 0.0305,
       "direction_hit": false
     }
   },
@@ -1297,6 +1298,62 @@
     "timestamp_utc": "2026-12-16T18:29:35.637467+00:00",
     "current_price": 3.9105,
     "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení"
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.9024,
+      3.9096,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 2,
+      "total_points": 6,
+      "mae": 0.0055,
+      "bias": 0.0055,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 30,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H trh v Equilibrium kolem 3.9096, po předchozích sweepů nad PDH a následném výprodeji se nacházíme v konsolidační fázi bez jasného směrového biasu.",
+    "patterns_detected": [
+      "Pin Bar (Bull) 1H",
+      "Inside Bar 30m",
+      "Morning Star 15m"
+    ],
+    "key_supports": [
+      3.8941,
+      3.8629,
+      3.8024
+    ],
+    "key_resistances": [
+      3.9431,
+      3.9501,
+      3.9741
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.9262, na 15m na 3.9193. Likvidita tvořena EQL kolem 3.86 a EQH/PDH kolem 3.95.",
+    "learning_reflection": "Série posledních ztrátových shortů uštědřila lekci, že vstupování do shortů v blízkosti 50% equilibrium nebo během silného intradenního tlaku bez jasného potvrzení selhává. Můj predikční bias vykazuje mírný záporný sklon, proto kalibruji predikce realističtěji a sedím na rukou.",
+    "reasoning_short": "Cena se nachází přesně uprostřed v Equilibrium (3.9096) bez vybrání vnějších likviditních poolů. Pravidla striktně velí dát WAIT a neobchodovat v chopu.",
+    "predicted_path_6h": [
+      3.911,
+      3.905,
+      3.898,
+      3.902,
+      3.908,
+      3.912
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-16T20:28:46.779613+00:00",
+    "current_price": 3.9096,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
