@@ -959,15 +959,16 @@
       3.9309,
       3.9059,
       4.0166,
-      null
+      3.9109
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0513,
-      "bias": -0.0513,
-      "direction_hit": false
-    }
+      "mae": 0.0526,
+      "bias": -0.0526,
+      "direction_hit": true
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -1015,16 +1016,17 @@
       3.9309,
       3.9059,
       4.0166,
-      null,
-      null
+      3.9109,
+      3.9226
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0456,
-      "bias": -0.0336,
-      "direction_hit": false
-    }
+      "mae": 0.0473,
+      "bias": -0.0393,
+      "direction_hit": true
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -1069,18 +1071,19 @@
     "actual_path_6h": [
       3.9059,
       4.0166,
-      null,
-      null,
-      null,
-      null
+      3.9109,
+      3.9226,
+      3.8974,
+      3.9159
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0624,
-      "bias": -0.0463,
-      "direction_hit": false
-    }
+      "mae": 0.0433,
+      "bias": -0.0379,
+      "direction_hit": true
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -1126,17 +1129,17 @@
     "outcome_note": "Zasažen SL (3.955) na svíčce 16.12. 14:00",
     "actual_path_6h": [
       4.0166,
-      null,
-      null,
-      null,
-      null,
+      3.9109,
+      3.9226,
+      3.8974,
+      3.9159,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.1186,
-      "bias": -0.1186,
+      "mae": 0.0533,
+      "bias": -0.0533,
       "direction_hit": false
     }
   },
@@ -1178,6 +1181,65 @@
     "timestamp_utc": "2026-12-16T13:45:57.463253+00:00",
     "current_price": 4.0165,
     "status": "SKIPPED",
-    "outcome_note": "Bez vstupu (sedím na rukou)"
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.9109,
+      3.9226,
+      3.8974,
+      3.9159,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 4,
+      "total_points": 6,
+      "mae": 0.0633,
+      "bias": 0.0633,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 75,
+    "entry_price": 3.9159,
+    "stop_loss": 3.872,
+    "take_profit": 3.985,
+    "rrr": 1.58,
+    "trend_1h": "1H trh vytvořil bull CHoCH na 3.9291 a následný BOS na 3.9516, aktuálně testuje silný bullish Order Block a Discount zónu po vybrání spodní likvidity.",
+    "patterns_detected": [
+      "SFP / Sweep (Bull) - 1H",
+      "Engulfing (Bull) - 15m",
+      "Bullish Order Block - 1H",
+      "CHoCH (Bull) - 1H"
+    ],
+    "key_supports": [
+      3.8941,
+      3.8744,
+      3.8629,
+      3.8024
+    ],
+    "key_resistances": [
+      3.9501,
+      3.9516,
+      3.9741,
+      4.0251
+    ],
+    "volume_analysis": "POC na 1H se nachází na 3.9164, přičemž největší uzly objemu drží současnou cenu. Likvidita leží nahoure u EQH na 3.9508-3.9516 a PDH 3.9501.",
+    "learning_reflection": "Moje shortová série měla strašnou úspěšnost (33 %), protože jsem ignoroval rostoucí sílu nákupního tlaku a příliš brzy shortoval uprostřed rozjezdu. V predikcích mírně podstřeluji (záporný Bias -0.0182), takže tentokrát koriguji trajektorii směrem vzhůru k likviditě nad 3.95.",
+    "reasoning_short": "Trh udělal sweep pod lokální low, potvrdil nákupní strukturu a odráží se z 1H bullish OB. Otevírám long pozici s cílem na horní likviditu a RRR nad 1.5.",
+    "predicted_path_6h": [
+      3.925,
+      3.938,
+      3.951,
+      3.942,
+      3.93,
+      3.92
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-16T17:26:45.354895+00:00",
+    "current_price": 3.9159,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení"
   }
 ]
