@@ -2319,6 +2319,55 @@
     "timestamp_utc": "2026-12-17T21:28:30.025721+00:00",
     "current_price": 3.6326,
     "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.632,
+    "stop_loss": 3.695,
+    "take_profit": 3.52,
+    "rrr": 1.78,
+    "trend_1h": "1H struktura je silně medvědí s vytvořeným medvědím CHoCH a FVG nad hlavou. Trh se nachází hluboko v Discount zóně, ale aktuální retest lokálních rezistencí a 15m order blocku nabízí prostor pro pokračování downtrendu k silnému supportu 3.588.",
+    "patterns_detected": [
+      "Engulfing (Bear) - 15m",
+      "Pin Bar (Bull) - 15m",
+      "BOS (Bear) - 1H",
+      "FVG - 1H/15m"
+    ],
+    "key_supports": [
+      3.588,
+      3.5801
+    ],
+    "key_resistances": [
+      3.6386,
+      3.6944,
+      3.913
+    ],
+    "volume_analysis": "POC na 15m sedí na 3.9153, ale aktuální likvidita se stahuje k dolním minimům a psychologické hranici 3.600, kde retail hromadí longy k vybrání.",
+    "learning_reflection": "Minulá predikce vykazovala mírný záporný bias (podstřelování), trh se však držel v užším bočním rozpětí. Poučení: Zohlednit menší volatilitu v nočních hodinách a konzervativněji kalibrovat body na +1h až +6h, přičemž držím úspěšný short směr podložený statistikou shortů.",
+    "reasoning_short": "Cena provedla korekci k 15m rezistenci a reaguje medvědím pohlcením. Vstupuji do shortu s cílem k supportu 3.588 a SL umisťuji bezpečně nad 15m Order Block s ohledem na knoty NGAS.",
+    "predicted_path_6h": [
+      3.615,
+      3.602,
+      3.59,
+      3.585,
+      3.592,
+      3.6
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-17T22:24:26.917587+00:00",
+    "current_price": 3.6251,
+    "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
 ]
