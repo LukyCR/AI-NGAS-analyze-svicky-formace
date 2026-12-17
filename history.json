@@ -1530,15 +1530,15 @@
       3.8826,
       3.883,
       3.8815,
-      null,
+      3.909,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.04,
-      "bias": -0.04,
+      "mae": 0.052,
+      "bias": -0.052,
       "direction_hit": false
     }
   },
@@ -1586,17 +1586,17 @@
     "actual_path_6h": [
       3.883,
       3.8815,
-      null,
+      3.909,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0122,
-      "bias": -0.0122,
-      "direction_hit": true
+      "mae": 0.0252,
+      "bias": -0.0252,
+      "direction_hit": false
     }
   },
   {
@@ -1642,18 +1642,18 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.8815,
-      null,
+      3.909,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0105,
-      "bias": 0.0105,
-      "direction_hit": false
+      "mae": 0.0072,
+      "bias": 0.0032,
+      "direction_hit": true
     }
   },
   {
@@ -1695,6 +1695,62 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T09:37:59.279234+00:00",
     "current_price": 3.8815,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.909,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.021,
+      "bias": -0.021,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.909,
+    "stop_loss": 3.865,
+    "take_profit": 3.985,
+    "rrr": 1.73,
+    "trend_1h": "1H trh vytvořil bullish BOS a CHoCH, nachází se v DISCOUNT zóně pod 50% equilibrium, respektuje nákupní order block.",
+    "patterns_detected": [
+      "Engulfing (Bull) - 1H",
+      "Morning Star - 30M",
+      "15m CHoCH (Bull)"
+    ],
+    "key_supports": [
+      3.891,
+      3.8804,
+      3.8629
+    ],
+    "key_resistances": [
+      3.9431,
+      3.9516,
+      4.0251
+    ],
+    "volume_analysis": "POC na 3.905, silné volume uzly pod cenou, likvidita shromážděna u 3.9516 a PDH 4.0251.",
+    "learning_reflection": "Můj predikční bias byl mírně záporný (-0.0186), což znamená, že často podstřeluji růst. Zohledňuji to v kalibraci trajektorie. Po sérii shortových stop lossů v chopu se soustředím na 1H discount zónu a čistý nákupní setup po sweepu likvidity.",
+    "reasoning_short": "Cena provedla sweep pod lokální low v discount zóně a potvrdila nákupní strukturu s 15m CHoCH. Vstupuji do longu s cílem k horní likviditě a POC nad námi, přičemž stop loss jistím pod včerejším low.",
+    "predicted_path_6h": [
+      3.918,
+      3.926,
+      3.935,
+      3.944,
+      3.952,
+      3.96
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-17T10:32:35.767613+00:00",
+    "current_price": 3.909,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
