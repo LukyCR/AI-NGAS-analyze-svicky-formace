@@ -1590,15 +1590,16 @@
       3.909,
       3.8785,
       3.7481,
-      null
+      3.706
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0386,
-      "bias": -0.005,
+      "mae": 0.0511,
+      "bias": 0.0148,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "LONG",
@@ -1646,14 +1647,14 @@
       3.909,
       3.8785,
       3.7481,
-      null,
+      3.706,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0585,
-      "bias": 0.0565,
+      "mae": 0.0934,
+      "bias": 0.0918,
       "direction_hit": false
     }
   },
@@ -1702,15 +1703,15 @@
       3.909,
       3.8785,
       3.7481,
-      null,
+      3.706,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0648,
-      "bias": 0.0508,
+      "mae": 0.0998,
+      "bias": 0.0894,
       "direction_hit": false
     }
   },
@@ -1757,16 +1758,16 @@
     "actual_path_6h": [
       3.8785,
       3.7481,
-      null,
+      3.706,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.1087,
-      "bias": 0.1087,
+      "mae": 0.1488,
+      "bias": 0.1488,
       "direction_hit": false
     }
   },
@@ -1813,17 +1814,17 @@
     "outcome_note": "Bez vstupu (sedím na rukou)",
     "actual_path_6h": [
       3.7481,
-      null,
+      3.706,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.1339,
-      "bias": 0.1339,
+      "mae": 0.159,
+      "bias": 0.159,
       "direction_hit": false
     }
   },
@@ -1867,6 +1868,60 @@
     "timestamp_utc": "2026-12-17T12:34:19.681505+00:00",
     "current_price": 3.7481,
     "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení"
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.706,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.036,
+      "bias": 0.036,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 20,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H trh je v silném medvědím impulzu po proražení supportů, nyní testuje extrémní Discount zónu pod 3.75 po masivním výprodeji.",
+    "patterns_detected": [
+      "Pin Bar (Bull) 15m",
+      "Engulfing (Bear) 15m",
+      "BOS (Bear) 1H"
+    ],
+    "key_supports": [
+      3.7,
+      3.65
+    ],
+    "key_resistances": [
+      3.75,
+      3.8
+    ],
+    "volume_analysis": "POC na 1.9087, aktuální likvidita se tvoří na minimálních úrovních, silný objem u 12:00 UTC svíčky při propadu.",
+    "learning_reflection": "Moje poslední longy v discount zónách opakovaně selhaly na silném medvědím tlaku a bias byl příliš optimistický (kladné odchylky). NGAS nyní agresivně padá, proto odmítám chytat padající nože a počkám na stabilizaci struktury.",
+    "reasoning_short": "Trh je po masivním intradenním výprodeji v silném medvědím sledu. Navzdory hlubokému discountu chybí jasný nákupní CHoCH nebo potvrzený SFP, sedím na rukou.",
+    "predicted_path_6h": [
+      3.712,
+      3.725,
+      3.72,
+      3.735,
+      3.74,
+      3.745
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-17T13:48:46.690468+00:00",
+    "current_price": 3.7051,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
