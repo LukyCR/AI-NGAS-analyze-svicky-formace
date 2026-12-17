@@ -1529,16 +1529,16 @@
     "actual_path_6h": [
       3.8826,
       3.883,
-      null,
+      3.8815,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0343,
-      "bias": -0.0343,
+      "mae": 0.04,
+      "bias": -0.04,
       "direction_hit": false
     }
   },
@@ -1585,18 +1585,18 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.883,
-      null,
+      3.8815,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.008,
-      "bias": -0.008,
-      "direction_hit": false
+      "mae": 0.0122,
+      "bias": -0.0122,
+      "direction_hit": true
     }
   },
   {
@@ -1638,6 +1638,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T08:40:39.068860+00:00",
     "current_price": 3.883,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.8815,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0105,
+      "bias": 0.0105,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.8815,
+    "stop_loss": 3.852,
+    "take_profit": 3.935,
+    "rrr": 1.84,
+    "trend_1h": "1H trh je v Discount zóně, kde po výprodeji vytvořil lokální CHoCH a reaguje na 1H bullish Order Block. Struktura tvoří odraz od EQL.",
+    "patterns_detected": [
+      "Engulfing (Bull) 15m",
+      "Pin Bar (Bull) 15m",
+      "Liquidity Sweep EQL",
+      "Discount Zone Rejection"
+    ],
+    "key_supports": [
+      3.8804,
+      3.8644,
+      3.8559
+    ],
+    "key_resistances": [
+      3.9175,
+      3.9516,
+      4.0251
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.9050, 15m POC na 3.9175. Trh vybral spodní likviditu u EQL (kolem 3.855-3.860) a nyní testuje nákupní uzly.",
+    "learning_reflection": "Statistiky ukazují příliš agresivní shortování v Discount zóně (win rate 31.2%). Můj předchozí bias byl příliš medvědí (záporný bias v predikcích), což vedlo k podcenění odrazů z Discount zón. Koriguji směr nahoru a respektuji vybrání likvidity pod EQL.",
+    "reasoning_short": "Cena provedla sweep pod dolní likviditu (EQL) v silné Discount zóně a respektuje 1H bullish Order Block. Otevírám long pozici s cílem k nejbližšímu POC a likviditě nad námi. Stop loss umisťuji bezpečně pod swing low s rezervou na dlouhé knoty NGAS.",
+    "predicted_path_6h": [
+      3.888,
+      3.896,
+      3.904,
+      3.911,
+      3.918,
+      3.925
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-17T09:37:59.279234+00:00",
+    "current_price": 3.8815,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
