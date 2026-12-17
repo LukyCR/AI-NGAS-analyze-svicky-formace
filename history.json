@@ -282,7 +282,8 @@
       "mae": 0.0178,
       "bias": -0.0178,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -1991,15 +1992,16 @@
       3.6114,
       3.6021,
       3.6054,
-      null
+      3.6335
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0231,
-      "bias": -0.0085,
+      "mae": 0.0332,
+      "bias": -0.021,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2045,15 +2047,15 @@
       3.6114,
       3.6021,
       3.6054,
-      null,
+      3.6335,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0613,
-      "bias": -0.0613,
+      "mae": 0.0794,
+      "bias": -0.0794,
       "direction_hit": false
     }
   },
@@ -2098,17 +2100,17 @@
     "actual_path_6h": [
       3.6021,
       3.6054,
-      null,
+      3.6335,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0103,
-      "bias": -0.0103,
-      "direction_hit": true
+      "mae": 0.0297,
+      "bias": -0.0297,
+      "direction_hit": false
     }
   },
   {
@@ -2152,17 +2154,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.6054,
-      null,
+      3.6335,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0104,
-      "bias": -0.0104,
+      "mae": 0.031,
+      "bias": -0.031,
       "direction_hit": false
     }
   },
@@ -2204,6 +2206,62 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T19:34:51.487302+00:00",
     "current_price": 3.6054,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.6335,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0385,
+      "bias": -0.0385,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.6335,
+    "stop_loss": 3.575,
+    "take_profit": 3.73,
+    "rrr": 1.67,
+    "trend_1h": "1H struktura v hluboké Discount zóně po silném výprodeji, vytvořen 15m CHoCH (Bull) na 3.6301 a test Bullish Order Blocku.",
+    "patterns_detected": [
+      "Engulfing (Bull) 15m",
+      "Pin Bar (Bull) 15m",
+      "Bull QML 15m",
+      "SFP / Sweep (Bull) 1H"
+    ],
+    "key_supports": [
+      3.588,
+      3.5801
+    ],
+    "key_resistances": [
+      3.6944,
+      3.7369,
+      3.913
+    ],
+    "volume_analysis": "POC na 15m sedí kolem 3.925 (výše), aktuální lokální objemy kumulují u 3.6135, likvidita vybrána pod 3.580.",
+    "learning_reflection": "Minulé predikce vykazovaly mírně záporný bias (podstřelování), proto koriguji trajektorii mírně nahoru po úspěšném otestování lokálního dna a vybrání likvidity. Long setupy měly nižší úspěšnost (25%), takže vstupuji s přísným SL pod swing low.",
+    "reasoning_short": "Cena provedla sweep pod 3.60, vytvořila 15m CHoCH a reaguje silným nákupním pohlcením z 15m OB. Vstupuji do longu s cílem k nejbližšímu nevyplněnému FVG výše a RRR nad 1.5.",
+    "predicted_path_6h": [
+      3.645,
+      3.66,
+      3.675,
+      3.69,
+      3.71,
+      3.725
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-17T20:27:48.639381+00:00",
+    "current_price": 3.6335,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
