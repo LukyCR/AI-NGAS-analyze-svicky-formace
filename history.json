@@ -2436,16 +2436,16 @@
     "actual_path_6h": [
       3.5791,
       3.5676,
-      null,
+      3.576,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0182,
-      "bias": 0.0182,
+      "mae": 0.0134,
+      "bias": 0.0134,
       "direction_hit": true
     }
   },
@@ -2490,17 +2490,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.5676,
-      null,
+      3.576,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0044,
-      "bias": 0.0044,
+      "mae": 0.0077,
+      "bias": -0.0033,
       "direction_hit": true
     }
   },
@@ -2542,6 +2542,61 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T08:39:52.044427+00:00",
     "current_price": 3.5676,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.576,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.021,
+      "bias": -0.021,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.5754,
+    "stop_loss": 3.615,
+    "take_profit": 3.5,
+    "rrr": 1.9,
+    "trend_1h": "1H struktura je silně medvědí po sérii BOS a čerstvém CHoCH, cena se nachází v hluboké discount zóně pod 50% equilibrium po proražení PDL.",
+    "patterns_detected": [
+      "15m Engulfing (Bull)",
+      "1H Pin Bar (Bull)",
+      "15m BOS (Bear)"
+    ],
+    "key_supports": [
+      3.5529,
+      3.5
+    ],
+    "key_resistances": [
+      3.5959,
+      3.615,
+      3.645
+    ],
+    "volume_analysis": "POC na 15m sedí na 3.6071, likvidita se nachází pod aktuálními minimy u 3.5529, kde očekávám její vybrání.",
+    "learning_reflection": "Minulé predikce mírně podstřelovaly nebo přesně kopírovaly klesající trend, avšak úspěšnost shortů (53.8%) převažuje nad longy. Budu korigovat predikci konzervativněji dolů a respektovat dominanci medvědího momentu na NGAS.",
+    "reasoning_short": "Trh je v silném medvědím trendu a testuje lokální minima pod PDL. Vstupuji do shortu s cílem na pokles k 3.50, přičemž stop loss jistím s bezpečnou rezervou nad 15m OB kvůli typickým knotům na NGAS.",
+    "predicted_path_6h": [
+      3.568,
+      3.56,
+      3.552,
+      3.543,
+      3.535,
+      3.525
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-18T09:37:19.054983+00:00",
+    "current_price": 3.5754,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
