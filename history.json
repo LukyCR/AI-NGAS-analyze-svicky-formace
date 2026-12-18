@@ -628,7 +628,8 @@
       "mae": 0.0262,
       "bias": 0.0002,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -684,7 +685,8 @@
       "mae": 0.0622,
       "bias": -0.0622,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2657,23 +2659,24 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T11:28:13.201171+00:00",
     "current_price": 3.5721,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.5711 (PnL: +0.0010)",
     "actual_path_6h": [
       3.5324,
       3.5399,
       3.5779,
       3.5931,
       3.5694,
-      null
+      3.5704
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0328,
-      "bias": -0.0125,
+      "mae": 0.0349,
+      "bias": -0.018,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2720,16 +2723,17 @@
       3.5779,
       3.5931,
       3.5694,
-      null,
-      null
+      3.5704,
+      3.571
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0676,
-      "bias": -0.0676,
+      "mae": 0.0828,
+      "bias": -0.0828,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2775,15 +2779,15 @@
       3.5779,
       3.5931,
       3.5694,
-      null,
-      null,
+      3.5704,
+      3.571,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0601,
-      "bias": -0.0601,
+      "mae": 0.069,
+      "bias": -0.069,
       "direction_hit": false
     }
   },
@@ -2831,16 +2835,16 @@
     "actual_path_6h": [
       3.5931,
       3.5694,
-      null,
-      null,
+      3.5704,
+      3.571,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0142,
-      "bias": -0.0142,
+      "mae": 0.0172,
+      "bias": -0.0172,
       "direction_hit": true
     }
   },
@@ -2883,6 +2887,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T16:26:39.554487+00:00",
     "current_price": 3.5694,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.5704,
+      3.571,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 2,
+      "total_points": 6,
+      "mae": 0.0142,
+      "bias": -0.0142,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.5711,
+    "stop_loss": 3.615,
+    "take_profit": 3.48,
+    "rrr": 2.06,
+    "trend_1h": "1H trh je v silném medvědím trendu po vícero BOS dolů, nachází se v hluboké Discount zóně pod 50% Equilibrium (3.7717), ale naráží na silné prodejní tlaky z 15m Order Blocků.",
+    "patterns_detected": [
+      "1H Pin Bar (Bull)",
+      "15m CHoCH (Bear)",
+      "15m Engulfing (Bear)",
+      "30m Pin Bar (Bear)"
+    ],
+    "key_supports": [
+      3.5564,
+      3.5529,
+      3.5174
+    ],
+    "key_resistances": [
+      3.601,
+      3.6096,
+      3.629
+    ],
+    "volume_analysis": "POC na 1H je vysoko na 3.9202, na 15m sedí největší HVN na 3.6149. Likvidita leží pod EQL na 3.5174 a včerejším minimu PDL.",
+    "learning_reflection": "Z posledních chyb a záporného Biasu (-0.0011) vyplývá, že občas podstřeluji agresivněji než trh padá, a při silné volatilitě NGAS musím lépe respektovat 15m OB pro umístění SL, což zde dodržuji na 3.615.",
+    "reasoning_short": "Trh odmítá vyšší ceny po medvědím CHoCH na 15m a testuje rezistenci v 15m OB. Vstupuji do shortu s cílem na pokles k likviditě pod 3.52, přičemž SL jistím s bezpečnou rezervou nad 3.605 kvůli typickým knotům na plynu.",
+    "predicted_path_6h": [
+      3.565,
+      3.558,
+      3.545,
+      3.535,
+      3.525,
+      3.515
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-18T18:31:37.138447+00:00",
+    "current_price": 3.5711,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
