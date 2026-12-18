@@ -799,7 +799,8 @@
       "mae": 0.0667,
       "bias": -0.0667,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2832,8 +2833,8 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T14:37:15.107045+00:00",
     "current_price": 3.5779,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.5696 (PnL: +0.0083)",
     "actual_path_6h": [
       3.5931,
       3.5694,
@@ -2897,14 +2898,14 @@
       3.571,
       3.5809,
       3.5744,
-      null,
+      3.5696,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0289,
-      "bias": -0.0289,
+      "mae": 0.0341,
+      "bias": -0.0341,
       "direction_hit": false
     }
   },
@@ -2952,17 +2953,17 @@
     "actual_path_6h": [
       3.5809,
       3.5744,
-      null,
+      3.5696,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0162,
-      "bias": -0.0162,
-      "direction_hit": false
+      "mae": 0.019,
+      "bias": -0.019,
+      "direction_hit": true
     }
   },
   {
@@ -3003,6 +3004,62 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T20:26:07.936995+00:00",
     "current_price": 3.5745,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.5696,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0054,
+      "bias": 0.0054,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H je v medvědí struktuře po nedávném BOS na 3.5529, současně se nachází v PREMIUM zóně (nad 50% equilibrium 3.5642) na 15m TF.",
+    "patterns_detected": [
+      "Evening Star (30m/15m)",
+      "Inside Bar (1H/30m/15m)",
+      "CHoCH Bear (15m)"
+    ],
+    "key_supports": [
+      3.5564,
+      3.5529,
+      3.5174
+    ],
+    "key_resistances": [
+      3.5856,
+      3.601,
+      3.6761
+    ],
+    "volume_analysis": "POC na 15m sedí těsně pod aktuální cenou na 3.569, likvidita se hromadí kolem lokálních minim a EQL na 3.5547.",
+    "learning_reflection": "Minulé shorty v této zóně byly potrestány kvůli falešným průrazům a silným knotům na NGAS (záporný bias -0.002, nutno korigovat odhady mírně nahoru). V chopu kolem equilibrium nedávám impulsivní vstupy.",
+    "reasoning_short": "Cena se plácá v 15m konsolidaci kolem hodnoty POC bez jasného vybrání vnějších likviditních poolů. Riskovat zde short po předchozích stop lossech nedává smysl, raději sedím na rukou.",
+    "predicted_path_6h": [
+      3.568,
+      3.572,
+      3.569,
+      3.575,
+      3.571,
+      3.574
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-18T22:23:51.988617+00:00",
+    "current_price": 3.5696,
     "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
   }
