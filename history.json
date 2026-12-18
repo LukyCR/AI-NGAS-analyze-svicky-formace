@@ -2487,8 +2487,8 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T07:51:40.883748+00:00",
     "current_price": 3.5791,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.5779 (PnL: +0.0071)",
     "actual_path_6h": [
       3.5676,
       3.576,
@@ -2552,15 +2552,16 @@
       3.5716,
       3.5324,
       3.5399,
-      null
+      3.5779
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0287,
-      "bias": -0.0287,
-      "direction_hit": true
-    }
+      "mae": 0.0377,
+      "bias": -0.0377,
+      "direction_hit": false
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2606,15 +2607,15 @@
       3.5716,
       3.5324,
       3.5399,
-      null,
+      3.5779,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0099,
-      "bias": 0.0014,
-      "direction_hit": true
+      "mae": 0.0165,
+      "bias": -0.0074,
+      "direction_hit": false
     }
   },
   {
@@ -2660,17 +2661,17 @@
     "actual_path_6h": [
       3.5324,
       3.5399,
-      null,
+      3.5779,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0253,
-      "bias": 0.0253,
-      "direction_hit": true
+      "mae": 0.0262,
+      "bias": 0.0076,
+      "direction_hit": false
     }
   },
   {
@@ -2715,17 +2716,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.5399,
-      null,
+      3.5779,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0149,
-      "bias": -0.0149,
+      "mae": 0.0414,
+      "bias": -0.0414,
       "direction_hit": false
     }
   },
@@ -2767,6 +2768,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T13:42:55.690538+00:00",
     "current_price": 3.5411,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.5779,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0459,
+      "bias": -0.0459,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 75,
+    "entry_price": 3.5779,
+    "stop_loss": 3.615,
+    "take_profit": 3.515,
+    "rrr": 1.69,
+    "trend_1h": "1H trh je v silném medvědím trendu, po BOS na 3.5529 probíhá korekce do Premium/Discount zóny poblíž Equilibrium, zatímco celkový širší kontext zůstává pod prodejním tlakem.",
+    "patterns_detected": [
+      "1H Morning Star",
+      "30m Inside Bar",
+      "15m Engulfing (Bear)",
+      "15m CHoCH (Bear)",
+      "1H Order Block (Bear)"
+    ],
+    "key_supports": [
+      3.5529,
+      3.5174
+    ],
+    "key_resistances": [
+      3.601,
+      3.6386,
+      3.645
+    ],
+    "volume_analysis": "POC na 15m sedí na 3.6064, přičemž likvidita se hromadí pod intradenními minimy (EQL kolem 3.5174) a PDL na 3.5801 byla otestována.",
+    "learning_reflection": "Minulé predikce vykazovaly mírně záporný bias (podstřelování) a MAE kolem 0.05. Proto koriguji odhady trajektorie realističtěji směrem k pozvolnějšímu poklesu a neplýtvám agresivními short cíli bez potvrzení.",
+    "reasoning_short": "Cena odmítá vyšší úrovně po 15m medvědím CHoCH a reaguje na medvědí Order Block. Vstupuji do shortu s ohledem na převládající trend a silnou likviditu pod 3.52.",
+    "predicted_path_6h": [
+      3.571,
+      3.563,
+      3.555,
+      3.546,
+      3.538,
+      3.53
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-18T14:37:15.107045+00:00",
+    "current_price": 3.5779,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
