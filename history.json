@@ -2042,8 +2042,8 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T16:29:58.706346+00:00",
     "current_price": 3.5916,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Expirace 6h, zavřeno na 3.6009 (PnL: -0.0093)",
     "actual_path_6h": [
       3.6114,
       3.6021,
@@ -2096,21 +2096,21 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T17:25:22.155041+00:00",
     "current_price": 3.6119,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.6009 (PnL: +0.0110)",
     "actual_path_6h": [
       3.6021,
       3.6054,
       3.6335,
       3.6326,
       null,
-      null
+      3.6184
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0442,
-      "bias": -0.0442,
+      "mae": 0.056,
+      "bias": -0.056,
       "direction_hit": false
     }
   },
@@ -2151,21 +2151,21 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T18:28:37.223972+00:00",
     "current_price": 3.6024,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.6009 (PnL: +0.0015)",
     "actual_path_6h": [
       3.6054,
       3.6335,
       3.6326,
       null,
-      null,
-      null
+      3.6184,
+      3.6271
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0415,
-      "bias": -0.0415,
+      "mae": 0.0546,
+      "bias": -0.0546,
       "direction_hit": false
     }
   },
@@ -2207,21 +2207,21 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T19:34:51.487302+00:00",
     "current_price": 3.6054,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.6009 (PnL: +0.0045)",
     "actual_path_6h": [
       3.6335,
       3.6326,
       null,
-      null,
-      null,
-      null
+      3.6184,
+      3.6271,
+      3.6169
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0446,
-      "bias": -0.0446,
+      "mae": 0.0627,
+      "bias": -0.0627,
       "direction_hit": false
     }
   },
@@ -2263,21 +2263,21 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T20:27:48.639381+00:00",
     "current_price": 3.6335,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Expirace 6h, zavřeno na 3.6009 (PnL: -0.0326)",
     "actual_path_6h": [
       3.6326,
       null,
-      null,
-      null,
-      null,
-      null
+      3.6184,
+      3.6271,
+      3.6169,
+      3.6166
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0124,
-      "bias": 0.0124,
+      "mae": 0.0667,
+      "bias": 0.0667,
       "direction_hit": false
     }
   },
@@ -2318,16 +2318,23 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T21:28:30.025721+00:00",
     "current_price": 3.6326,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.6009 (PnL: +0.0317)",
     "actual_path_6h": [
       null,
-      null,
-      null,
-      null,
-      null,
-      null
-    ]
+      3.6184,
+      3.6271,
+      3.6169,
+      3.6166,
+      3.6046
+    ],
+    "forecast_eval": {
+      "points_evaluated": 5,
+      "total_points": 6,
+      "mae": 0.0351,
+      "bias": -0.0351,
+      "direction_hit": true
+    }
   },
   {
     "action": "SHORT",
@@ -2367,6 +2374,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-17T22:24:26.917587+00:00",
     "current_price": 3.6251,
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.6009 (PnL: +0.0311)",
+    "actual_path_6h": [
+      3.6184,
+      3.6271,
+      3.6169,
+      3.6166,
+      3.6046,
+      3.6126
+    ],
+    "forecast_eval": {
+      "points_evaluated": 6,
+      "total_points": 6,
+      "mae": 0.0187,
+      "bias": -0.0187,
+      "direction_hit": true
+    },
+    "forecast_complete": true
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.6009,
+    "stop_loss": 3.655,
+    "take_profit": 3.48,
+    "rrr": 2.22,
+    "trend_1h": "1H trh je v silném medvědím trendu po sérii BOS dolů, nachází se hluboko v DISCOUNT zóně (equilibrium 3.8026), ale respektuje 15m medvědí strukturu.",
+    "patterns_detected": [
+      "Pin Bar (Bear) - 1H",
+      "Morning Star - 15m",
+      "CHoCH (Bear) - 15m",
+      "Engulfing (Bear) - 30m"
+    ],
+    "key_supports": [
+      3.5801,
+      3.5904
+    ],
+    "key_resistances": [
+      3.6386,
+      3.645,
+      3.913
+    ],
+    "volume_analysis": "15m POC sedí na 3.6106, likvidita se hromadí pod minimem 3.5801 (PDL), kde čekají stop lossy long pozic.",
+    "learning_reflection": "Minulé predikce měly mírný záporný bias (podstřelovali jsme pokles), zároveň krátkodobé longy v silném trendu selhávají s vysokou ztrátou. Koreguji odhad trajektorie s ohledem na reálnou setrvačnost výplachu a ponechávám dostatečnou rezervu na SL kvůli typickým knotům na NGAS.",
+    "reasoning_short": "Trh odmítá vyšší ceny pod 15m rezistencí a po menším pullbacku pokračuje v medvědím tlaku. Vstupuji do shortu s cílem k podvečerní likviditě pod PDL, přičemž stop loss jistím s rezervou nad nejbližší swing high.",
+    "predicted_path_6h": [
+      3.595,
+      3.588,
+      3.58,
+      3.572,
+      3.565,
+      3.555
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-18T06:38:23.447201+00:00",
+    "current_price": 3.6009,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
