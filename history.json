@@ -2432,6 +2432,61 @@
     "timestamp_utc": "2026-12-18T06:38:23.447201+00:00",
     "current_price": 3.6009,
     "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.5791,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0159,
+      "bias": 0.0159,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.585,
+    "stop_loss": 3.635,
+    "take_profit": 3.49,
+    "rrr": 1.9,
+    "trend_1h": "1H struktura je silně medvědí s čerstvým BOS na 3.5801, trh se nachází v hluboké Discount zóně, ale momentum a prodejní tlak dominují po proražení PDL.",
+    "patterns_detected": [
+      "Engulfing (Bear) - 15m",
+      "Pin Bar (Bear) - 1H",
+      "BOS (Bear) - 1H",
+      "CHoCH (Bear) - 15m"
+    ],
+    "key_supports": [
+      3.5529
+    ],
+    "key_resistances": [
+      3.608,
+      3.629,
+      3.645
+    ],
+    "volume_analysis": "15m POC sedí na 3.6071, likvidita pod aktuálními minimy (PDL 3.5801) byla částečně sespípována, očekávám pokračování výplachu k nižším uzlům.",
+    "learning_reflection": "Minulá predikce mírně přestřelovala nahoru (kladný bias v některých bodech), koreguji tedy výhled konzervativněji dolů. SHORT strategie má historicky lepší úspěšnost (53.8 %) než LONG (20 %), držím se proto trendu.",
+    "reasoning_short": "Trh potvrdil silný medvědí CHoCH a prorazil včerejší low (PDL). Vstupuji do shortu na mírném pullbacku s cílem pod 3.55 a SL umisťuji bezpečně nad 15m OB kvůli volatilitě NGAS.",
+    "predicted_path_6h": [
+      3.572,
+      3.565,
+      3.558,
+      3.55,
+      3.542,
+      3.535
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-18T07:51:40.883748+00:00",
+    "current_price": 3.5791,
+    "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
 ]
