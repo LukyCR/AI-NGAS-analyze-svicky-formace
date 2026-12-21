@@ -3121,15 +3121,15 @@
       3.4815,
       3.509,
       3.509,
-      null,
+      3.5126,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0382,
-      "bias": -0.0382,
+      "mae": 0.0368,
+      "bias": -0.0368,
       "direction_hit": true
     }
   },
@@ -3176,18 +3176,18 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.509,
-      null,
+      3.5126,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.014,
-      "bias": -0.014,
-      "direction_hit": null
+      "mae": 0.0233,
+      "bias": -0.0233,
+      "direction_hit": false
     }
   },
   {
@@ -3229,6 +3229,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T09:46:43.486585+00:00",
     "current_price": 3.5091,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.5126,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0076,
+      "bias": -0.0076,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.5126,
+    "stop_loss": 3.565,
+    "take_profit": 3.435,
+    "rrr": 1.46,
+    "trend_1h": "1H trh je v silném medvědím trendu s posledními BOS směrem dolů, nacházíme se v Premium zóně a cena reaguje na medvědí OB.",
+    "patterns_detected": [
+      "Pin Bar (30m/15m)",
+      "Engulfing Bear (1H/15m)",
+      "Liquidity Sweep / SFP na 15m/30m",
+      "BOS Bear (1H)"
+    ],
+    "key_supports": [
+      3.5054,
+      3.4984,
+      3.4336
+    ],
+    "key_resistances": [
+      3.5165,
+      3.5236,
+      3.5856
+    ],
+    "volume_analysis": "POC na 15m sedí na 3.5655, nejbližší likvidita a EQL jsou pod úrovní 3.505.",
+    "learning_reflection": "Moje minulé predikce měly mírný záporný bias (podstřeloval jsem dolů), což v silném medvědím trendu na NGAS znamená, že výprodeje mohou být hlubší a rychlejší. Budu korigovat trajektorii mírně níže a držet se prověřeného setupu Liquidity Sweep + CHoCH.",
+    "reasoning_short": "Cena zkusmo vytlačila nahoru, ale naráží na 15m rezistenci a tvoří pin bar s odmítnutím vyšších cen. Vstupuji do shortu s cílem na vybrání likvidity pod 3.50 a SL dávám s rezervou nad 15m OB kvůli divokým knotům na plynu.",
+    "predicted_path_6h": [
+      3.508,
+      3.495,
+      3.482,
+      3.47,
+      3.455,
+      3.44
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-21T10:42:36.293340+00:00",
+    "current_price": 3.5126,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
