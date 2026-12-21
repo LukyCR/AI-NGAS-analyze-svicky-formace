@@ -3122,14 +3122,14 @@
       3.509,
       3.509,
       3.5126,
-      null,
+      3.5374,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0368,
-      "bias": -0.0368,
+      "mae": 0.0389,
+      "bias": -0.0389,
       "direction_hit": true
     }
   },
@@ -3177,16 +3177,16 @@
     "actual_path_6h": [
       3.509,
       3.5126,
-      null,
+      3.5374,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0233,
-      "bias": -0.0233,
+      "mae": 0.0397,
+      "bias": -0.0397,
       "direction_hit": false
     }
   },
@@ -3233,17 +3233,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.5126,
-      null,
+      3.5374,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0076,
-      "bias": -0.0076,
+      "mae": 0.0265,
+      "bias": -0.0265,
       "direction_hit": false
     }
   },
@@ -3286,6 +3286,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T10:42:36.293340+00:00",
     "current_price": 3.5126,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.5374,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0294,
+      "bias": -0.0294,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 75,
+    "entry_price": 3.5374,
+    "stop_loss": 3.585,
+    "take_profit": 3.4336,
+    "rrr": 2.13,
+    "trend_1h": "1H struktura je striktně medvědí (série BOS dolů), trh se nachází v discount zóně po nedávném výprodeji k 3.4336 a aktuálně testuje 15m premium zónu a medvědí FVG.",
+    "patterns_detected": [
+      "Pin Bar (Bear) 15m",
+      "Engulfing (Bear) 15m",
+      "CHoCH (Bear) 1H",
+      "Liquidity Sweep 30m"
+    ],
+    "key_supports": [
+      3.5174,
+      3.4984,
+      3.4336
+    ],
+    "key_resistances": [
+      3.5655,
+      3.5856,
+      3.6096
+    ],
+    "volume_analysis": "15m POC sedí na 3.5655, největší uzly jsou výše, což značí silnou rezistenci. Likvidita leží pod minimem 3.4336 a včerejším PDL.",
+    "learning_reflection": "Minulé predikce vykazovaly záporný bias (trh rostl silněji, než predikovaly modely), proto koriguji trajektorii mírně nahoru v prvních hodinách kvůli silným intrabarovým korekcím na NGAS, ale zachovávám medvědí konfluenci podle 1H trendu.",
+    "reasoning_short": "Cena po silném výprodeji korigovala zpět do 15m premium zóny a testuje rezistenci s pin barem. Vstupuji do shortu s cílem na otestování spodní likvidity a PDL, SL umisťuji bezpečně nad 15m OB kvůli volatilitě.",
+    "predicted_path_6h": [
+      3.53,
+      3.52,
+      3.5,
+      3.48,
+      3.46,
+      3.44
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-21T11:37:31.998926+00:00",
+    "current_price": 3.5374,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
