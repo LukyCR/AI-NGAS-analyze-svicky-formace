@@ -1264,7 +1264,8 @@
       "mae": 0.0233,
       "bias": 0.0233,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -1320,7 +1321,8 @@
       "mae": 0.0292,
       "bias": -0.0248,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -1376,7 +1378,8 @@
       "mae": 0.0229,
       "bias": -0.0229,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -1432,7 +1435,8 @@
       "mae": 0.0224,
       "bias": -0.0224,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -2062,7 +2066,8 @@
       "mae": 0.094,
       "bias": -0.094,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2116,7 +2121,8 @@
       "mae": 0.056,
       "bias": -0.056,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2171,7 +2177,8 @@
       "mae": 0.0546,
       "bias": -0.0546,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2227,7 +2234,8 @@
       "mae": 0.0627,
       "bias": -0.0627,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "LONG",
@@ -2283,7 +2291,8 @@
       "mae": 0.0667,
       "bias": 0.0667,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2338,7 +2347,8 @@
       "mae": 0.0351,
       "bias": -0.0351,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -2891,8 +2901,8 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T16:26:39.554487+00:00",
     "current_price": 3.5694,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Zasažen TP (3.48) na svíčce 21.12. 07:15",
     "actual_path_6h": [
       3.5704,
       3.571,
@@ -2948,8 +2958,8 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T18:31:37.138447+00:00",
     "current_price": 3.5711,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Zasažen TP (3.48) na svíčce 21.12. 07:15",
     "actual_path_6h": [
       3.5809,
       3.5744,
@@ -3060,6 +3070,51 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-18T22:23:51.988617+00:00",
     "current_price": 3.5696,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 30,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "silně medvědí 1H struktura s posloupností BOS, cena se nachází hluboko v DISCOUNT zóně po masivním výprodeji.",
+    "patterns_detected": [
+      "Engulfing (Bear) - 1H",
+      "Pin Bar (Bear) - 15m",
+      "BOS (Bear) - 1H/15m"
+    ],
+    "key_supports": [],
+    "key_resistances": [
+      3.504,
+      3.5236,
+      3.5856
+    ],
+    "volume_analysis": "POC na 15m sedí na 3.5682, aktuální cena agresivně propadla pod veškerou likviditu na 3.435 po vybrání stopů.",
+    "learning_reflection": "statistika ukazuje úspěšnost shortů 58.3 %, ale aktuální vertikální propad bez pullbacku nebo vytvořeného OB/FVG k retestu znamená vysoké riziko chaseování; koriguji predikci směrem dolů kvůli přetrvávajícímu zápornému biasu, ale bez čistého setupu sedím na rukou.",
+    "reasoning_short": "Trh v masivním volném pádu k 3.435 bez vytvořeného bezpečné retestové zóny nebo order blocku. Chybí jasný impuls pro vstup, hrozí ostré korekční stlačení, proto raději vyčkávám.",
+    "predicted_path_6h": [
+      3.455,
+      3.47,
+      3.46,
+      3.48,
+      3.49,
+      3.5
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-21T06:59:15.415141+00:00",
+    "current_price": 3.435,
     "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
   }
