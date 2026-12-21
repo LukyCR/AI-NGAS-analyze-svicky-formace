@@ -3173,23 +3173,24 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T08:21:22.172548+00:00",
     "current_price": 3.509,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 3.4695 (PnL: +0.0395)",
     "actual_path_6h": [
       3.509,
       3.5126,
       3.5374,
       3.4764,
       3.5166,
-      null
+      3.4851
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0444,
-      "bias": -0.0444,
-      "direction_hit": false
-    }
+      "mae": 0.0453,
+      "bias": -0.0453,
+      "direction_hit": true
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -3237,16 +3238,17 @@
       3.5374,
       3.4764,
       3.5166,
-      null,
-      null
+      3.4851,
+      3.4695
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0271,
-      "bias": -0.0252,
-      "direction_hit": false
-    }
+      "mae": 0.0296,
+      "bias": -0.0284,
+      "direction_hit": true
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -3293,16 +3295,16 @@
       3.5374,
       3.4764,
       3.5166,
-      null,
-      null,
+      3.4851,
+      3.4695,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0275,
-      "bias": -0.0151,
-      "direction_hit": false
+      "mae": 0.0224,
+      "bias": -0.015,
+      "direction_hit": true
     }
   },
   {
@@ -3349,16 +3351,16 @@
     "actual_path_6h": [
       3.4764,
       3.5166,
-      null,
-      null,
+      3.4851,
+      3.4695,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0285,
-      "bias": 0.0285,
+      "mae": 0.0206,
+      "bias": 0.0206,
       "direction_hit": true
     }
   },
@@ -3403,18 +3405,18 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.5166,
-      null,
-      null,
+      3.4851,
+      3.4695,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0286,
-      "bias": -0.0286,
-      "direction_hit": true
+      "mae": 0.0337,
+      "bias": 0.0146,
+      "direction_hit": false
     }
   },
   {
@@ -3455,6 +3457,62 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T13:52:18.232887+00:00",
     "current_price": 3.5141,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.4851,
+      3.4695,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 2,
+      "total_points": 6,
+      "mae": 0.0542,
+      "bias": 0.0542,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 3.4695,
+    "stop_loss": 3.525,
+    "take_profit": 3.38,
+    "rrr": 1.6,
+    "trend_1h": "Medvědí trend s opakovaným BOS, cena v hluboké Discount zóně, test lokálních minim a EQL pod 3.47.",
+    "patterns_detected": [
+      "Engulfing (Bear) 15m",
+      "Pin Bar (Bull) 15m",
+      "BOS (Bear) 1H",
+      "Order Block (Bear) 15m"
+    ],
+    "key_supports": [
+      3.4336,
+      3.4
+    ],
+    "key_resistances": [
+      3.5165,
+      3.5416,
+      3.6096
+    ],
+    "volume_analysis": "POC na 15m je u 3.57, masivní likvidita se hromadí pod 3.4664 (EQL), 1H VP ukazuje silné uzly výše.",
+    "learning_reflection": "Poslední predikce vykazovaly kladný bias (přestřeloval jsem nahoru při silném výprodeji), proto koriguji 6h trajektorii mírně níže. Win rate na shortech je stabilní (59.5%), držím se prověřeného setupu Liquidity Sweep + CHoCH.",
+    "reasoning_short": "Trh testuje spodní likviditu a EQL po medvědím CHoCH na nižších timeframech. Vstupuji do shortu s cílem na vybrání stopů pod minimy, SL dávám s rezervou nad 15m OB kvůli knotům NGAS.",
+    "predicted_path_6h": [
+      3.462,
+      3.454,
+      3.445,
+      3.438,
+      3.43,
+      3.422
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-21T15:39:21.563803+00:00",
+    "current_price": 3.4695,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
