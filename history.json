@@ -3116,6 +3116,63 @@
     "timestamp_utc": "2026-12-21T06:59:15.415141+00:00",
     "current_price": 3.435,
     "status": "SKIPPED",
-    "outcome_note": "Bez vstupu (sedím na rukou)"
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.4815,
+      3.509,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 2,
+      "total_points": 6,
+      "mae": 0.0327,
+      "bias": -0.0327,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 3.509,
+    "stop_loss": 3.565,
+    "take_profit": 3.42,
+    "rrr": 1.59,
+    "trend_1h": "1H je v silném medvědím trendu (série BOS dolů), aktuálně se nachází hluboko v DISCOUNT zóně pod 50% equilibrium (3.71) po ostrém výprodeji.",
+    "patterns_detected": [
+      "Liquidity Sweep na EQL 3.497",
+      "15m CHoCH (Bear)",
+      "1H Bearish Engulfing",
+      "15m Order Block retest"
+    ],
+    "key_supports": [
+      3.5054,
+      3.4969,
+      3.4336
+    ],
+    "key_resistances": [
+      3.5165,
+      3.5236,
+      3.5856
+    ],
+    "volume_analysis": "15m POC sedí na 3.5655, zatímco nejbližší likvidita byla vybrána na minimu 3.4336, aktuálně trh testuje 15m OB a směřuje k další dolní likviditě.",
+    "learning_reflection": "Minulé predikce vykazovaly mírný záporný bias (podstřelování dolů v průměru o -0.0026) a MAE kolem 0.054. Budu kalibrovat predikovanou trajektorii s ohledem na rychlé a hluboké výprodeje na NGAS bez přehnaně optimistických korekcí nahoru.",
+    "reasoning_short": "Cena provedla lokální korekci zpět k 15m Order Blocku a naráží na rezistenci po předchozím sweepu likvidity. Vstupuji do shortu s ohledem na dominantní medvědí 1H strukturu a SL umisťuji bezpečně nad 15m OB kvůli agresivním knotům na plynu.",
+    "predicted_path_6h": [
+      3.495,
+      3.48,
+      3.465,
+      3.45,
+      3.44,
+      3.435
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-21T08:21:22.172548+00:00",
+    "current_price": 3.509,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení"
   }
 ]
