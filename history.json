@@ -3528,15 +3528,16 @@
       3.499,
       3.4905,
       3.4784,
-      null
+      3.4711
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0406,
-      "bias": -0.0362,
+      "mae": 0.042,
+      "bias": -0.0383,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -3581,14 +3582,14 @@
       3.499,
       3.4905,
       3.4784,
-      null,
+      3.4711,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.044,
-      "bias": -0.044,
+      "mae": 0.041,
+      "bias": -0.041,
       "direction_hit": false
     }
   },
@@ -3636,15 +3637,15 @@
       3.499,
       3.4905,
       3.4784,
-      null,
+      3.4711,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.017,
-      "bias": -0.017,
+      "mae": 0.0178,
+      "bias": -0.0178,
       "direction_hit": true
     }
   },
@@ -3692,16 +3693,16 @@
     "actual_path_6h": [
       3.4905,
       3.4784,
-      null,
+      3.4711,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.002,
-      "bias": 0.002,
+      "mae": 0.0017,
+      "bias": 0.0017,
       "direction_hit": true
     }
   },
@@ -3747,17 +3748,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.4784,
-      null,
+      3.4711,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0066,
-      "bias": 0.0066,
+      "mae": 0.0068,
+      "bias": 0.0068,
       "direction_hit": true
     }
   },
@@ -3799,6 +3800,62 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T20:28:41.406093+00:00",
     "current_price": 3.4784,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.4711,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0039,
+      "bias": 0.0039,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.4711,
+    "stop_loss": 3.525,
+    "take_profit": 3.4,
+    "rrr": 1.57,
+    "trend_1h": "Medvědí struktura s čerstvými BOS dolů, cena se nachází v hluboké discount zóně pod equilibrium.",
+    "patterns_detected": [
+      "Inside Bar (1H)",
+      "Engulfing Bear (15m/1H)",
+      "Pin Bar Bear (1H)"
+    ],
+    "key_supports": [
+      3.4664,
+      3.4365,
+      3.4336
+    ],
+    "key_resistances": [
+      3.5076,
+      3.5165,
+      3.5476
+    ],
+    "volume_analysis": "POC na 15m sedí na 3.4996, největší denní objemy byly vygenerovány během výprodejů, likvidita leží pod EQL 3.4664 a 3.4351.",
+    "learning_reflection": "Statistiky ukazují výrazně vyšší úspěšnost SHORT obchodů (62.5 %) oproti LONG (28.6 %). Můj predikční bias vykazuje mírnou zápornou odchylku (-0.0027), což znamená tendenci mírně podstřelovat trajektorii; proto kalibruji budoucí body realisticky blízko aktuální konsolidaci s pozvolným poklesem.",
+    "reasoning_short": "Trh drží silný medvědí 1H trend po předchozím sweepu a odmítá tvořit vyšší ceny, což potvrzují medvědí engulfing formace na nižších TF. Vstupuji do shortu s cílem na otestování spodní likvidity a SL umisťuji s bezpečnou rezervou nad 15m rezistenci kvůli divokým knotům na NGAS.",
+    "predicted_path_6h": [
+      3.468,
+      3.462,
+      3.455,
+      3.448,
+      3.441,
+      3.435
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-21T21:29:20.179426+00:00",
+    "current_price": 3.4711,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
