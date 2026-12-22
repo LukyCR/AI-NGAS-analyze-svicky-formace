@@ -4263,23 +4263,24 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-22T13:48:16.018584+00:00",
     "current_price": 3.5459,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.615) na svíčce 22.12. 20:30",
     "actual_path_6h": [
       3.5711,
       3.6024,
       3.562,
       3.5681,
       3.5879,
-      null
+      3.5974
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0729,
-      "bias": -0.0729,
+      "mae": 0.0836,
+      "bias": -0.0836,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "LONG",
@@ -4319,23 +4320,24 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-22T13:50:45.257727+00:00",
     "current_price": 3.5504,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Zasažen TP (3.615) na svíčce 22.12. 20:30",
     "actual_path_6h": [
       3.5711,
       3.6024,
       3.562,
       3.5681,
       3.5879,
-      null
+      3.5974
     ],
     "forecast_eval": {
-      "points_evaluated": 5,
+      "points_evaluated": 6,
       "total_points": 6,
-      "mae": 0.0219,
-      "bias": 0.0033,
+      "mae": 0.0207,
+      "bias": 0.0052,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -4383,14 +4385,14 @@
       3.562,
       3.5681,
       3.5879,
-      null,
+      3.5974,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0321,
-      "bias": -0.0321,
+      "mae": 0.0422,
+      "bias": -0.0422,
       "direction_hit": false
     }
   },
@@ -4439,15 +4441,15 @@
       3.562,
       3.5681,
       3.5879,
-      null,
+      3.5974,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0206,
-      "bias": 0.008,
+      "mae": 0.0261,
+      "bias": -0.0046,
       "direction_hit": true
     }
   },
@@ -4490,21 +4492,21 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-22T16:38:30.162475+00:00",
     "current_price": 3.562,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.615) na svíčce 22.12. 20:30",
     "actual_path_6h": [
       3.5681,
       3.5879,
-      null,
+      3.5974,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0265,
-      "bias": -0.0265,
+      "mae": 0.0385,
+      "bias": -0.0385,
       "direction_hit": false
     }
   },
@@ -4548,6 +4550,64 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-22T18:34:46.228006+00:00",
     "current_price": 3.5879,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.5974,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0164,
+      "bias": -0.0164,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.5985,
+    "stop_loss": 3.645,
+    "take_profit": 3.515,
+    "rrr": 1.76,
+    "trend_1h": "1H trh v Premium zóně (nad 50% equilibrium), po 15m CHoCH a testu rezistence kolem 3.60.",
+    "patterns_detected": [
+      "Liquidity Sweep (15m)",
+      "CHoCH (15m)",
+      "Engulfing (Bull) 15m",
+      "Evening Star (15m)"
+    ],
+    "key_supports": [
+      3.5749,
+      3.5566,
+      3.5174,
+      3.4365
+    ],
+    "key_resistances": [
+      3.6096,
+      3.6255,
+      3.6471
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.5669, 15m POC na 3.5787, likvidita nakupena u EQH kolem 3.62-3.64.",
+    "learning_reflection": "Minulé shorty selhávaly na příliš těsných SL vůči agresivním knotům na NGAS a podstřeleném/přestřeleném biasu. Zohledňuji záporný bias predikcí (-0.0086) a rozšiřuji SL nad 1.64 na ochranu před smeteniem likvidity.",
+    "reasoning_short": "Cena provedla sweep nad lokální rezistence v premium zóně a odmítá další růst po 15m CHoCH. Vstupuji do shortu s dostatečnou rezervou na SL kvůli typickým knotům na NGAS a cílením k POC a spodní likviditě.",
+    "predicted_path_6h": [
+      3.585,
+      3.572,
+      3.56,
+      3.55,
+      3.54,
+      3.53
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T19:40:01.759999+00:00",
+    "current_price": 3.5985,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
