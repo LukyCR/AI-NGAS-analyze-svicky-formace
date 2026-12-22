@@ -3632,21 +3632,21 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T17:30:21.265778+00:00",
     "current_price": 3.4915,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.54) na svíčce 22.12. 07:00",
     "actual_path_6h": [
       3.499,
       3.4905,
       3.4784,
       3.4711,
       null,
-      null
+      3.4884
     ],
     "forecast_eval": {
-      "points_evaluated": 4,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0178,
-      "bias": -0.0178,
+      "mae": 0.0249,
+      "bias": -0.0249,
       "direction_hit": true
     }
   },
@@ -3689,22 +3689,22 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T18:32:52.542539+00:00",
     "current_price": 3.499,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.55) na svíčce 22.12. 07:00",
     "actual_path_6h": [
       3.4905,
       3.4784,
       3.4711,
       null,
-      null,
-      null
+      3.4884,
+      3.5001
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0017,
-      "bias": 0.0017,
-      "direction_hit": true
+      "mae": 0.0181,
+      "bias": -0.0161,
+      "direction_hit": false
     }
   },
   {
@@ -3745,22 +3745,22 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T19:35:48.775248+00:00",
     "current_price": 3.4905,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.545) na svíčce 22.12. 07:00",
     "actual_path_6h": [
       3.4784,
       3.4711,
       null,
-      null,
-      null,
-      null
+      3.4884,
+      3.5001,
+      3.4976
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0068,
-      "bias": 0.0068,
-      "direction_hit": true
+      "mae": 0.0253,
+      "bias": -0.0199,
+      "direction_hit": false
     }
   },
   {
@@ -3801,22 +3801,22 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T20:28:41.406093+00:00",
     "current_price": 3.4784,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.525) na svíčce 22.12. 04:30",
     "actual_path_6h": [
       3.4711,
       null,
-      null,
-      null,
-      null,
-      null
+      3.4884,
+      3.5001,
+      3.4976,
+      3.51
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0039,
-      "bias": 0.0039,
-      "direction_hit": true
+      "mae": 0.0406,
+      "bias": -0.039,
+      "direction_hit": false
     }
   },
   {
@@ -3857,16 +3857,23 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T21:29:20.179426+00:00",
     "current_price": 3.4711,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.525) na svíčce 22.12. 04:30",
     "actual_path_6h": [
       null,
-      null,
-      null,
-      null,
-      null,
-      null
-    ]
+      3.4884,
+      3.5001,
+      3.4976,
+      3.51,
+      3.5156
+    ],
+    "forecast_eval": {
+      "points_evaluated": 5,
+      "total_points": 6,
+      "mae": 0.0541,
+      "bias": -0.0541,
+      "direction_hit": false
+    }
   },
   {
     "action": "WAIT",
@@ -3907,6 +3914,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-21T22:29:33.331105+00:00",
     "current_price": 3.4796,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.4884,
+      3.5001,
+      3.4976,
+      3.51,
+      3.5156,
+      3.4941
+    ],
+    "forecast_eval": {
+      "points_evaluated": 6,
+      "total_points": 6,
+      "mae": 0.0191,
+      "bias": -0.0191,
+      "direction_hit": false
+    },
+    "forecast_complete": true
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je v přechodu po nedávném CHoCH (Bull) na 3.5476, cena se nachází v silné PREMIUM zóně nad 50% equilibrium (3.5396) a po prudkém spike pohybu k 3.5901 konsoliduje uvnitř 15m FVG (3.5625-3.5895).",
+    "patterns_detected": [
+      "Inside Bar (15m)",
+      "Inside Bar (15m)",
+      "Engulfing (Bull) (1H/30m)"
+    ],
+    "key_supports": [
+      3.5169,
+      3.4984,
+      3.4336
+    ],
+    "key_resistances": [
+      3.6101,
+      3.6456,
+      3.9506
+    ],
+    "volume_analysis": "15m POC sedí nízko na 3.4962, aktuální cenový nárůst k 3.5901 proběhl na menším objemu, což naznačuje možný fakeout v premium zóně bez čistého vybrání vyšší likvidity.",
+    "learning_reflection": "Poslední série shortů skončila stop-lossy kvůli agresivnímu býčímu impulzu, který vymazal předchozí medvědí bias. Můj predikční bias byl silně záporný (podstřeloval jsem dolů), což vedlo k chybám v odhadu směru. Nyní je nutné respektovat 15m nákupní tlak, ale vzhledem k pobytu v premium zóně a chybějícímu jasnému sweepu likvidity nad EQH zůstávám raději stranou.",
+    "reasoning_short": "Cena vystřelila do prémiové zóny nad 3.59 na menším objemu po předchozím CHoCH. Chybí čisté vybrání likvidity (EQH) nebo potvrzený retest order blocku pro bezpečný vstup, proto zůstávám venku.",
+    "predicted_path_6h": [
+      3.582,
+      3.571,
+      3.56,
+      3.552,
+      3.545,
+      3.538
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T06:45:50.000211+00:00",
+    "current_price": 3.5901,
     "status": "SKIPPED",
     "outcome_note": "Bez vstupu (sedím na rukou)"
   }
