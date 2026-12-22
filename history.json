@@ -3972,6 +3972,63 @@
     "timestamp_utc": "2026-12-22T06:45:50.000211+00:00",
     "current_price": 3.5901,
     "status": "SKIPPED",
-    "outcome_note": "Bez vstupu (sedím na rukou)"
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.6006,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0186,
+      "bias": -0.0186,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 3.6006,
+    "stop_loss": 3.665,
+    "take_profit": 3.48,
+    "rrr": 1.88,
+    "trend_1h": "1H trh vytvořil falešný spike nad PDH (3.5476) a vybral likviditu do silné PREMIUM zóny nad 50% equilibrium. Svíčky hlásí masivní Pin Bar a Bearish Engulfing.",
+    "patterns_detected": [
+      "Pin Bar (Bear) 1H",
+      "Engulfing (Bear) 30m",
+      "Liquidity Sweep nad PDH",
+      "CHoCH (Bear) 15m"
+    ],
+    "key_supports": [
+      3.5801,
+      3.5174,
+      3.4336
+    ],
+    "key_resistances": [
+      3.6096,
+      3.645,
+      3.9506
+    ],
+    "volume_analysis": "POC na 1H je výše na 3.9223, avšak 15m HVN sídlí kolem 3.4923. Likvidita byla vybrána nad lokálními maximy a trh nyní odmítá vyšší ceny.",
+    "learning_reflection": "Poslední shorty selhaly kvůli příliš úzkým SL na agresivních knotech plynu a silnému vlnovému tlaku. Nyní aplikuji širší SL za 15m swing high, koriguji predikce dolů po silném vyčerpání kupců a respektuji návrat k meanu.",
+    "reasoning_short": "Trh udělal agresivní sweep nad lokální rezistence a 1H pin bar ukazuje vyčerpání kupců v premium zóně. Otevírám short s širším SL kvůli knotům na NGAS a cílením na návrat k likviditě a POC.",
+    "predicted_path_6h": [
+      3.585,
+      3.565,
+      3.54,
+      3.52,
+      3.505,
+      3.49
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T07:56:16.363376+00:00",
+    "current_price": 3.6006,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení"
   }
 ]
