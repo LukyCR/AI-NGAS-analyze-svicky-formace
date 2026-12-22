@@ -3976,16 +3976,16 @@
     "actual_path_6h": [
       3.6006,
       3.6016,
-      null,
+      3.605,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0246,
-      "bias": -0.0246,
+      "mae": 0.0314,
+      "bias": -0.0314,
       "direction_hit": false
     }
   },
@@ -4032,17 +4032,17 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.6016,
-      null,
+      3.605,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.0166,
-      "bias": -0.0166,
+      "mae": 0.0283,
+      "bias": -0.0283,
       "direction_hit": false
     }
   },
@@ -4085,6 +4085,65 @@
     "timestamp_utc": "2026-12-22T08:45:07.417279+00:00",
     "current_price": 3.6016,
     "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení"
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.605,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.013,
+      "bias": -0.013,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura po nedávném CHoCH směřuje nahoru, ale cena je v PREMIUM zóně nad equilibrium (3.5404), tvoří pin bary a nemá jasný retest OB.",
+    "patterns_detected": [
+      "Pin Bar (Bear) - 1H",
+      "Morning Star - 15m",
+      "Inside Bar - 15m",
+      "Engulfing (Bear) - 30m"
+    ],
+    "key_supports": [
+      3.5801,
+      3.5174,
+      3.4365,
+      3.4336
+    ],
+    "key_resistances": [
+      3.6096,
+      3.645,
+      3.9506,
+      3.9531
+    ],
+    "volume_analysis": "1H POC na 3.9223, 15m POC na 3.4923. Cena se nachází v silném testu lokálních rezistencí bez jasného vybrání likvidity.",
+    "learning_reflection": "Minulé shorty byly drceny rostoucím trendem (negativní bias -0.0059 naznačuje tendenci podstřelovat růst). Vzhledem k sérii ztrát na shortech a aktuální nerozhodnosti v premium zóně musím respektovat pravidlo neobchodovat v chopu a počkat na čistý sweep likvidity.",
+    "reasoning_short": "Cena visí v premium zóně po silném nákupním impulzu a tvoří nerozhodné pin bary. Chybí jasný setup a vybrání vnějších likviditních poolů, proto sedím na rukou.",
+    "predicted_path_6h": [
+      3.602,
+      3.595,
+      3.588,
+      3.582,
+      3.575,
+      3.57
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T09:41:07.984175+00:00",
+    "current_price": 3.6055,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
