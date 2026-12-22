@@ -4261,6 +4261,55 @@
     "timestamp_utc": "2026-12-22T13:48:16.018584+00:00",
     "current_price": 3.5459,
     "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.5504,
+    "stop_loss": 3.515,
+    "take_profit": 3.615,
+    "rrr": 1.85,
+    "trend_1h": "1H trh vytvořil nedávno CHoCH (Bull) na 3.5476 a aktuálně testuje 1H bullish FVG a discount zónu po silném výprodeji z nad 3.60.",
+    "patterns_detected": [
+      "SFP / Sweep (Bull) na 15m (3.5504)",
+      "Engulfing (Bear) na 15m",
+      "1H Bullish FVG (3.5299 - 3.5915)"
+    ],
+    "key_supports": [
+      3.5169,
+      3.4895,
+      3.4336
+    ],
+    "key_resistances": [
+      3.6101,
+      3.6255,
+      3.6471
+    ],
+    "volume_analysis": "Největší objem (POC) na 15m sedí na 3.4943, lokální likvidita byla vybrána sweepem na spodních minimech, silné EQL v dosahu pod 3.47.",
+    "learning_reflection": "Moje poslední shorty selhaly na agresivních knotech NGAS kvůli podcenění 15m discount zón a býčího CHoCH. Zohledňuji záporný bias predikcí (-0.0064) a koriguji odhad mírně směrem nahoru k lokální likviditě a rezistenci.",
+    "reasoning_short": "Cena provedla 15m liquidity sweep do spodního FVG a tvoří odraz v discount zóně. Vstupuji do kontratačního longu s cílem k horní likviditě a POC, SL umisťuji bezpečně pod swing low s ohledem na knoty NGAS.",
+    "predicted_path_6h": [
+      3.558,
+      3.569,
+      3.582,
+      3.595,
+      3.604,
+      3.612
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T13:50:45.257727+00:00",
+    "current_price": 3.5504,
+    "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
 ]
