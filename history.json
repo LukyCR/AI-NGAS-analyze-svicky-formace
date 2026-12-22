@@ -3977,16 +3977,16 @@
       3.6006,
       3.6016,
       3.605,
-      null,
+      3.5776,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 3,
+      "points_evaluated": 4,
       "total_points": 6,
-      "mae": 0.0314,
-      "bias": -0.0314,
-      "direction_hit": false
+      "mae": 0.0299,
+      "bias": -0.0299,
+      "direction_hit": true
     }
   },
   {
@@ -4033,17 +4033,17 @@
     "actual_path_6h": [
       3.6016,
       3.605,
-      null,
+      3.5776,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 2,
+      "points_evaluated": 3,
       "total_points": 6,
-      "mae": 0.0283,
-      "bias": -0.0283,
-      "direction_hit": false
+      "mae": 0.0314,
+      "bias": -0.0314,
+      "direction_hit": true
     }
   },
   {
@@ -4088,18 +4088,18 @@
     "outcome_note": "Čeká na vyhodnocení",
     "actual_path_6h": [
       3.605,
-      null,
+      3.5776,
       null,
       null,
       null,
       null
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 2,
       "total_points": 6,
-      "mae": 0.013,
-      "bias": -0.013,
-      "direction_hit": false
+      "mae": 0.0078,
+      "bias": -0.0078,
+      "direction_hit": true
     }
   },
   {
@@ -4144,6 +4144,64 @@
     "timestamp_utc": "2026-12-22T09:41:07.984175+00:00",
     "current_price": 3.6055,
     "status": "SKIPPED",
-    "outcome_note": "Bez vstupu (sedím na rukou)"
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      3.5776,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0244,
+      "bias": 0.0244,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 3.5776,
+    "stop_loss": 3.615,
+    "take_profit": 3.515,
+    "rrr": 1.67,
+    "trend_1h": "1H struktura je primárně medvědí po sérii BOS, trh vytvořil lokální sweep nad PDH a aktuálně se nachází v PREMIUM zóně (nad 50% equilibrium).",
+    "patterns_detected": [
+      "1H Pin Bar (Bear)",
+      "1H Engulfing (Bear)",
+      "30m Evening Star",
+      "15m CHoCH (Bear)",
+      "15m Bearish OB"
+    ],
+    "key_supports": [
+      3.5404,
+      3.5236,
+      3.4895
+    ],
+    "key_resistances": [
+      3.6086,
+      3.6471,
+      3.9506
+    ],
+    "volume_analysis": "Největší 15m volume node je na 3.4923, 1H POC leží vysoko na 3.9223. Likvidita v podobě EQL a nevyplněných FVG táhne cenu dolů do discount zóny.",
+    "learning_reflection": "Minulé shorty trpěly na příliš těsné SL, které trh vybíral extrémními knoty NGAS. Poučuji se a SL posouvám bezpečně nad 15m bearish OB (3.6086) na 3.6150. Zároveň koriguji svůj odhad trajektorie mírně nahoru, abych eliminoval dřívější silně záporný bias.",
+    "reasoning_short": "Cena provedla silný sweep nad PDH, kde vytvořila 15m CHoCH a medvědí engulfing v premium zóně. Vstupuji do shortu k vybrání likvidity pod 3.52, přičemž SL chráním nad 15m OB kvůli typické volatilitě plynu.",
+    "predicted_path_6h": [
+      3.571,
+      3.562,
+      3.551,
+      3.54,
+      3.528,
+      3.518
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T10:38:06.087113+00:00",
+    "current_price": 3.5776,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení"
   }
 ]
