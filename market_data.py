@@ -347,19 +347,29 @@ def detect_institutional_pa(df: pd.DataFrame, swing_window: int = 3) -> dict:
                     "price": round(last_sh[2], 4),
                 }
             )
-            # Poslední medvědí svíčka před průrazem = Bullish Order Block
-            for j in range(i - 1, max(0, i - 10), -1):
-                if float(df["close"].iloc[j]) < float(df["open"].iloc[j]):
-                    order_blocks.append(
-                        {
-                            "bias": "bullish",
-                            "high": round(float(df["high"].iloc[j]), 4),
-                            "low": round(float(df["low"].iloc[j]), 4),
-                            "mid": round(float((df["high"].iloc[j] + df["low"].iloc[j]) / 2.0), 4),
-                            "time": int(df.index[j].timestamp()),
-                        }
-                    )
-                    break
+            # Hledání nejlepšího Bullish Order Blocku (poslední medvědí svíčka před silným impulsním pohybem)
+            for j in range(i - 1, max(0, i - 12), -1):
+                j_open = float(df["open"].iloc[j])
+                j_close = float(df["close"].iloc[j])
+                if j_close < j_open:
+                    mitigated = False
+                    ob_low = float(df["low"].iloc[j])
+                    for k in range(j + 1, i + 1):
+                        if float(df["low"].iloc[k]) < ob_low:
+                            mitigated = True
+                            break
+                    if not mitigated or j == i - 1:
+                        order_blocks.append(
+                            {
+                                "bias": "bullish",
+                                "high": round(float(df["high"].iloc[j]), 4),
+                                "low": round(float(df["low"].iloc[j]), 4),
+                                "mid": round(float((df["high"].iloc[j] + df["low"].iloc[j]) / 2.0), 4),
+                                "time": int(df.index[j].timestamp()),
+                                "mitigated": mitigated,
+                            }
+                        )
+                        break
             trend = "bull"
             last_sh = None
 
@@ -373,19 +383,29 @@ def detect_institutional_pa(df: pd.DataFrame, swing_window: int = 3) -> dict:
                     "price": round(last_sl[2], 4),
                 }
             )
-            # Poslední býčí svíčka před průrazem = Bearish Order Block
-            for j in range(i - 1, max(0, i - 10), -1):
-                if float(df["close"].iloc[j]) > float(df["open"].iloc[j]):
-                    order_blocks.append(
-                        {
-                            "bias": "bearish",
-                            "high": round(float(df["high"].iloc[j]), 4),
-                            "low": round(float(df["low"].iloc[j]), 4),
-                            "mid": round(float((df["high"].iloc[j] + df["low"].iloc[j]) / 2.0), 4),
-                            "time": int(df.index[j].timestamp()),
-                        }
-                    )
-                    break
+            # Hledání nejlepšího Bearish Order Blocku (poslední býčí svíčka před propadem)
+            for j in range(i - 1, max(0, i - 12), -1):
+                j_open = float(df["open"].iloc[j])
+                j_close = float(df["close"].iloc[j])
+                if j_close > j_open:
+                    mitigated = False
+                    ob_high = float(df["high"].iloc[j])
+                    for k in range(j + 1, i + 1):
+                        if float(df["high"].iloc[k]) > ob_high:
+                            mitigated = True
+                            break
+                    if not mitigated or j == i - 1:
+                        order_blocks.append(
+                            {
+                                "bias": "bearish",
+                                "high": round(float(df["high"].iloc[j]), 4),
+                                "low": round(float(df["low"].iloc[j]), 4),
+                                "mid": round(float((df["high"].iloc[j] + df["low"].iloc[j]) / 2.0), 4),
+                                "time": int(df.index[j].timestamp()),
+                                "mitigated": mitigated,
+                            }
+                        )
+                        break
             trend = "bear"
             last_sl = None
 
