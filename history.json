@@ -4726,6 +4726,63 @@
     "timestamp_utc": "2026-12-23T17:44:25.392129+00:00",
     "current_price": 3.5095,
     "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      3.5144,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 1,
+      "total_points": 6,
+      "mae": 0.0006,
+      "bias": 0.0006,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.5144,
+    "stop_loss": 3.475,
+    "take_profit": 3.575,
+    "rrr": 1.54,
+    "trend_1h": "1H struktura je v konsolidaci po předchozím výplachu, nacházíme se v silné DISCOUNT zóně pod equilibrium (3.5404), cena respektuje býčí Order Block kolem 3.5065.",
+    "patterns_detected": [
+      "Liquidity Sweep na 15m (EQL 3.4867)",
+      "CHoCH (Bull) na 15m (3.5206 / 3.5316)",
+      "Pin Bar (Bull) na 30m/15m",
+      "Doji na 1H"
+    ],
+    "key_supports": [
+      3.5004,
+      3.4895,
+      3.4624
+    ],
+    "key_resistances": [
+      3.5316,
+      3.5476,
+      3.5721
+    ],
+    "volume_analysis": "POC na 1H sedí na 3.5035 a na 15m na 3.5078, silný volume node. Likvidita sesbíraná pod EQL, protilehlá likvidita a nevyplněné FVG čekají výše k 3.57.",
+    "learning_reflection": "Statistiky ukazují win rate longů 44.4%, což je méně než shorty, ale aktuální setup perfektně odpovídá sweepu likvidity v discount zóně s býčím CHoCH. Zohledňuji mírný záporný bias v minulých predikcích (-0.0075) a nebudu trajektorii zbytečně podstřelovat.",
+    "reasoning_short": "Cena provedla sweep pod lokální EQL v silné discount zóně a respektuje 15m býčí OB s následným CHoCH nahoru. Vstupuji do longu s dostatečnou rezervou na SL pod swing low kvůli knotům na NGAS a cílím k rezistenci v oblasti 3.57.",
+    "predicted_path_6h": [
+      3.519,
+      3.526,
+      3.535,
+      3.544,
+      3.555,
+      3.568
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-23T18:42:13.988870+00:00",
+    "current_price": 3.5144,
+    "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
 ]
