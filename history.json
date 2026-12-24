@@ -4725,22 +4725,22 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-23T17:44:25.392129+00:00",
     "current_price": 3.5095,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.475) na svíčce 24.12. 00:00",
     "actual_path_6h": [
       3.5144,
+      3.5371,
+      3.5504,
+      3.5431,
       null,
-      null,
-      null,
-      null,
-      null
+      3.1809
     ],
     "forecast_eval": {
-      "points_evaluated": 1,
+      "points_evaluated": 5,
       "total_points": 6,
-      "mae": 0.0006,
-      "bias": 0.0006,
-      "direction_hit": true
+      "mae": 0.0845,
+      "bias": 0.0694,
+      "direction_hit": false
     }
   },
   {
@@ -4782,6 +4782,62 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-23T18:42:13.988870+00:00",
     "current_price": 3.5144,
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.475) na svíčce 24.12. 00:00",
+    "actual_path_6h": [
+      3.5371,
+      3.5504,
+      3.5431,
+      null,
+      3.1809,
+      3.1674
+    ],
+    "forecast_eval": {
+      "points_evaluated": 5,
+      "total_points": 6,
+      "mae": 0.1651,
+      "bias": 0.1448,
+      "direction_hit": false
+    }
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.1145,
+    "stop_loss": 3.065,
+    "take_profit": 3.195,
+    "rrr": 1.62,
+    "trend_1h": "1H struktura ukazuje nedávný medvědí BOS, ale cena provedla agresivní sweep pod PDL a likviditu na 3.0745, kde vytvořila 15m CHoCH nahoru a nachází se hluboko v discount zóně.",
+    "patterns_detected": [
+      "Pin Bar (Bull) 1H",
+      "Engulfing (Bull) 1H",
+      "Morning Star 30m",
+      "Liquidity Sweep 15m",
+      "CHoCH (Bull) 15m"
+    ],
+    "key_supports": [
+      3.0745,
+      3.1025
+    ],
+    "key_resistances": [
+      3.1764,
+      3.5316
+    ],
+    "volume_analysis": "POC na 15m je nižší, nejbližší objemový uzel leží kolem 3.1367, primární likvidita k vybrání je nad 3.1764 a v oblasti nevyplněného FVG.",
+    "learning_reflection": "Poslední predikce silně přestřelovaly směrem nahoru (kladný bias vlivem včerejšího výprodeje, kdy jsem čekal odraz, ale trh padal až k 3.07), proto koriguji predikci realisticky mírně níže a držím přísný SL kvůli extrémním knotům na plynu.",
+    "reasoning_short": "Cena provedla hluboký sweep likvidity pod 3.08 a tvoří nákupní CHoCH na 15m v silné discount zóně. Otevírám kontratační long s pevnou rezervou na SL pod swing low a cílením k nejbližšímu vyvážení a rezistenci.",
+    "predicted_path_6h": [
+      3.125,
+      3.138,
+      3.145,
+      3.152,
+      3.16,
+      3.172
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-24T12:05:05.777276+00:00",
+    "current_price": 3.1145,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
