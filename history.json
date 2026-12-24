@@ -3592,7 +3592,8 @@
       "mae": 0.041,
       "bias": -0.041,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -3648,7 +3649,8 @@
       "mae": 0.0249,
       "bias": -0.0249,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -3705,7 +3707,8 @@
       "mae": 0.0181,
       "bias": -0.0161,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -4838,7 +4841,64 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-24T12:05:05.777276+00:00",
     "current_price": 3.1145,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení"
+    "status": "LOSS",
+    "outcome_note": "Zasažen SL (3.065) na svíčce 24.12. 15:15",
+    "actual_path_6h": [
+      3.1016,
+      3.0625,
+      3.0726,
+      3.0945,
+      3.1154,
+      3.121
+    ],
+    "forecast_eval": {
+      "points_evaluated": 6,
+      "total_points": 6,
+      "mae": 0.0541,
+      "bias": 0.0541,
+      "direction_hit": true
+    },
+    "forecast_complete": true
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je medvědí po sérii BOS a CHoCH dolů, aktuálně se nacházíme v 15M premium zóně těsně pod lokální rezistencí.",
+    "patterns_detected": [
+      "Pin Bar (Bull) 1H",
+      "Pin Bar (Bull) 30m",
+      "Engulfing (Bull) 15m",
+      "SFP / Sweep (Bear) 15m"
+    ],
+    "key_supports": [
+      3.0745,
+      3.0505
+    ],
+    "key_resistances": [
+      3.1286,
+      3.1764,
+      3.5476
+    ],
+    "volume_analysis": "POC na 1H je vysoko na 3.5032, 15M Volume Profile ukazuje lokální uzel na 3.1157. Likvidita leží na EQL kolem 3.0745 a EQH na 3.128.",
+    "learning_reflection": "Poslední predikce vykazovaly silný kladný bias (přelétával jsem nahoru v medvědím trhu, průměrný bias +0.054), což vedlo k chybnému odhadu rychlosti odrazu a ztrátě na longu. Koreguji své odhady směrem dolů a striktně vyčkávám na jasný sweep likvidity pod 3.07 nebo čistý OB retest.",
+    "reasoning_short": "Trh se nachází uprostřed lokální konsolidace po nedávném silném výplachu, chybí čistý institutional setup v extrémní zóně. S ohledem na nedávné ztráty v chopu a záporné výsledky na long straně sedím na rukou a dávám WAIT.",
+    "predicted_path_6h": [
+      3.115,
+      3.108,
+      3.095,
+      3.088,
+      3.102,
+      3.11
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-24T19:22:00.997757+00:00",
+    "current_price": 3.121,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
