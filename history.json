@@ -4516,7 +4516,8 @@
       "mae": 0.0364,
       "bias": -0.0364,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -4949,6 +4950,54 @@
     ],
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-25T11:54:35.867556+00:00",
+    "current_price": 3.121,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.121,
+    "stop_loss": 3.165,
+    "take_profit": 3.05,
+    "rrr": 1.61,
+    "trend_1h": "1H trh je v silném medvědím trendu po sérii BOS dolů, momentálně v Premium zóně nad 50% equilibrium po ostrém retestu spodních úrovní.",
+    "patterns_detected": [
+      "Pin Bar (Bull) 1H",
+      "SFP / Sweep (Bear) 15m",
+      "Engulfing (Bear) 15m"
+    ],
+    "key_supports": [
+      3.0745,
+      3.0505
+    ],
+    "key_resistances": [
+      3.1286,
+      3.1764,
+      3.5476
+    ],
+    "volume_analysis": "POC na 1H leží vysoko na 3.5702, na 15m sedí nejbližší HVN kolem 3.1158. Likvidita tvoří lokální EQL u 3.0745.",
+    "learning_reflection": "Statistiky ukazují mírně kladný bias v predikcích (+0.0041) a slabší úspěšnost longů (33.3%). Musím korigovat svá očekávání směrem dolů a přísněji filtrovat protitrendové pokusy, proto se vracím k ověřeným short setupům ve směru 1H BOS.",
+    "reasoning_short": "Cena provedla 15m SFP nad lokální likviditu a reaguje na bearish order block v premium zóně s vytvořením medvědího CHoCH. Vstupuji do shortu s dostatečnou rezervou na SL kvůli volatilním knotům na NGAS a cílím k supportu 3.05.",
+    "predicted_path_6h": [
+      3.112,
+      3.1,
+      3.088,
+      3.075,
+      3.065,
+      3.055
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-25T18:14:55.243083+00:00",
     "current_price": 3.121,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
