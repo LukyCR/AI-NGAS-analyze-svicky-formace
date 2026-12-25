@@ -3764,7 +3764,8 @@
       "mae": 0.0253,
       "bias": -0.0199,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -3820,7 +3821,8 @@
       "mae": 0.0406,
       "bias": -0.039,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -3876,7 +3878,8 @@
       "mae": 0.0541,
       "bias": -0.0541,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -4899,6 +4902,55 @@
     "timestamp_utc": "2026-12-24T19:22:00.997757+00:00",
     "current_price": 3.121,
     "status": "SKIPPED",
-    "outcome_note": "Bez vstupu (sedím na rukou)"
+    "outcome_note": "Bez vstupu (sedím na rukou)",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "SHORT",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 72,
+    "entry_price": 3.121,
+    "stop_loss": 3.165,
+    "take_profit": 3.05,
+    "rrr": 1.61,
+    "trend_1h": "1H trh je v silném medvědím trendu po sérii BOS dolů, momentálně v Premium zóně nad 50% equilibrium s testem 15m bearish OB a odmítnutím likvidity.",
+    "patterns_detected": [
+      "SFP / Sweep (Bear) - 30m/15m",
+      "Pin Bar (Bull) - 1H/30m",
+      "CHoCH (Bear) - 15m",
+      "Engulfing (Bull) - 15m"
+    ],
+    "key_supports": [
+      3.0745,
+      3.0505
+    ],
+    "key_resistances": [
+      3.1286,
+      3.1764,
+      3.5476
+    ],
+    "volume_analysis": "POC na 1H sedí vysoko na 3.5702, na 15m na 3.5334, lokální objemový uzlík je kolem 3.1158. Likvidita pod námi leží u EQL 3.0745 a PDL 3.1744.",
+    "learning_reflection": "Moje poslední predikce vykazovaly silný kladný bias (+0.0541), což znamená, že jsem příliš býčí a přestřeluji odhady nahoru. S ohledem na negativní úspěšnost longů (33.3%) musím radikálně korigovat predikci trajektorie směrem dolů a preferovat shorty po sweepu likvidity.",
+    "reasoning_short": "Cena provedla lokální sweep nad rezistenci a 15m bearish OB v premium zóně s medvědím CHoCH. Vstupuji do shortu s rezervou na SL nad knoty NGAS a cílím k supportu 3.0745 a spodní likviditě.",
+    "predicted_path_6h": [
+      3.115,
+      3.102,
+      3.09,
+      3.078,
+      3.085,
+      3.092
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-25T11:54:35.867556+00:00",
+    "current_price": 3.121,
+    "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení"
   }
 ]
