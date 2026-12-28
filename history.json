@@ -4575,7 +4575,8 @@
       "mae": 0.0163,
       "bias": 0.0098,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -4633,7 +4634,8 @@
       "mae": 0.031,
       "bias": 0.031,
       "direction_hit": true
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "LONG",
@@ -4748,7 +4750,8 @@
       "mae": 0.0845,
       "bias": 0.0694,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "LONG",
@@ -4805,7 +4808,8 @@
       "mae": 0.1651,
       "bias": 0.1448,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "LONG",
@@ -4911,7 +4915,8 @@
       null,
       null,
       null
-    ]
+    ],
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -4951,8 +4956,8 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-25T11:54:35.867556+00:00",
     "current_price": 3.121,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení",
+    "status": "WIN",
+    "outcome_note": "Zasažen TP (3.05) na svíčce 28.12. 00:00",
     "actual_path_6h": [
       null,
       null,
@@ -4960,7 +4965,8 @@
       null,
       null,
       null
-    ]
+    ],
+    "forecast_complete": true
   },
   {
     "action": "SHORT",
@@ -4999,7 +5005,55 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-25T18:14:55.243083+00:00",
     "current_price": 3.121,
-    "status": "PENDING",
-    "outcome_note": "Čeká na vyhodnocení"
+    "status": "WIN",
+    "outcome_note": "Zasažen TP (3.05) na svíčce 28.12. 00:00",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "WAIT",
+    "setup_type": "Chop / Bez setupu",
+    "confidence_pct": 35,
+    "entry_price": 0.0,
+    "stop_loss": 0.0,
+    "take_profit": 0.0,
+    "rrr": 0.0,
+    "trend_1h": "1H struktura je silně medvědí po sérii BOS dolů, aktuálně testujeme lokální dno pod 2.75 v hluboké discount zóně, avšak bez jasného býčího CHoCH na vyšším TF.",
+    "patterns_detected": [
+      "1H SFP / Sweep (Bull)",
+      "30m SFP / Sweep (Bull)",
+      "15m Pin Bar (Bull)"
+    ],
+    "key_supports": [
+      2.7175,
+      2.65
+    ],
+    "key_resistances": [
+      2.7646,
+      2.8256,
+      2.8955
+    ],
+    "volume_analysis": "POC na 15m sedí na 3.0992, aktuálně se cena propadla k objemovému uzlu 2.7691, kde probíhá pokus o zachycení likvidity.",
+    "learning_reflection": "Z posledních statistik vyplývá, že úspěšnost shortů je stabilní (56.1 %), zatímco longy v protisměru selhávají. Můj historický bias je mírně záporný (-0.0041), což znamená, že občas podstřeluji poklesy. Vzhledem k extrémnímu výprodeji a absenci potvrzeného 1H CHoCH nahoru zůstávám disciplinovaně sedět na rukou.",
+    "reasoning_short": "Trh sice provedl SFP pod lokální minima, ale chybí silný institucionální potvrzující signál (CHoCH na 1H) v silném medvědím trendu. Riskovat long v tomto chopu nedává smysl, čekám na čistší setup.",
+    "predicted_path_6h": [
+      2.748,
+      2.755,
+      2.742,
+      2.735,
+      2.728,
+      2.72
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-28T17:39:38.707841+00:00",
+    "current_price": 2.7434,
+    "status": "SKIPPED",
+    "outcome_note": "Bez vstupu (sedím na rukou)"
   }
 ]
