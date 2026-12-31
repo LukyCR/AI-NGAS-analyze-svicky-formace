@@ -5070,7 +5070,8 @@
       "mae": 0.015,
       "bias": -0.012,
       "direction_hit": false
-    }
+    },
+    "forecast_complete": true
   },
   {
     "action": "WAIT",
@@ -5223,6 +5224,63 @@
     "model_used": "gemini-3.5-flash-lite",
     "timestamp_utc": "2026-12-31T15:13:29.263680+00:00",
     "current_price": 2.6496,
+    "status": "WIN",
+    "outcome_note": "Expirace 6h, zavřeno na 2.6764 (PnL: +0.0268)",
+    "actual_path_6h": [
+      2.6696,
+      2.6764,
+      2.6769,
+      2.6764,
+      null,
+      null
+    ],
+    "forecast_eval": {
+      "points_evaluated": 4,
+      "total_points": 6,
+      "mae": 0.0107,
+      "bias": 0.0022,
+      "direction_hit": true
+    }
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 2.6764,
+    "stop_loss": 2.624,
+    "take_profit": 2.755,
+    "rrr": 1.5,
+    "trend_1h": "1H struktura je po silném výplachu v DISCOUNT zóně, kde proběhl sweep pod 2.60 a následný CHoCH na 15m (tvorba býčího OB a FVG).",
+    "patterns_detected": [
+      "Pin Bar (Bull) - 1H",
+      "Engulfing (Bull) - 15m",
+      "Morning Star - 15m",
+      "Liquidity Sweep - 15m"
+    ],
+    "key_supports": [
+      2.595,
+      2.625,
+      2.662
+    ],
+    "key_resistances": [
+      2.7,
+      2.736,
+      2.778
+    ],
+    "volume_analysis": "POC na 1H se nachází na 2.7661, 15m POC na 2.736. Likvidita je nahromaděna v oblasti 2.70-2.73 a na starých EQL/EQH.",
+    "learning_reflection": "Minulý predikční bias byl mírně kladný (+0.0022), což ukazuje na dobrou kalibraci po dřívějších podstřeleních. Budu opatrný na divoké knoty NGAS, proto volím širší SL pod 15m býčí OB (2.625) a cílím do vyvážení pod 1H POC.",
+    "reasoning_short": "Cena provedla hluboký sweep pod 2.60 v silné discount zóně, vytvořila nákupní CHoCH na 15M a respektuje býčí order block. Vstupuji do kontratačního longu s pevnou rezervou na SL pod swing low a cílím k nejbližšímu nevyplněnému FVG a POC.",
+    "predicted_path_6h": [
+      2.682,
+      2.695,
+      2.708,
+      2.719,
+      2.728,
+      2.736
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-31T21:48:24.928631+00:00",
+    "current_price": 2.6764,
     "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
