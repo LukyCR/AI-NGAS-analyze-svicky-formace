@@ -5332,6 +5332,56 @@
     "timestamp_utc": "2027-01-01T15:44:20.065223+00:00",
     "current_price": 2.6764,
     "status": "PENDING",
+    "outcome_note": "Čeká na vyhodnocení",
+    "actual_path_6h": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "LONG",
+    "setup_type": "Liquidity Sweep + CHoCH",
+    "confidence_pct": 78,
+    "entry_price": 2.6764,
+    "stop_loss": 2.635,
+    "take_profit": 2.745,
+    "rrr": 1.67,
+    "trend_1h": "1H struktura v DISCOUNT zóně pod 50% equilibrium, po hlubokém výplachu pod 2.60 tvoří 15m CHoCH nahoru a respektuje býčí order block.",
+    "patterns_detected": [
+      "Morning Star (15m/1H)",
+      "Pin Bar Bull (1H)",
+      "Engulfing Bull (30m/15m)",
+      "CHoCH Bull (15m)"
+    ],
+    "key_supports": [
+      2.595,
+      2.662,
+      2.6749
+    ],
+    "key_resistances": [
+      2.7174,
+      2.736,
+      2.7661
+    ],
+    "volume_analysis": "POC na 1H sedí na 2.7661, 15m POC na 2.736. Likvidita nashromážděna u EQL kolem 2.703-2.718 a v nevyplněných FVG směrem k 2.74.",
+    "learning_reflection": "Statistiky ukazují slabší úspěšnost longů (38.5 %), což reflektuje můj mírný záporný bias (-0.0047), kdy často podstřeluji růstový potenciál. Proto koriguji odhad mírně vzhůru k nejbližšímu POC.",
+    "reasoning_short": "Cena provedla agresivní sweep pod 2.60 a vytvořila nákupní CHoCH na 15m v silné discount zóně. Vstupuji do kontratačního longu s rezervou pod swing low a cílím k 15m POC a likviditě nad 2.71.",
+    "predicted_path_6h": [
+      2.682,
+      2.695,
+      2.708,
+      2.719,
+      2.728,
+      2.736
+    ],
+    "model_used": "gemini-3.5-flash-lite",
+    "timestamp_utc": "2027-01-01T22:05:42.412667+00:00",
+    "current_price": 2.6764,
+    "status": "PENDING",
     "outcome_note": "Čeká na vyhodnocení"
   }
 ]
